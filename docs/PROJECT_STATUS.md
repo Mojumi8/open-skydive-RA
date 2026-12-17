@@ -1,6 +1,6 @@
 # Active development checkpoint
 
-Updated 2026-12-18 00:16 Asia/Singapore. User requested careful development within24h and delivery tomorrow. Engineering focus: circuits and computing, with broader engineering guidance. Goal remains active until real validation and delivery complete.
+Updated 2026-12-18 00:16 Asia/Singapore. User requested careful development within24h and delivery on2026-12-18. Engineering focus: circuits and computing, with broader engineering guidance. Goal remains active until real validation and delivery complete.
 
 ## Environment and source
 
@@ -53,9 +53,9 @@ A standalone systemd user-service launch failed before the test; direct probe ex
 
 1. Wait by polling the exact live scope and Node PID above; old session76670 is terminal. Never restart because an observation times out. If passed, copy actual report to release/soak-result.json and attach duration/samples/status to validation-results.json. If failed, investigate the actual error and perform only affected repair/check/build steps. Do not infer12h from config.
 2. Verify `sha256sum -c SHA256SUMS` in release after completion, and verify actual elapsed time,144 observations/cadence and12 renderer reloads; preserve the original frozen source revision matching package metadata. Any later docs-only commit is not the build revision. Keep final source/archive/package consistency explicit.
-3. Deliver tomorrow in Chinese with absolute project/build/source/reference links, actual final screenshot, brief startup and honest Linux/Windows/macOS evidence. Windows native behavior, macOS TCC/build/signing, physical microphone/speaker, external service/private desktop and commercial engineering adapters remain unverified. Native desktop shares OS cursor; built-in browser is independent. No native Wayland input/OCR/direct instruments/full-duplex model streaming.
+3. Deliver on2026-12-18 in Chinese with absolute project/build/source/reference links, actual final screenshot, brief startup and honest Linux/Windows/macOS evidence. Windows native behavior, macOS TCC/build/signing, physical microphone/speaker, external service/private desktop and commercial engineering adapters remain unverified. Native desktop shares OS cursor; built-in browser is independent. No native Wayland input/OCR/direct instruments/full-duplex model streaming.
 4. After actual final delivery, disable one-shot follow-up and mark persistent goal complete. Do not mark complete for a checkpoint or waiting. Do not publish to GitHub; none authorized/performed.
 
 ## Scheduled review
 
-Heartbeat `open-skydive-ra` ACTIVE, current chat01a282c6-2cbb-7653-bd9d-7d9b92d6b68a,2026-12-18 18:00SGT one-shot. It reads this checkpoint/soak and delivers if not already done. If the goal completes earlier tomorrow after actual soak, disable it to avoid duplicate delivery. Keep host and Codex running; sleep inhibition only covers the test process.
+Heartbeat `open-skydive-ra` ACTIVE, current chat01a282c6-2cbb-7653-bd9d-7d9b92d6b68a,2026-12-18 18:00SGT one-shot. It reads this checkpoint/soak and delivers if not already done. If the goal completes earlier on2026-12-18 after actual soak, disable it to avoid duplicate delivery. Keep host and Codex running; sleep inhibition only covers the test process.
