@@ -133,6 +133,8 @@ export class Agent {
           this.store.run.status = 'running';
         }
         signal.throwIfAborted();
+        await this.event('status', `Starting ${action.tool}.`, action);
+        signal.throwIfAborted();
         try {
           const result = await this.execute(action, signal);
           signal.throwIfAborted();
@@ -198,6 +200,8 @@ export class Agent {
         await this.event('approval', action.reason || action.tool, action);
         if (!(await approved)) throw new Error('Action declined or cancelled.');
       }
+      signal.throwIfAborted();
+      await this.event('status', `Starting ${action.tool}.`, action);
       signal.throwIfAborted();
       const result = await this.execute(action, signal);
       signal.throwIfAborted();

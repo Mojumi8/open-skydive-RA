@@ -45,22 +45,35 @@ try {
       'Settings',
     ]) {
       await page.locator('nav button,.settings-nav').filter({ hasText: label }).first().click();
-      await page.locator('.main-content').evaluate((e) => {
-        e.scrollTop = 0;
-      });
-      await page.screenshot({
-        path: join(output, `${width}-${label.toLowerCase().replaceAll(' ', '-')}.png`),
-      });
-      const layout = await page.evaluate(() => {
-        const selectors = ['.app-shell', '.main-content', '.assistant-panel'];
-        return selectors.map((selector) => {
-          const e = document.querySelector(selector);
-          return { selector, width: e?.clientWidth, scrollWidth: e?.scrollWidth };
+      if (label === 'Research lab')
+        await page.waitForFunction(
+          () =>
+            [...document.querySelectorAll('button')].some(
+              (b) => b.textContent.trim() === 'Check availability' && !b.disabled,
+            ),
+          undefined,
+          { timeout: 12000 },
+        );
+      for (const tab of label === 'Settings' ? [null, 'Voice', 'Tool servers'] : [null]) {
+        if (tab) await page.getByRole('button', { name: tab, exact: true }).click();
+        const name = label + (tab ? ' ' + tab : '');
+        await page.locator('.main-content').evaluate((e) => {
+          e.scrollTop = 0;
         });
-      });
-      if (layout.some((v) => v.width && v.scrollWidth > v.width + 2))
-        throw new Error('Horizontal overflow: ' + JSON.stringify({ width, label, layout }));
-      report.push({ width, height, page: label, layout });
+        await page.screenshot({
+          path: join(output, `${width}-${name.toLowerCase().replaceAll(' ', '-')}.png`),
+        });
+        const layout = await page.evaluate(() => {
+          const selectors = ['.app-shell', '.main-content', '.assistant-panel'];
+          return selectors.map((selector) => {
+            const e = document.querySelector(selector);
+            return { selector, width: e?.clientWidth, scrollWidth: e?.scrollWidth };
+          });
+        });
+        if (layout.some((v) => v.width && v.scrollWidth > v.width + 2))
+          throw new Error('Horizontal overflow: ' + JSON.stringify({ width, label: name, layout }));
+        report.push({ width, height, page: name, layout });
+      }
     }
   }
   await writeFile(
@@ -75,7 +88,7 @@ try {
       2,
     ),
   );
-  console.log('Captured and checked12 page/size combinations:', output);
+  console.log('Captured and checked', report.length, 'page/size combinations:', output);
 } finally {
   if (app) {
     await app.evaluate(({ app }) => app.quit()).catch(() => {});

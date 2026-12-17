@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-12-17T14:10:18.508Z",
+  "source": "GitHub repository REST metadata via connected GitHub fetch",
+  "repositories": [
+    {
+      "repository": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T06:28:26Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    },
+    {
+      "repository": "lymvista/DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "license": "Apache-2.0",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T13:17:52Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code.",
+      "declaredLicense": "MIT OR Apache-2.0",
+      "declaredLicenseSource": "https://github.com/lymvista/DeskDive/blob/main/Cargo.toml"
+    },
+    {
+      "repository": "OttoOps/opendyv",
+      "url": "https://github.com/OttoOps/opendyv",
+      "license": "Apache-2.0",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T14:03:43Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    },
+    {
+      "repository": "colonelpanic8/freefall",
+      "url": "https://github.com/colonelpanic8/freefall",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T12:17:46Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    },
+    {
+      "repository": "INotSleep/ripcord",
+      "url": "https://github.com/INotSleep/ripcord",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-16T13:58:29Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    },
+    {
+      "repository": "Anil-matcha/open-skydive",
+      "url": "https://github.com/Anil-matcha/open-skydive",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T11:51:32Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    },
+    {
+      "repository": "saadkamal/opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T13:15:17Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    },
+    {
+      "repository": "AmphionTeam/AmphionLive",
+      "url": "https://github.com/AmphionTeam/AmphionLive",
+      "license": "Apache-2.0",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T13:16:06Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    },
+    {
+      "repository": "EschatiaLabs/localdive",
+      "url": "https://github.com/EschatiaLabs/localdive",
+      "license": "Apache-2.0",
+      "defaultBranch": "main",
+      "archived": false,
+      "pushedAt": "2026-12-17T13:52:06Z",
+      "licenseEvidence": "GitHub repository metadata; inspect the license file before copying code."
+    }
+  ],
+  "scope": "Selected reference repositories only; not a revalidation of the full 516-entry catalog.",
+  "integrationContract": {
+    "repository": "OttoOps/opendyv",
+    "mcpSourceBlobSha": "cbbb29a0287f82ebdd458a7c4508c748dbaa8c7b",
+    "cliDocumentationBlobSha": "c0c511a9d3772838708fe36ca4fc879876fc745b",
+    "securityDocumentationBlobSha": "0d4ec58256ef85b8da06a2cc1f300260c8ccd6db",
+    "scope": "Upstream MCP/ghost options inspected; no live official-service or separate desktop execution performed."
+  }
+}

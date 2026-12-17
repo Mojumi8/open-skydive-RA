@@ -1,6 +1,6 @@
 # Active development checkpoint
 
-Updated 2026-12-17 21:57 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
+Updated 2026-12-17 22:18 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
 
 ## Environment
 
@@ -12,7 +12,9 @@ Original Electron45/React19/TypeScript application and generated branding. Six p
 
 Provider/API/local/CLI adapters, model discovery, bounded one-action loop, review/workspace/session modes, versioned workspace and provenance, sandboxed independent browser, primary desktop observation/native input/annotations, Crossref/arXiv with year filters, stable BibTeX keys, PDF retrieval/text reading, CSV linear/log plots, image API, seven engineering recipes, log/screen monitors, VAD/API/local Whisper speech and cancellation, authenticated MCP server/client with local nested forms and installed OpenDyv bridge preset. See README and architecture for exact scope. No proprietary Skydive engine or account token extraction.
 
-## Final build checkpoint (2026-12-17 21:59 SGT)
+## Previous packaged checkpoint (2026-12-17 21:59 SGT)
+
+**Superseded source: post-checkpoint hardening is now ready for a fresh release build. The artifacts below are still the old3924d7b snapshot until replaced.**
 
 **Application/source build commit:** `3924d7bb277de5431f59ca3fc367e0112517ad1b`. Source was clean at build. Later commits may contain operational documentation only; do not silently replace the source archive with another revision. If functional code changes, rebuild/revalidate the affected release.
 
@@ -29,21 +31,26 @@ Provider/API/local/CLI adapters, model discovery, bounded one-action loop, revie
 -npm production audit0 known advisories. NPM208 components/103 original notice texts/0 missing. Native14 component records plus original Python licenses. Faulty notice-code/pyc copies removed. All required original legal notices retained.
 -`release/START_HERE.md` gives Chinese handoff, source/build revision, first setup and platform limits. English/CN bundled docs updated. Curated repository CSV516 entries is not exhaustive GitHub coverage. No proprietary Skydive core; optional installed OpenDyv MCP preset unverified with real official-service account. No dedicated commercial EDA adapter/hardware control/OCR/full-duplex streaming/native Wayland input.
 
-## Active overnight check — do not mark completed yet
+## Post-checkpoint hardening
 
-Real12-hour cadence check **started2026-12-17 21:58:52 SGT**, expected completion around2026-12-18 09:59SGT if the host stays running. It uses the exact final Linux app.asar hash above, sandboxed hidden Xvfb app, a local protocol fixture, actual log monitor -> read_file -> write_file -> verify, every5minutes, renderer reload every12 observations. No cloud inference or physical device control. First observation verified in10s.
+-Added Windows Python launcher3.11/3.13 fallbacks, native microphone-loss/recorder-error cleanup and rejection of late browser-recognition results after stop/end/error. Added action intent before execution, retained even if cancellation prevents a success result. Monitor UI now describes actual review modes accurately.
+-Added optional Linux private-desktop external-client preset (`opendyv mcp --ghost --ghost-size 1280x720`), persisted without starting the engine. Docs/OFFICIAL_SERVICE_BRIDGE.md records upstream flags/trust boundary, normal file access and unverified service/ghost account behavior. Nine reference repos rechecked through GitHub connector; DeskDive dual license verified in Cargo.toml despite GitHub detected-license metadata choosing Apache.516 catalog entries include191 unclassified and152 without a recorded license; not516 vetted open-source alternatives.
+-Fixed bounded-log UI effect: key by last event ID, not array length, so automatic scroll/speech dispatch continues after600 events. Actual200-task stress passed with115 speech-reply dispatch checks at the event limit and final scroll-position assertion; speech output is mocked (no speaker claim). Report docs/validation/repeated-session.json.
+-64 unit/integration checks across16 files passed, all real engineering flags enabled.21 sandboxed source E2E passed (includes mic disconnect and Linux preset persistence). Subsequent last-event UI fix separately passed200-task stress. Need final packaged21 E2E after refreshing artifacts.
+-Visual walkthrough expanded to16 combinations, including Voice and Tool servers at two sizes. Confirm latest /tmp/open-skydive-ra-visual-candidate.log and inspect small-window Tools screenshot. Quiet speech stress harness smoke verifies init-script mocking across reload; /tmp/open-skydive-ra-session-quiet.log.
+-REQUIREMENTS_AUDIT.md maps full request to implementation/evidence/limits. Source/native/assets/dependencies otherwise unchanged. No agents spawned.
 
--Host process PID162704; managed exec session3454. Sleep inhibitor PID162689, scope sleep only, released when the harness exits. No persistent power-setting change.
--Report `.work/validation/soak.json`; log `.work/validation/soak.log`; intended max144 observations over12h (last iteration timing can vary). Actual samples, elapsedMs, status and errors are authoritative. The configured duration is not evidence of completion.
--Workspace `.work/soak-*` is isolated. `.work/STOP_SOAK` explicitly stops the harness. Do not create it unless stopping is intended. Do not launch a duplicate test or mutate `release/linux-unpacked` while this run is active.
--Two short monitor smokes passed:72s/3 observations, then61.2s/2 observations with renderer reload on every observation. Revised low-overhead state-event sampler was validated in the second smoke.
+## Intentionally stopped baseline
 
-## Tomorrow remaining work
+Old exact3924d7b cadence run started21:58:52SGT and was intentionally stopped after951054ms (~15.85min), four actual observations, because the app source changed. It is NOT a12h pass. Reports preserved as `.work/validation/soak-baseline-3924d7b-stopped.json` and `.log`. Managed exec session3454 is terminal; old sleep inhibitor released. `.work/STOP_SOAK` was removed after terminal status confirmed. Do not resume or duplicate that stopped instance.
 
-1. Read actual soak report/log and verify its PID/process if still running. If passed, copy report to release/soak-result.json (and optionally docs/validation), attach status/actual duration/samples to release/validation-results.json. If failed, investigate concrete error and rerun only affected checks/builds. Do not infer12h completion from configuration or a stale snapshot.
-2. Reverify release hashes against SHA256SUMS. Package/source revision must remain3924d7b unless application code was intentionally changed and all relevant packages regenerated. The current source archive is exact, already CRC checked. Do not regenerate the manifest blindly from a later docs-only HEAD and mislabel the build source.
-3. Check docs/README and handoff for factual limits, not feature promises. Final deliver in Chinese with clickable absolute project/install/source/reference links, one interface preview, short startup instructions and exact Linux/Windows/macOS evidence. User asked for delivery tomorrow, not a premature completed claim tonight.
-4. Stop/disable the one-shot follow-up after delivery; mark persistent goal complete only when the requested work and delivery are actually done. No remote GitHub publication is authorized or performed. Never stage .work/release/models/runtimes/venv/node_modules. No subagents authorized/spawned.
+## Next release / overnight actions
+
+1. Confirm new targeted/source stress/visual checks, commit the clean updated source and record its revision. Refresh BOTH Linux and Windows artifacts from that commit, plus matching source ZIP; do not accidentally archive the old391 source. Native helper is unchanged and need not be rebuilt.
+2. Run actual Linux packaged21 E2E (sandbox/DPI2/native/local speech/all mic flags), static package checks, ZIP CRCs, source CRC and SHA sums. Update release/validation-results.json and handoff to new revision/counts64/21. Do not copy stale manifests/preview counts.
+3. Start a new12h cadence run against the new exact Linux executable, after confirming no active prior soak. Use systemd-inhibit sleep scope and Xvfb,5min interval, hourly renderer reload. Record session/PID/hash/start/end estimate here. It must actually finish before claiming12h passed. Its report/log are .work/validation/soak.json/.log. No cloud account/physical control.
+4. Final delivery tomorrow: copy actual soak result into release, attach actual status/duration/samples; verify hashes and exact source match. If it fails, investigate concrete error and rerun only affected checks. Native Windows/macOS behavior remains unverified. User planned later checks on other machines; do not claim remote CI executed.
+5. Deliver in Chinese with absolute links to project, builds, source, references and a preview. Stop follow-up after delivery and mark goal complete only when all required work/delivery finished. No GitHub publication authorized. Never stage .work/release/models/runtimes/venv/node_modules.
 
 ## Tomorrow delivery
 

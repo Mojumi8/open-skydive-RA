@@ -754,6 +754,34 @@ test('disabling desktop sharing prevents a cached desktop image from entering a 
   const context = JSON.parse(Array.isArray(content) ? content[0].text : content);
   expect(context.observation?.source).not.toBe('desktop');
 });
+test('persists an optional Linux private-desktop client preset without starting the external engine', async () => {
+  const page = await application.firstWindow();
+  const before = await page.evaluate(() => window.ra.bootstrap());
+  test.skip(before.platform !== 'linux', 'The upstream private-desktop option is Linux-only.');
+  await page.locator('.settings-nav').click();
+  await page.getByRole('button', { name: 'Tool servers', exact: true }).click();
+  await page.getByRole('button', { name: 'Add private-desktop bridge (Linux)', exact: true }).click();
+  const panel = page
+    .locator('.external-server')
+    .filter({ has: page.getByRole('heading', { name: 'Private-desktop service bridge', exact: true }) });
+  await expect(panel.getByLabel(/^Installed executable/)).toHaveValue('opendyv');
+  await expect(panel.getByLabel('Arguments · JSON array', { exact: true })).toHaveValue(
+    '["mcp","--ghost","--ghost-size","1280x720"]',
+  );
+  await page.getByRole('button', { name: 'Save changes', exact: true }).click();
+  await expect
+    .poll(async () => {
+      const b = await page.evaluate(() => window.ra.bootstrap());
+      return b.settings.externalServers.find((s) => s.name === 'Private-desktop service bridge')?.args;
+    })
+    .toEqual(['mcp', '--ghost', '--ghost-size', '1280x720']);
+  expect(
+    (await page.evaluate(() => window.ra.externalTools())).some(
+      (t) => t.serverName === 'Private-desktop service bridge',
+    ),
+  ).toBe(false);
+  await page.evaluate((settings) => window.ra.saveSettings(settings), before.settings);
+});
 test('quits cleanly with hidden browser and helper processes', async () => {
   const closed = application.waitForEvent('close', { timeout: 8000 });
   await application.evaluate(({ app }) => {

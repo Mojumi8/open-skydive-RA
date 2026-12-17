@@ -48,6 +48,10 @@ try {
   });
   let page = await app.firstWindow();
   await page.waitForSelector('.hero');
+  await page.addInitScript(() => {
+    window.__fixtureSpoken = [];
+    speechSynthesis.speak = (utterance) => window.__fixtureSpoken.push(utterance.text);
+  });
   await page.evaluate(
     async ({ workspace, url }) => {
       const b = await window.ra.bootstrap();
@@ -66,6 +70,7 @@ try {
           },
         ],
         activeProviderId: 'fixture',
+        voice: { ...b.settings.voice, speak: true },
       });
     },
     { workspace, url: `http://127.0.0.1:${server.address().port}/v1` },
@@ -73,6 +78,7 @@ try {
   await page.reload();
   await page.waitForSelector('.hero');
   const metrics = [];
+  let cappedSpeechChecks = 0;
   const start = Date.now();
   for (let i = 0; i < iterations; i++) {
     const state = await page.evaluate(
@@ -105,6 +111,12 @@ try {
     );
     if (state.status !== 'done' || state.errors.length)
       throw new Error('Repeated session failure: ' + JSON.stringify(state));
+    await page.waitForFunction(
+      (expected) => window.__fixtureSpoken.at(-1) === expected,
+      `Note ${i} retained.`,
+      { timeout: 5000 },
+    );
+    if (state.eventCount === 600) cappedSpeechChecks++;
     if (i % 10 === 0 || i === iterations - 1) {
       const memory = await app.evaluate(({ app }) =>
         app.getAppMetrics().reduce((total, p) => total + (p.memory?.workingSetSize || 0), 0),
@@ -117,6 +129,19 @@ try {
   if (files.length !== iterations) throw new Error('An output was lost or overwritten');
   if ((await readFile(join(workspace, `notes/note-${iterations - 1}.md`), 'utf8')) !== content)
     throw new Error('Output content changed');
+  await page.waitForFunction(
+    () => {
+      const e = document.querySelector('.conversation');
+      return e && e.scrollHeight - e.scrollTop - e.clientHeight <= 5;
+    },
+    undefined,
+    { timeout: 5000 },
+  );
+  const finalScroll = await page.locator('.conversation').evaluate((e) => ({
+    scrollHeight: e.scrollHeight,
+    scrollTop: e.scrollTop,
+    clientHeight: e.clientHeight,
+  }));
   await page.reload();
   await page.waitForSelector('.hero');
   const restored = await page.evaluate(() => window.ra.bootstrap());
@@ -131,11 +156,18 @@ try {
     calls,
     outputs: files.length,
     retainedEvents: restored.run.events.length,
+    speechRepliesAtEventLimit: cappedSpeechChecks,
+    speechOutput:
+      'speechSynthesis.speak is replaced by a test recorder: this verifies UI reply dispatch, not physical audio.',
+    finalScroll,
     durationMs: Date.now() - start,
     metrics,
   };
   await mkdir('.work/validation', { recursive: true });
-  await writeFile('.work/validation/repeated-session.json', JSON.stringify(report, null, 2));
+  await writeFile(
+    process.env.RA_SESSION_REPORT || '.work/validation/repeated-session.json',
+    JSON.stringify(report, null, 2),
+  );
   console.log(
     JSON.stringify({
       iterations,

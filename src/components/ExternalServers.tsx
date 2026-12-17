@@ -3,10 +3,12 @@ import { useState } from 'react';
 import type { ExternalServer, ExternalTool } from '../../shared/types';
 export function ExternalServers({
   servers,
+  platform,
   onChange,
   onError,
 }: {
   servers: ExternalServer[];
+  platform: string;
   onChange: (s: ExternalServer[]) => void;
   onError: (m: string) => void;
 }) {
@@ -17,14 +19,24 @@ export function ExternalServers({
   const [result, setResult] = useState('');
   const patch = (id: string, p: Partial<ExternalServer>) =>
     onChange(servers.map((s) => (s.id === id ? { ...s, ...p } : s)));
-  const add = (official = false) =>
+  const add = (mode: 'custom' | 'service' | 'private' = 'custom') =>
     onChange([
       ...servers,
       {
         id: crypto.randomUUID(),
-        name: official ? 'Official-service bridge' : 'Research tool server',
-        command: official ? 'opendyv' : '',
-        args: official ? ['mcp'] : [],
+        name:
+          mode === 'private'
+            ? 'Private-desktop service bridge'
+            : mode === 'service'
+              ? 'Official-service bridge'
+              : 'Research tool server',
+        command: mode !== 'custom' ? 'opendyv' : '',
+        args:
+          mode === 'private'
+            ? ['mcp', '--ghost', '--ghost-size', '1280x720']
+            : mode === 'service'
+              ? ['mcp']
+              : [],
       },
     ]);
   return (
@@ -46,14 +58,26 @@ export function ExternalServers({
           </p>
         </div>
       </section>
-      <div className="inline-row">
+      <div className="inline-row" style={{ flexWrap: 'wrap' }}>
         <button className="secondary" onClick={() => add()}>
           <Plus size={15} /> Add tool server
         </button>
-        <button className="secondary" onClick={() => add(true)}>
+        <button className="secondary" onClick={() => add('service')}>
           <Link size={15} /> Add official-service bridge
         </button>
+        {platform === 'linux' && (
+          <button className="secondary" onClick={() => add('private')}>
+            <Link size={15} /> Add private-desktop bridge (Linux)
+          </button>
+        )}
       </div>
+      {platform === 'linux' && (
+        <p className="muted">
+          The private-desktop preset uses the installed client's separate desktop. Its applications still
+          have your normal file access. Add supported launch applications in Arguments; setup and
+          verification limits are in the bundled bridge guide.
+        </p>
+      )}
       {servers.map((server) => (
         <section key={server.id} className="panel settings-form external-server">
           <div className="section-top">

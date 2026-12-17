@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17T13:22:38.783Z",
+  "date": "2026-12-17T14:15:02.003Z",
   "platform": "linux",
   "iterations": 200,
   "model": "isolated local protocol fixture",
@@ -7,111 +7,118 @@
   "calls": 400,
   "outputs": 200,
   "retainedEvents": 600,
-  "durationMs": 15379,
+  "speechRepliesAtEventLimit": 115,
+  "speechOutput": "speechSynthesis.speak is replaced by a test recorder: this verifies UI reply dispatch, not physical audio.",
+  "finalScroll": {
+    "scrollHeight": 19083,
+    "scrollTop": 18428,
+    "clientHeight": 652
+  },
+  "durationMs": 18848,
   "metrics": [
     {
       "iteration": 1,
-      "workingSetKiB": 590616,
-      "eventCount": 6
+      "workingSetKiB": 596272,
+      "eventCount": 7
     },
     {
       "iteration": 11,
-      "workingSetKiB": 603148,
-      "eventCount": 66
+      "workingSetKiB": 609348,
+      "eventCount": 77
     },
     {
       "iteration": 21,
-      "workingSetKiB": 695060,
-      "eventCount": 126
+      "workingSetKiB": 674516,
+      "eventCount": 147
     },
     {
       "iteration": 31,
-      "workingSetKiB": 722876,
-      "eventCount": 186
+      "workingSetKiB": 691180,
+      "eventCount": 217
     },
     {
       "iteration": 41,
-      "workingSetKiB": 760912,
-      "eventCount": 246
+      "workingSetKiB": 699724,
+      "eventCount": 287
     },
     {
       "iteration": 51,
-      "workingSetKiB": 783544,
-      "eventCount": 306
+      "workingSetKiB": 724556,
+      "eventCount": 357
     },
     {
       "iteration": 61,
-      "workingSetKiB": 788820,
-      "eventCount": 366
+      "workingSetKiB": 747216,
+      "eventCount": 427
     },
     {
       "iteration": 71,
-      "workingSetKiB": 858072,
-      "eventCount": 426
+      "workingSetKiB": 764632,
+      "eventCount": 497
     },
     {
       "iteration": 81,
-      "workingSetKiB": 869272,
-      "eventCount": 486
+      "workingSetKiB": 772528,
+      "eventCount": 567
     },
     {
       "iteration": 91,
-      "workingSetKiB": 888352,
-      "eventCount": 546
+      "workingSetKiB": 772208,
+      "eventCount": 600
     },
     {
       "iteration": 101,
-      "workingSetKiB": 896560,
+      "workingSetKiB": 775220,
       "eventCount": 600
     },
     {
       "iteration": 111,
-      "workingSetKiB": 919572,
+      "workingSetKiB": 777936,
       "eventCount": 600
     },
     {
       "iteration": 121,
-      "workingSetKiB": 918528,
+      "workingSetKiB": 779684,
       "eventCount": 600
     },
     {
       "iteration": 131,
-      "workingSetKiB": 925884,
+      "workingSetKiB": 784120,
       "eventCount": 600
     },
     {
       "iteration": 141,
-      "workingSetKiB": 933984,
+      "workingSetKiB": 747744,
       "eventCount": 600
     },
     {
       "iteration": 151,
-      "workingSetKiB": 932080,
+      "workingSetKiB": 750576,
       "eventCount": 600
     },
     {
       "iteration": 161,
-      "workingSetKiB": 840832,
+      "workingSetKiB": 750664,
       "eventCount": 600
     },
     {
       "iteration": 171,
-      "workingSetKiB": 845648,
+      "workingSetKiB": 752636,
       "eventCount": 600
     },
     {
       "iteration": 181,
-      "workingSetKiB": 841020,
+      "workingSetKiB": 752428,
       "eventCount": 600
     },
     {
       "iteration": 191,
-      "workingSetKiB": 825656,
+      "workingSetKiB": 773584,
       "eventCount": 600
     },
     {
       "iteration": 200,
-      "workingSetKiB": 832356,
+      "workingSetKiB": 794540,
       "eventCount": 600
     }
   ]

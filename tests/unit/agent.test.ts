@@ -81,6 +81,22 @@ it('blocks new tasks while archiving a session before resetting its conversation
   expect(agent.isBusy()).toBe(false);
   expect(execute).not.toHaveBeenCalled();
 });
+it('retains the action intent when cancellation happens during an automated tool call', async () => {
+  vi.mocked(complete).mockResolvedValueOnce(write);
+  const { agent, store, execute } = setup();
+  store.settings.approvalMode = 'workspace';
+  execute.mockImplementationOnce(async () => {
+    expect(
+      store.run.events.some((e: any) => e.type === 'status' && e.action?.tool === 'write_file'),
+    ).toBe(true);
+    await agent.stop();
+    return { note: 'A tool may already have made a partial change when cancelled.' };
+  });
+  await agent.start('Record an interruptible operation.');
+  expect(store.run.status).toBe('stopped');
+  expect(store.run.events.some((e: any) => e.action?.tool === 'write_file')).toBe(true);
+  expect(store.run.events.some((e: any) => e.type === 'tool')).toBe(false);
+});
 it('rejects a contradictory done + action proposal', async () => {
   vi.mocked(complete).mockResolvedValueOnce(write.replace('"done":false', '"done":true'));
   const { agent, store, execute } = setup();

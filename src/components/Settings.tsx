@@ -17,11 +17,13 @@ import { ExternalServers } from './ExternalServers';
 export function SettingsPanel({
   value,
   diagnostics,
+  platform,
   onSave,
   onError,
 }: {
   value: SettingsType;
   diagnostics: Diagnostic[];
+  platform: string;
   onSave: (v: SettingsType) => Promise<void>;
   onError: (m: string) => void;
 }) {
@@ -461,6 +463,7 @@ export function SettingsPanel({
       )}
       {tab === 'tools' && (
         <ExternalServers
+          platform={platform}
           servers={draft.externalServers}
           onChange={(externalServers) => patch({ externalServers })}
           onError={onError}

@@ -266,6 +266,7 @@ export function App() {
         speechSynthesis.cancel();
         const settings = current.current?.settings;
         if (/^(stop|cancel|停止|取消)[.!。！]?$/i.test(text)) {
+          void captureRef.current?.stop();
           void window.ra.stop();
           return;
         }
@@ -310,7 +311,7 @@ export function App() {
       }
     }
     end.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [data?.run.events.length]);
+  }, [data?.run.events.at(-1)?.id]);
   async function choose() {
     try {
       const path = await window.ra.chooseWorkspace();
@@ -556,6 +557,7 @@ export function App() {
           key={data.settings.activeProviderId + data.settings.locale}
           value={data.settings}
           diagnostics={data.diagnostics}
+          platform={data.platform}
           onSave={saveSettings}
           onError={setError}
         />
@@ -954,8 +956,8 @@ export function App() {
           <section className="panel settings-form wide">
             <h2>Create a research monitor</h2>
             <p className="muted">
-              Runs while the app stays open. Changes can start an assistant task when it is idle;
-              proposed changes still require review.
+              Runs while the app stays open. Changes can start an assistant task when it is idle; actions
+              follow your selected review mode. Recipes and external engines always require approval.
             </p>
             <label className="field">
               <span>Source</span>

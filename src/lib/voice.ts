@@ -27,10 +27,19 @@ export class VoiceCapture {
       this.speech.interimResults = false;
       this.speech.lang = settings.language === 'auto' ? 'en-US' : settings.language;
       this.speech.onresult = (event: any) => {
-        for (let i = event.resultIndex; i < event.results.length; i++)
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (generation !== this.generation) break;
           if (event.results[i].isFinal) this.deliver(event.results[i][0].transcript, settings);
+        }
       };
-      this.speech.onerror = (e: any) => this.onError(`Speech recognition: ${e.error}`);
+      this.speech.onerror = (e: any) => {
+        if (generation !== this.generation) return;
+        this.onError(`Speech recognition: ${e.error}`);
+        void this.stop();
+      };
+      this.speech.onend = () => {
+        if (generation === this.generation) void this.stop();
+      };
       this.speech.start();
       this.onState('listening');
       return;
@@ -46,6 +55,19 @@ export class VoiceCapture {
         return;
       }
       this.stream = stream;
+      for (const track of stream.getAudioTracks()) {
+        track.addEventListener(
+          'ended',
+          () => {
+            if (generation !== this.generation) return;
+            this.onError(
+              'Microphone disconnected or permission was revoked. Reconnect the device and enable listening again.',
+            );
+            void this.stop();
+          },
+          { once: true },
+        );
+      }
       this.audio = new AudioContext();
       const source = this.audio.createMediaStreamSource(this.stream);
       const analyser = this.audio.createAnalyser();
@@ -62,6 +84,11 @@ export class VoiceCapture {
       const record = () => {
         const chunks: Blob[] = [];
         this.recorder = new MediaRecorder(this.stream!, { mimeType: mime });
+        this.recorder.onerror = () => {
+          if (generation !== this.generation) return;
+          this.onError('Microphone recording failed. Check the device and enable listening again.');
+          void this.stop();
+        };
         this.recorder.ondataavailable = (e) => {
           if (e.data.size) chunks.push(e.data);
         };

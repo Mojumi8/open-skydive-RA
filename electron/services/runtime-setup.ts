@@ -10,25 +10,27 @@ export function runtimePython() {
     process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python',
   );
 }
+export function runtimeCandidates(
+  platform: NodeJS.Platform = process.platform,
+  override = process.env.RA_PYTHON,
+) {
+  if (override) return [{ command: override, args: [] as string[] }];
+  return platform === 'win32'
+    ? ['3.12', '3.11', '3.13']
+        .map((version) => ({ command: 'py', args: ['-' + version] }))
+        .concat([{ command: 'python', args: [] }])
+    : ['python3.12', 'python3.11', 'python3.13', 'python3'].map((command) => ({
+        command,
+        args: [] as string[],
+      }));
+}
 export async function setupRuntime(voice: boolean, signal: AbortSignal) {
   const root = app.isPackaged ? process.resourcesPath : app.getAppPath();
   const target = join(app.getPath('userData'), 'python-runtime');
   await mkdir(app.getPath('userData'), { recursive: true });
   let python = runtimePython();
   if (!existsSync(python)) {
-    const candidates = process.env.RA_PYTHON
-      ? [{ command: process.env.RA_PYTHON, args: [] }]
-      : process.platform === 'win32'
-        ? [
-            { command: 'py', args: ['-3.12'] },
-            { command: 'python', args: [] },
-          ]
-        : [
-            { command: 'python3.12', args: [] },
-            { command: 'python3.11', args: [] },
-            { command: 'python3.13', args: [] },
-            { command: 'python3', args: [] },
-          ];
+    const candidates = runtimeCandidates();
     let created = false;
     let error = '';
     for (const candidate of candidates) {

@@ -68,6 +68,8 @@ The app uses your own provider and account. API keys belong in the Settings pass
 
 The **official-service bridge** preset runs the installed client listed in [references](docs/REFERENCES.md) with `mcp`. Install and sign in to that client using its own workflow first. This app does not extract its account token or claim an official Skydive API. A delegated engine retains its own permissions, screen/microphone handling, action policy and account requirements. Generic MCP interaction and nested confirmation forms have a test fixture; a real official-service session remains unverified.
 
+Linux also has an optional private-desktop client preset. It configures the installed client's separate display; its applications still have normal user file access, and its dependencies/account remain external. See the [bridge setup and boundaries](docs/OFFICIAL_SERVICE_BRIDGE.md).
+
 To expose this app’s tools to Codex or Claude, open **Settings → Workspace & control → Show MCP configuration**. Merge the generated server entry into your existing client configuration. Keep the desktop app open. The stdio server connects through an authenticated local pipe/socket, not a public network listener. An external agent cannot approve itself through the MCP interface.
 
 ## Build and verify
@@ -100,6 +102,7 @@ Optional real engineering checks use `RA_RUN_ENGINEERING=1` with the external so
 - [First session / 中文快速开始](docs/GETTING_STARTED.md)
 - [Platform setup and limits](docs/PLATFORMS.md)
 - [Validation record](docs/VALIDATION.md)
+- [Requirements and evidence](docs/REQUIREMENTS_AUDIT.md)
 - [Reference projects and researched repository catalog](docs/REFERENCES.md)
 - [Original asset prompts](docs/ASSET_PROMPTS.md)
 - [Development checkpoint](docs/PROJECT_STATUS.md)

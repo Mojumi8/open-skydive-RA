@@ -31,6 +31,8 @@ These are unofficial clients. The current app provides an optional stdio MCP ada
 
 The earlier 516-entry repository catalog is preserved as [reference-catalog.csv](research/reference-catalog.csv). It includes alternatives, frameworks, clients/tools, robotics, resources and entries requiring verification. A catalog entry is not an endorsement or evidence of production quality. Repository-level deduplication retains distinct derivatives; ordinary forks were not exhaustively enumerated. It cannot guarantee every repository on GitHub.
 
+The catalog has204 candidate alternatives,27 related frameworks,9 official-service clients,45 tools,13 robotics experiments,27 resources and191 entries awaiting classification/verification. There are no duplicate repository names after case folding.152 entries have no recorded license; do not treat those as verified open-source reuse candidates. Nine selected reference repositories were rechecked via GitHub metadata; the dated [snapshot](research/reference-snapshot.json) records the limited scope. GitHub's detected license is not a substitute for reading all license files.
+
 ## Primary implementation documentation
 
 - [Electron security](https://www.electronjs.org/docs/latest/tutorial/security), [desktop capture](https://www.electronjs.org/docs/latest/api/desktop-capturer), [web contents](https://www.electronjs.org/docs/latest/api/web-contents), [clipboard](https://www.electronjs.org/docs/latest/api/clipboard)
