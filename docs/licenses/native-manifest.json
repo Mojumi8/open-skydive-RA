@@ -18,7 +18,6 @@
         "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
         "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
         "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
-        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
         "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
         "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
         "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
@@ -127,11 +126,7 @@
       "files": [
         "licenses/native/packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE",
         "licenses/native/packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
-        "licenses/native/packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE.BSD",
-        "licenses/native/packaging-26.4/packaging/licenses/__init__.py",
-        "licenses/native/packaging-26.4/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
-        "licenses/native/packaging-26.4/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
-        "licenses/native/packaging-26.4/packaging/licenses/_spdx.py"
+        "licenses/native/packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE.BSD"
       ]
     },
     {
@@ -150,10 +145,6 @@
         "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
         "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
         "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
-        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/__init__.py",
-        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
-        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
-        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/_spdx.py",
         "licenses/native/setuptools-84.2.1/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
         "licenses/native/setuptools-84.2.1/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
         "licenses/native/setuptools-84.2.1/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",

@@ -1,5 +1,33 @@
-import { existsSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
+export function knownNpmCli(prefix: string, kind: 'codex-cli' | 'claude-cli') {
+  const root = join(
+    prefix,
+    'node_modules',
+    ...(kind === 'codex-cli' ? ['@openai', 'codex'] : ['@anthropic-ai', 'claude-code']),
+  );
+  if (kind === 'claude-cli') {
+    const binary = join(root, 'bin', 'claude.exe');
+    if (existsSync(binary)) {
+      let fd: number | undefined;
+      try {
+        fd = openSync(binary, 'r');
+        const header = Buffer.alloc(2);
+        readSync(fd, header, 0, 2, 0);
+        if (header.toString() === 'MZ') return { type: 'native' as const, path: binary };
+      } catch {
+      } finally {
+        if (fd !== undefined) closeSync(fd);
+      }
+    }
+  }
+  const scripts =
+    kind === 'codex-cli'
+      ? [join(root, 'bin', 'codex.js')]
+      : [join(root, 'cli-wrapper.cjs'), join(root, 'cli.js')];
+  const entry = scripts.find(existsSync);
+  return entry ? { type: 'javascript' as const, path: entry } : undefined;
+}
 /** npm .cmd shims are not executed through cmd.exe: resolve known JS entry points instead. */
 export function cliExecutable(command: string, kind: 'codex-cli' | 'claude-cli') {
   if (process.platform !== 'win32') return { command, args: [] as string[], env: process.env };
@@ -14,17 +42,13 @@ export function cliExecutable(command: string, kind: 'codex-cli' | 'claude-cli')
     if (existsSync(exe)) return { command: exe, args: [] as string[], env: process.env };
   }
   for (const path of paths) {
-    const entry = join(
-      path,
-      'node_modules',
-      ...(kind === 'codex-cli'
-        ? ['@openai', 'codex', 'bin', 'codex.js']
-        : ['@anthropic-ai', 'claude-code', 'cli.js']),
-    );
-    if (existsSync(entry))
+    if (name.toLowerCase() !== (kind === 'codex-cli' ? 'codex' : 'claude')) continue;
+    const entry = knownNpmCli(path, kind);
+    if (entry?.type === 'native') return { command: entry.path, args: [] as string[], env: process.env };
+    if (entry)
       return {
         command: process.execPath,
-        args: [entry],
+        args: [entry.path],
         env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
       };
   }

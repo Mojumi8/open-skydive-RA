@@ -109,6 +109,8 @@ async function cliComplete(
   const dir = await mkdtemp(join(tmpdir(), 'open-skydive-ra-'));
   try {
     const cli = p.cliPath?.trim() || (p.kind === 'codex-cli' ? 'codex' : 'claude');
+    const image = p.vision && frame ? frame : undefined;
+    let input = `${system}\n\n${prompt}`;
     let args: string[];
     if (p.kind === 'codex-cli') {
       args = [
@@ -130,8 +132,9 @@ async function cliComplete(
     } else {
       args = [
         '-p',
+        '--safe-mode',
         '--output-format',
-        'json',
+        image ? 'stream-json' : 'json',
         '--tools',
         '',
         '--strict-mcp-config',
@@ -139,20 +142,53 @@ async function cliComplete(
         '{"mcpServers":{}}',
         '--no-session-persistence',
       ];
+      if (image) {
+        args.push('--input-format', 'stream-json', '--verbose');
+        input =
+          JSON.stringify({
+            type: 'user',
+            message: {
+              role: 'user',
+              content: [
+                { type: 'text', text: input },
+                {
+                  type: 'image',
+                  source: { type: 'base64', media_type: 'image/png', data: image.dataUrl.split(',')[1] },
+                },
+              ],
+            },
+            parent_tool_use_id: null,
+          }) + '\n';
+      }
       if (p.model) args.push('--model', p.model);
     }
     const resolved = cliExecutable(cli, p.kind as 'codex-cli' | 'claude-cli');
     const result = await runProcess(resolved.command, [...resolved.args, ...args], {
       cwd: dir,
       env: resolved.env,
-      input: `${system}\n\n${prompt}`,
+      input,
       signal,
       timeout: 180000,
     });
     if (result.code !== 0)
       throw new Error(`${p.name} exited ${result.code}: ${result.stderr.slice(-1200)}`);
     if (p.kind === 'codex-cli') return await readFile(join(dir, 'answer.txt'), 'utf8');
-    const parsed = JSON.parse(result.stdout);
+    const parsed = image
+      ? result.stdout
+          .trim()
+          .split(/\r?\n/)
+          .map((line) => {
+            try {
+              return JSON.parse(line);
+            } catch {
+              return null;
+            }
+          })
+          .filter((x) => x?.type === 'result')
+          .at(-1)
+      : JSON.parse(result.stdout);
+    if (!parsed)
+      throw new Error('Claude CLI returned no final result. Check its version and output format.');
     if (parsed.is_error) throw new Error(parsed.result || 'Claude CLI returned an error');
     return parsed.result || result.stdout;
   } finally {

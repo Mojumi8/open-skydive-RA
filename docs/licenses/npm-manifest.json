@@ -19,7 +19,9 @@
     "name": "@nodable/entities",
     "version": "3.1.0",
     "license": "MIT",
-    "files": []
+    "files": [
+      "npm/750cb3fb63628049.txt"
+    ]
   },
   {
     "name": "@types/debug",

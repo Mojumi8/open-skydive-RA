@@ -3,3 +3,5 @@
 docs/licenses/** -text -whitespace
 docs/licenses/PyGetWindow-LICENSE.txt -whitespace
 docs/licenses/PyRect-LICENSE.txt -whitespace
+# Simulator stdout is retained as recorded.
+docs/validation/*.log -whitespace

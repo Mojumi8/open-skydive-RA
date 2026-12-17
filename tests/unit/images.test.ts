@@ -7,12 +7,10 @@ import { generateImage } from '../../electron/services/images';
 it('accepts a standard base64 image, detects its real format and records provenance', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'ra-image-'));
   const bytes = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0]);
-  const mock = vi
-    .fn()
-    .mockResolvedValue({
-      ok: true,
-      json: async () => ({ data: [{ b64_json: bytes.toString('base64') }] }),
-    });
+  const mock = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({ data: [{ b64_json: bytes.toString('base64') }] }),
+  });
   vi.stubGlobal('fetch', mock);
   try {
     const result = await generateImage(

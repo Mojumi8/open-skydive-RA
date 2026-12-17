@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-17T12:47:20.624Z",
+  "query": "low noise amplifier",
+  "filters": {
+    "fromYear": 2024,
+    "limit": 2
+  },
+  "sources": [
+    {
+      "source": "Crossref",
+      "status": "ok",
+      "durationMs": 3231,
+      "papers": [
+        {
+          "id": "doi:10.36227/techrxiv.176127172.20212350/v1",
+          "title": "High Gain, Low Noise and High Linearity Low Noise Amplifier for 5G Application",
+          "year": 2025,
+          "doi": "10.36227/techrxiv.176127172.20212350/v1",
+          "url": "https://doi.org/10.36227/techrxiv.176127172.20212350/v1"
+        },
+        {
+          "id": "doi:10.1201/9781003459385-3",
+          "title": "Electronic Noise Theory and Its Role in Low-Noise Amplifier Performance",
+          "year": 2026,
+          "doi": "10.1201/9781003459385-3",
+          "url": "https://doi.org/10.1201/9781003459385-3",
+          "venue": "Integrated Ultra-Low Noise Microwave Amplifiers"
+        }
+      ]
+    },
+    {
+      "source": "arXiv",
+      "status": "ok",
+      "durationMs": 748,
+      "papers": [
+        {
+          "id": "http://arxiv.org/abs/2509.02224v1",
+          "title": "2.4-GHz Integrated CMOS Low-Noise Amplifier (English Version)",
+          "year": 2025,
+          "url": "http://arxiv.org/abs/2509.02224v1",
+          "pdfUrl": "https://arxiv.org/pdf/2509.02224v1"
+        },
+        {
+          "id": "http://arxiv.org/abs/2512.00443v1",
+          "title": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+          "year": 2025,
+          "url": "http://arxiv.org/abs/2512.00443v1",
+          "pdfUrl": "https://arxiv.org/pdf/2512.00443v1"
+        }
+      ]
+    }
+  ]
+}

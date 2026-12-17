@@ -7,7 +7,6 @@ export class VoiceCapture {
   private speech?: any;
   private generation = 0;
   private pending: number | undefined;
-  private chunks: Blob[] = [];
   constructor(
     private onText: (text: string) => void,
     private onState: (state: string) => void,
@@ -37,14 +36,16 @@ export class VoiceCapture {
       return;
     }
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
+      this.onState('starting');
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
         video: false,
       });
       if (generation !== this.generation) {
-        this.stream.getTracks().forEach((t) => t.stop());
+        stream.getTracks().forEach((t) => t.stop());
         return;
       }
+      this.stream = stream;
       this.audio = new AudioContext();
       const source = this.audio.createMediaStreamSource(this.stream);
       const analyser = this.audio.createAnalyser();
@@ -59,13 +60,13 @@ export class VoiceCapture {
         lastSpeech = 0,
         start = 0;
       const record = () => {
-        this.chunks = [];
+        const chunks: Blob[] = [];
         this.recorder = new MediaRecorder(this.stream!, { mimeType: mime });
         this.recorder.ondataavailable = (e) => {
-          if (e.data.size) this.chunks.push(e.data);
+          if (e.data.size) chunks.push(e.data);
         };
         this.recorder.onstop = async () => {
-          const blob = new Blob(this.chunks, { type: mime });
+          const blob = new Blob(chunks, { type: mime });
           if (generation !== this.generation || blob.size < 500) return;
           if (this.pending === generation) {
             this.onError('Still transcribing the previous phrase. Please wait for Listening.');

@@ -383,17 +383,23 @@ export function SettingsPanel({
           )}
           {draft.voice.mode === 'local' && (
             <label className="field">
-              <span>Whisper model</span>
-              <select
+              <span>Whisper model or local directory</span>
+              <input
+                aria-label="Whisper model or local directory"
+                list="whisper-models"
                 value={draft.voice.localModel}
                 onChange={(e) => voice({ localModel: e.target.value })}
-              >
+                placeholder="small, or a local CTranslate2 model directory"
+              />
+              <datalist id="whisper-models">
                 {['tiny', 'base', 'small', 'medium', 'large-v3'].map((m) => (
-                  <option key={m}>{m}</option>
+                  <option key={m} value={m} />
                 ))}
-              </select>
+              </datalist>
               <small>
-                Install: npm run native:setup -- --voice. The first use downloads the selected model.
+                Use the optional runtime installer above. The first online use downloads model weights. A
+                local CTranslate2 directory works offline; multilingual models are recommended for
+                Chinese.
               </small>
             </label>
           )}
@@ -415,6 +421,20 @@ export function SettingsPanel({
               />
             </label>
           </div>
+          <label className="field">
+            <span>Recognition vocabulary · optional</span>
+            <textarea
+              value={draft.voice.vocabulary}
+              onChange={(e) => voice({ vocabulary: e.target.value })}
+              maxLength={2000}
+              rows={2}
+              placeholder="e.g. KiCad, ngspice, MOSFET, 电阻, 电容"
+            />
+            <small>
+              Short hints for software names, components and units. Supported by local Whisper and speech
+              APIs with a prompt field. Review the transcript before enabling automatic submission.
+            </small>
+          </label>
           <label className="toggle-line">
             <div>
               <strong>Submit spoken instructions automatically</strong>

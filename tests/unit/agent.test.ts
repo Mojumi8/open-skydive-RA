@@ -60,6 +60,27 @@ it('stop releases pending approvals and prevents execution', async () => {
   expect(execute).not.toHaveBeenCalled();
   expect(store.run.status).toBe('stopped');
 });
+it('blocks new tasks while archiving a session before resetting its conversation', async () => {
+  const { store, agent, execute } = setup();
+  let release!: () => void;
+  const archive = vi.fn(
+    () =>
+      new Promise<void>((r) => {
+        release = r;
+      }),
+  );
+  Object.assign(store, { archiveSession: archive });
+  const previousId = store.run.id;
+  const reset = agent.reset();
+  expect(agent.isBusy()).toBe(true);
+  await expect(agent.start('Race this reset.')).rejects.toThrow('session change');
+  release();
+  await reset;
+  expect(store.run.id).not.toBe(previousId);
+  expect(store.run.events).toHaveLength(0);
+  expect(agent.isBusy()).toBe(false);
+  expect(execute).not.toHaveBeenCalled();
+});
 it('rejects a contradictory done + action proposal', async () => {
   vi.mocked(complete).mockResolvedValueOnce(write.replace('"done":false', '"done":true'));
   const { agent, store, execute } = setup();
@@ -90,4 +111,37 @@ it('supports explicitly selected workspace automation while retaining command re
   await agent.start('Save the research note.');
   expect(execute).toHaveBeenCalledTimes(1);
   expect(store.run.status).toBe('done');
+});
+it('does not let a text-only model guess native desktop coordinates', async () => {
+  vi.mocked(complete).mockResolvedValueOnce(
+    JSON.stringify({
+      message: 'Click the field.',
+      action: {
+        tool: 'desktop_click',
+        args: { x: 200, y: 100 },
+        reason: 'Test unobserved coordinates.',
+      },
+      done: false,
+    }),
+  );
+  const { agent, store, execute } = setup();
+  await agent.start('Inspect the desktop.');
+  expect(execute).not.toHaveBeenCalled();
+  expect(store.run.status).toBe('error');
+  expect(store.run.events.some((e: any) => e.text.includes('Vision input'))).toBe(true);
+});
+it('bounds saved tool evidence without changing the action being executed', async () => {
+  const { agent, store } = setup();
+  const action = {
+    tool: 'write_file' as const,
+    args: { path: 'large.md', content: 'x'.repeat(100000) },
+    reason: 'Save full output',
+  };
+  await agent.event('tool', 'y'.repeat(100000), action, { path: 'large.md', text: 'z'.repeat(200000) });
+  expect(action.args.content.length).toBe(100000);
+  const event = store.run.events[0] as any;
+  expect(event.action.args.content).toBeUndefined();
+  expect(event.action.args.contentSha256).toMatch(/^[a-f0-9]{64}$/);
+  expect(event.data.truncated).toBe(true);
+  expect(JSON.stringify(event).length).toBeLessThan(65000);
 });

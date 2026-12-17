@@ -71,6 +71,7 @@ export const settingsSchema = z.object({
     autoSubmit: z.boolean().default(false),
     speak: z.boolean().default(false),
     localModel: z.string().default('small'),
+    vocabulary: z.string().max(2000).default(''),
   }),
 });
 export type Settings = z.infer<typeof settingsSchema>;
@@ -84,6 +85,7 @@ export type Frame = {
   cursor?: { x: number; y: number };
 };
 export const toolNames = [
+  'software_check',
   'external_mcp_action',
   'literature_search',
   'read_document',
@@ -128,6 +130,12 @@ export type Paper = {
   doi?: string;
   pdfUrl?: string;
   publicationType?: string;
+  venue?: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  publisher?: string;
+  authorNames?: { given?: string; family?: string; literal?: string }[];
   url: string;
   abstract?: string;
   source: 'Crossref' | 'arXiv';
@@ -148,6 +156,13 @@ export type RunState = {
   pending?: { id: string; action: Action; form?: ApprovalForm };
   startedAt?: number;
   finishedAt?: number;
+};
+export type SessionSummary = {
+  id: string;
+  title: string;
+  workspace: string;
+  updatedAt: number;
+  eventCount: number;
 };
 export type Artifact = { name: string; path: string; size: number; modified: number; preview?: string };
 export type Monitor = {
@@ -171,6 +186,7 @@ export type Bootstrap = {
   platform: string;
 };
 export type AppEvent =
+  | { type: 'frame-cleared' }
   | { type: 'run'; run: RunState }
   | { type: 'frame'; frame: Frame }
   | { type: 'papers'; papers: Paper[] }
@@ -197,6 +213,7 @@ export interface RAApi {
   listModels(provider: Provider): Promise<string[]>;
   testProvider(provider: Provider): Promise<string>;
   diagnostics(): Promise<Diagnostic[]>;
+  softwareDiagnostics(): Promise<Diagnostic[]>;
   voiceCancel(): Promise<void>;
   transcribe(audio: ArrayBuffer, mime: string): Promise<string>;
   watch(path: string, instruction: string, interval: number): Promise<Monitor[]>;
@@ -209,6 +226,8 @@ export interface RAApi {
   mcpConfig(): Promise<{ claude: unknown; codex: string }>;
   exportSession(): Promise<string>;
   newSession(): Promise<RunState>;
+  sessions(): Promise<SessionSummary[]>;
+  restoreSession(id: string): Promise<RunState>;
   onEvent(listener: (event: AppEvent) => void): () => void;
 }
 declare global {

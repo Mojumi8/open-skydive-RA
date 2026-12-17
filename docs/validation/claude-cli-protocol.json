@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-17T12:48:33.671Z",
+  "cli": "2.1.351 (Claude Code)",
+  "platform": "linux",
+  "transport": "real CLI against isolated local Anthropic-compatible SSE fixture",
+  "paidInference": false,
+  "decision": {
+    "message": "READY",
+    "action": null,
+    "done": true
+  },
+  "hasImage": true,
+  "requests": 1
+}

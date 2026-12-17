@@ -1,5 +1,8 @@
-import type { Action, AppEvent, ApprovalForm, Frame, RunEvent } from '../../shared/types';
-import { boundedHistory } from './context';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import type { Action, AppEvent, ApprovalForm, Frame, RunEvent, Settings } from '../../shared/types';
+import { settingsSchema } from '../../shared/types';
+import { boundedEvents, boundedEvidence, boundedHistory } from './context';
 import { complete, parseDecision } from './providers';
 import { Store } from './store';
 import { requiresReviewFor, toolArgs, toolInstructions } from './tools';
@@ -7,6 +10,7 @@ export class Agent {
   private controller?: AbortController;
   private review?: { id: string; resolve: (allow: boolean, values?: Record<string, unknown>) => void };
   private busy = false;
+  private changingSession = false;
   constructor(
     private store: Store,
     private emit: (e: AppEvent) => void,
@@ -19,12 +23,38 @@ export class Agent {
     await this.store.persist();
   }
   async event(type: RunEvent['type'], text: string, action?: Action, data?: unknown) {
-    this.store.run.events.push({ id: crypto.randomUUID(), at: Date.now(), type, text, action, data });
-    if (this.store.run.events.length > 600) this.store.run.events.splice(0, 50);
+    let recordedAction = action;
+    if (action?.tool === 'write_file' && typeof action.args.content === 'string') {
+      recordedAction = {
+        ...action,
+        args: {
+          path: action.args.path,
+          contentCharacters: action.args.content.length,
+          contentSha256: createHash('sha256').update(action.args.content).digest('hex'),
+          contentPreview: action.args.content.slice(0, 600),
+          note: 'Full content is retained in the versioned workspace artifact.',
+        },
+      };
+    }
+    const recordedText =
+      text.length > 30000
+        ? text.slice(0, 29900) +
+          '\n[Session text truncated; inspect the source or artifact for the full result.]'
+        : text;
+    this.store.run.events.push({
+      id: crypto.randomUUID(),
+      at: Date.now(),
+      type,
+      text: recordedText,
+      action: recordedAction,
+      data: boundedEvidence(data),
+    });
+    this.store.run.events = boundedEvents(this.store.run.events);
     await this.update();
   }
   async start(prompt: string) {
-    if (this.busy) throw new Error('A task is already running. Stop it before starting another.');
+    if (this.isBusy())
+      throw new Error('A task or session change is already running. Wait or stop it first.');
     this.busy = true;
     this.controller = new AbortController();
     const signal = this.controller.signal;
@@ -49,6 +79,16 @@ export class Agent {
               workspace: this.store.settings.workspace,
               desktopControl: this.store.settings.desktopEnabled,
               screenSharing: this.store.settings.observeDesktop,
+              observation: frame
+                ? {
+                    source: frame.source,
+                    width: frame.width,
+                    height: frame.height,
+                    capturedAt: frame.capturedAt,
+                    displayId: frame.displayId,
+                    cursor: frame.cursor,
+                  }
+                : null,
               recentConversation: this.store.run.events
                 .filter((e) => e.type === 'user' || e.type === 'assistant')
                 .slice(-12)
@@ -70,6 +110,11 @@ export class Agent {
         }
         const action = decision.action;
         action.args = toolArgs[action.tool].parse(action.args);
+        if (!provider.vision && ['desktop_click', 'annotate'].includes(action.tool)) {
+          throw new Error(
+            'Coordinate-based desktop actions require Vision input on an image-capable model. Enable it in Settings or use the independent browser with observed element positions.',
+          );
+        }
         if (requiresReviewFor(action, this.store.settings.approvalMode)) {
           this.store.run.status = 'review';
           const id = crypto.randomUUID();
@@ -128,7 +173,8 @@ export class Agent {
     }
   }
   async external(action: Action, callerSignal?: AbortSignal) {
-    if (this.busy) throw new Error('The research assistant is already running a task.');
+    if (this.isBusy())
+      throw new Error('The research assistant is already running a task or changing sessions.');
     action.args = toolArgs[action.tool].parse(action.args);
     this.busy = true;
     this.controller = new AbortController();
@@ -221,12 +267,46 @@ export class Agent {
     }
   }
   isBusy() {
-    return this.busy;
+    return this.busy || this.changingSession;
   }
   async reset() {
-    if (this.busy) throw new Error('Stop the current task before starting a new session.');
-    this.store.run = { id: crypto.randomUUID(), status: 'idle', events: [] };
-    await this.update();
-    return this.store.run;
+    return this.changeSession(async () => {
+      await this.store.archiveSession();
+      this.store.run = { id: crypto.randomUUID(), status: 'idle', events: [] };
+      await this.update();
+      return this.store.run;
+    });
+  }
+  async restore(id: string) {
+    return this.changeSession(async () => {
+      if (id === this.store.run.id) return this.store.run;
+      const run = await this.store.archivedSession(id);
+      await this.store.archiveSession();
+      this.store.run = run;
+      await this.update();
+      return this.store.run;
+    });
+  }
+  async configure(input: Settings) {
+    const parsed = settingsSchema.parse(input);
+    return this.changeSession(async () => {
+      const changed = resolve(parsed.workspace) !== resolve(this.store.settings.workspace);
+      if (changed) await this.store.archiveSession();
+      const result = await this.store.saveSettings(parsed);
+      if (changed) {
+        this.store.run = { id: crypto.randomUUID(), status: 'idle', events: [] };
+        await this.update();
+      }
+      return result;
+    });
+  }
+  private async changeSession<T>(task: () => Promise<T>): Promise<T> {
+    if (this.isBusy()) throw new Error('Stop the current task before changing settings or sessions.');
+    this.changingSession = true;
+    try {
+      return await task();
+    } finally {
+      this.changingSession = false;
+    }
   }
 }

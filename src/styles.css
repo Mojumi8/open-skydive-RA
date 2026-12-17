@@ -1837,6 +1837,52 @@ nav button svg {
 .file-preview {
   width: 880px;
 }
+.session-history {
+  width: 700px;
+}
+.session-history h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.session-history > input {
+  width: 100%;
+  margin-bottom: 15px;
+}
+.session-list {
+  display: grid;
+  gap: 10px;
+}
+.session-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px;
+  border: 1px solid #dce8cf;
+  border-radius: 8px;
+  background: #f5f9f0;
+}
+.session-row > div {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.session-row strong {
+  font-size: 13px;
+  color: #476b35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-row span,
+.session-row code {
+  font-size: 10px;
+  color: #6a805b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .file-preview pre {
   font-size: 12px;
   background: #f3f8eb;
@@ -2138,4 +2184,66 @@ nav button svg {
   font-size: 10px;
   color: #7d8e72;
   margin-left: auto;
+}
+
+.software-check {
+  margin-bottom: 24px;
+  padding: 22px 24px;
+}
+.software-check h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.software-check p {
+  margin: 0;
+  font-size: 12px;
+}
+.software-status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.software-status {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  min-width: 135px;
+  max-width: 240px;
+}
+.software-status .status-dot {
+  margin-top: 4px;
+}
+.software-status strong {
+  font-size: 12px;
+}
+.software-status small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.voice-global-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid #b9d5bf;
+  background: #e8f3e7;
+  color: #285d3d;
+  border-radius: 7px;
+  font-size: 11px;
+}
+.paper-venue {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 4px 0;
 }

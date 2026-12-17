@@ -1,9 +1,9 @@
 import { _electron as electron, expect, test, type ElectronApplication } from '@playwright/test';
+import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 let application: ElectronApplication, dir: string, server: Server, api: string;
 let responses: unknown[] = [];
@@ -171,6 +171,9 @@ test('decline and emergency stop never execute pending writes', async () => {
   ];
   await page.evaluate(() => window.ra.run('Propose a write.'));
   await expect(page.getByRole('button', { name: 'Decline', exact: true })).toBeVisible();
+  await expect(page.evaluate(() => window.ra.chooseWorkspace())).rejects.toThrow(
+    'Stop the current task',
+  );
   await page.getByRole('button', { name: 'Decline', exact: true }).click();
   await expect
     .poll(() => page.evaluate(async () => (await window.ra.bootstrap()).run.status))
@@ -258,7 +261,12 @@ test('native screenshot, approved click, Unicode paste and annotation on an isol
   });
   await page.evaluate(async () => {
     const b = await window.ra.bootstrap();
-    await window.ra.saveSettings({ ...b.settings, desktopEnabled: true, observeDesktop: true });
+    await window.ra.saveSettings({
+      ...b.settings,
+      providers: b.settings.providers.map((p) => ({ ...p, vision: true })),
+      desktopEnabled: true,
+      observeDesktop: true,
+    });
   });
   await application.evaluate(async ({ clipboard }) => clipboard.writeText('preserve my clipboard'));
   const f = await page.evaluate(() => window.ra.observe('desktop'));
@@ -394,6 +402,9 @@ test('MCP exposes real research tools and cannot bypass local approval', async (
     await client.connect(transport);
     const list = await client.listTools();
     expect(list.tools.map((t) => t.name)).toContain('ra_action');
+    const schemas = await client.callTool({ name: 'ra_tools', arguments: {} });
+    expect(JSON.stringify(schemas)).toContain('xScale');
+    expect(JSON.stringify(schemas)).toContain('software_check');
     const status = await client.callTool({ name: 'ra_status', arguments: {} });
     expect(JSON.stringify(status)).toContain('workspace');
     const request = client.callTool({
@@ -460,13 +471,13 @@ test('PDF extraction returns actual page text to the model', async () => {
       fixture.destroy();
     }
   });
-  await writeFile(join(dir, 'workspace', 'experiment.pdf'), Buffer.from(pdf));
+  await writeFile(join(dir, 'workspace', '电路-μV.pdf'), Buffer.from(pdf));
   responses = [
     {
       message: 'Read the experiment PDF.',
       action: {
         tool: 'read_document',
-        args: { path: 'experiment.pdf', startPage: 1, endPage: 1 },
+        args: { path: '电路-μV.pdf', startPage: 1, endPage: 1 },
         reason: 'Extract actual page text.',
       },
       done: false,
@@ -601,6 +612,147 @@ test('local Whisper transcribes real audio through the desktop IPC', async () =>
   );
   expect(transcript.toLowerCase()).toContain('country');
   expect(transcript.toLowerCase()).toContain('americans');
+});
+test('Mandarin local speech preserves a configured technical vocabulary hint through IPC', async () => {
+  test.skip(process.env.RA_MANDARIN_TEST !== '1', 'Optional small Whisper model and Mandarin fixture.');
+  const page = await application.firstWindow();
+  const bytes = await readFile(join(process.cwd(), '.work/voice-check/asr_example_zh.wav'));
+  await page.evaluate(async () => {
+    const b = await window.ra.bootstrap();
+    await window.ra.saveSettings({
+      ...b.settings,
+      voice: {
+        ...b.settings.voice,
+        mode: 'local',
+        localModel: 'small',
+        language: 'zh',
+        vocabulary: '达摩院，语音识别模型。电阻，电容，KiCad，ngspice。',
+      },
+    });
+  });
+  const transcript = await page.evaluate(
+    async (audio) => window.ra.transcribe(new Uint8Array(audio).buffer, 'audio/wav'),
+    [...bytes],
+  );
+  expect(transcript).toContain('达摩院');
+  expect(transcript).toContain('语音识别模型');
+  await mkdir('.work/validation', { recursive: true });
+  await writeFile(
+    '.work/validation/mandarin-speech.json',
+    JSON.stringify(
+      {
+        date: new Date().toISOString(),
+        model: 'small',
+        language: 'zh',
+        compute: 'CPU/int8',
+        fixtureSha256: 'a1bd32dc78493c123f9625a66deee562aed2895f53fbc39f2cca3be7e6f4f20f',
+        vocabulary: '达摩院，语音识别模型。电阻，电容，KiCad，ngspice。',
+        transcript,
+        scope: 'One public speech file through desktop IPC; no physical microphone accuracy claim.',
+      },
+      null,
+      2,
+    ),
+  );
+});
+test('archives sessions, separates research folders and restores without replaying tools', async () => {
+  const page = await application.firstWindow();
+  const originalWorkspace = join(dir, 'workspace');
+  const otherWorkspace = join(dir, 'another-research-project');
+  await mkdir(otherWorkspace);
+  await page.evaluate(
+    async ({ workspace, url }) => {
+      const b = await window.ra.bootstrap();
+      await window.ra.saveSettings({
+        ...b.settings,
+        workspace,
+        providers: [
+          {
+            id: 'history-fixture',
+            name: 'History fixture',
+            kind: 'openai',
+            baseUrl: url + '/v1',
+            model: 'test',
+            vision: false,
+          },
+        ],
+        activeProviderId: 'history-fixture',
+      });
+      await window.ra.newSession();
+    },
+    { workspace: originalWorkspace, url: api },
+  );
+  responses = [{ message: 'RC history retained.', action: null, done: true }];
+  await page.evaluate(() => window.ra.run('Session archive fixture: RC analysis.'));
+  await expect(page.getByText('RC history retained.', { exact: true })).toBeVisible();
+  const before = await page.evaluate(() => window.ra.bootstrap());
+  await page.getByRole('button', { name: 'New session', exact: true }).click();
+  await expect(page.getByText('RC history retained.', { exact: true })).toHaveCount(0);
+  const archive = (await page.evaluate(() => window.ra.sessions())).find((s) => s.id === before.run.id);
+  expect(archive?.title).toBe('Session archive fixture: RC analysis.');
+  await page.evaluate(async (workspace) => {
+    const b = await window.ra.bootstrap();
+    await window.ra.saveSettings({ ...b.settings, workspace });
+  }, otherWorkspace);
+  await expect(page.evaluate((id) => window.ra.restoreSession(id), before.run.id)).rejects.toThrow(
+    'research folder',
+  );
+  responses = [{ message: 'New project context only.', action: null, done: true }];
+  await page.evaluate(() => window.ra.run('Discuss the other project.'));
+  await expect(page.getByText('New project context only.', { exact: true })).toBeVisible();
+  expect(JSON.stringify(requests.at(-1))).not.toContain('RC history retained.');
+  await page.evaluate(async (workspace) => {
+    const b = await window.ra.bootstrap();
+    await window.ra.saveSettings({ ...b.settings, workspace });
+  }, originalWorkspace);
+  const callCount = requests.length;
+  await page.getByRole('button', { name: 'Session history', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Session history' });
+  await dialog.getByRole('textbox', { name: 'Filter session history' }).fill('Session archive fixture');
+  await dialog.getByRole('button', { name: 'Restore', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText('RC history retained.', { exact: true })).toBeVisible();
+  expect(requests.length).toBe(callCount);
+  expect((await page.evaluate(() => window.ra.bootstrap())).run.events).toEqual(before.run.events);
+});
+test('disabling desktop sharing prevents a cached desktop image from entering a new task', async () => {
+  test.skip(process.env.RA_NATIVE_TEST !== '1', 'Desktop sharing is only tested inside isolated Xvfb.');
+  const page = await application.firstWindow();
+  await page.evaluate(
+    async ({ url, workspace }) => {
+      const b = await window.ra.bootstrap();
+      await window.ra.saveSettings({
+        ...b.settings,
+        workspace,
+        observeDesktop: true,
+        providers: [
+          {
+            id: 'privacy',
+            name: 'Privacy fixture',
+            kind: 'openai',
+            baseUrl: url + '/v1',
+            model: 'test',
+            vision: true,
+          },
+        ],
+        activeProviderId: 'privacy',
+      });
+    },
+    { url: api, workspace: join(dir, 'workspace') },
+  );
+  const desktop = await page.evaluate(() => window.ra.observe('desktop'));
+  await page.evaluate(async () => {
+    const b = await window.ra.bootstrap();
+    await window.ra.saveSettings({ ...b.settings, observeDesktop: false });
+  });
+  responses = [{ message: 'Desktop sharing is off.', action: null, done: true }];
+  await page.evaluate(() => window.ra.run('Confirm my sharing context.'));
+  await expect(page.getByText('Desktop sharing is off.', { exact: true })).toBeVisible();
+  const body = requests.at(-1);
+  const content = body.messages[1].content;
+  expect(JSON.stringify(content)).not.toContain(desktop.dataUrl);
+  const context = JSON.parse(Array.isArray(content) ? content[0].text : content);
+  expect(context.observation?.source).not.toBe('desktop');
 });
 test('quits cleanly with hidden browser and helper processes', async () => {
   const closed = application.waitForEvent('close', { timeout: 8000 });

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import Papa from 'papaparse';
 import { Workspace } from '../core/workspace';
 function escape(s: string) {
@@ -62,6 +63,7 @@ export async function plotCsv(
       {
         createdAt: new Date().toISOString(),
         source: args.path,
+        sourceSha256: createHash('sha256').update(text).digest('hex'),
         columns: [args.x, args.y],
         validRows: points.length,
         droppedRows: parsed.data.length - points.length,

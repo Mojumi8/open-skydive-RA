@@ -1,4 +1,3 @@
-import { literatureFiltersSchema } from '../shared/types';
 import {
   app,
   BrowserWindow,
@@ -18,6 +17,7 @@ import { z } from 'zod';
 import {
   actionSchema,
   externalServerSchema,
+  literatureFiltersSchema,
   providerSchema,
   type Action,
   type AppEvent,
@@ -42,6 +42,7 @@ import { nativeCall, pasteDesktop } from './services/native';
 import { plotCsv } from './services/plot';
 import { runRecipe } from './services/recipes';
 import { setupRuntime } from './services/runtime-setup';
+import { softwareDiagnostics } from './services/software';
 import { transcribe } from './services/voice';
 let stopShortcut = 'CommandOrControl+Alt+Shift+S';
 let voiceShortcut = 'CommandOrControl+Shift+Space';
@@ -149,6 +150,15 @@ async function annotate(args: any) {
     throw new Error('Screen sharing is required for desktop annotations.');
   overlay?.close();
   const display = screen.getPrimaryDisplay();
+  if (
+    !lastFrame ||
+    lastFrame.source !== 'desktop' ||
+    Date.now() - lastFrame.capturedAt > 60000 ||
+    lastFrame.displayId !== String(display.id)
+  )
+    throw new Error('Observe the current desktop again before annotating it.');
+  if (args.x >= lastFrame.width || args.y >= lastFrame.height)
+    throw new Error('Annotation coordinates exceed the selected desktop screenshot.');
   const scaleX = display.bounds.width / (lastFrame?.width || display.bounds.width),
     scaleY = display.bounds.height / (lastFrame?.height || display.bounds.height);
   overlay = new BrowserWindow({
@@ -178,9 +188,10 @@ async function annotate(args: any) {
       ),
   );
   overlay.showInactive();
+  const annotation = overlay;
   setTimeout(() => {
-    overlay?.close();
-    overlay = undefined;
+    if (!annotation.isDestroyed()) annotation.close();
+    if (overlay === annotation) overlay = undefined;
   }, 6500);
   return 'Annotation shown for 6.5 seconds.';
 }
@@ -188,6 +199,8 @@ async function execute(action: Action, signal: AbortSignal): Promise<unknown> {
   const a: any = action.args;
   let result: unknown;
   switch (action.tool) {
+    case 'software_check':
+      return softwareDiagnostics(signal);
     case 'external_mcp_action':
       return external.call(a.server, a.tool, a.arguments, signal);
     case 'literature_search': {
@@ -208,7 +221,7 @@ async function execute(action: Action, signal: AbortSignal): Promise<unknown> {
       result = await downloadPaper(workspace(), a.url, a.path, signal);
       break;
     case 'list_files':
-      return workspace().list();
+      return workspace().browse(a.path, a.offset, a.limit);
     case 'read_file': {
       const content = await workspace().read(a.path);
       const lines = content.split('\n');
@@ -232,6 +245,7 @@ async function execute(action: Action, signal: AbortSignal): Promise<unknown> {
             runId: store.run.id,
             reason: action.reason,
             kind: 'assistant-created artifact',
+            contentSha256: createHash('sha256').update(a.content).digest('hex'),
           },
           null,
           2,
@@ -272,8 +286,11 @@ async function execute(action: Action, signal: AbortSignal): Promise<unknown> {
     case 'annotate':
       return annotate(a);
     case 'run_recipe':
-      result = await runRecipe(workspace(), a.recipe, a.path, signal);
-      break;
+      try {
+        return await runRecipe(workspace(), a.recipe, a.path, signal);
+      } finally {
+        await artifacts();
+      }
     case 'watch_file':
       return watch(a.path, a.instruction, a.interval);
     case 'image_generate':
@@ -284,6 +301,8 @@ async function execute(action: Action, signal: AbortSignal): Promise<unknown> {
         throw new Error('Enable desktop control in Settings first.');
       if (!lastFrame || lastFrame.source !== 'desktop' || Date.now() - lastFrame.capturedAt > 60000)
         throw new Error('Observe the desktop again before controlling it.');
+      if (lastFrame.displayId !== String(screen.getPrimaryDisplay().id))
+        throw new Error('The primary display changed. Observe it again before controlling it.');
       overlay?.close();
       overlay = undefined;
       const restoreMain = main.isFocused();
@@ -402,18 +421,32 @@ function register() {
   }));
   handle('settings', async (value) => {
     if (agent.isBusy()) throw new Error('Stop the task before changing settings.');
-    const result = await store.saveSettings(value);
+    const previousWorkspace = store.settings.workspace;
+    const result = await agent.configure(value);
+    if (
+      previousWorkspace !== store.settings.workspace ||
+      (!store.settings.observeDesktop && lastFrame?.source === 'desktop')
+    ) {
+      lastFrame = undefined;
+      emit({ type: 'frame-cleared' });
+    }
+    if (previousWorkspace !== store.settings.workspace) await artifacts();
     monitors.clear();
     return result;
   });
   handle('workspace', async () => {
+    if (agent.isBusy()) throw new Error('Stop the current task before changing the workspace.');
     const r = await dialog.showOpenDialog(main, {
       properties: ['openDirectory', 'createDirectory'],
       title: 'Choose research workspace',
     });
     if (r.canceled) return null;
+    if (agent.isBusy()) throw new Error('Stop the current task before changing the workspace.');
     const path = r.filePaths[0];
-    await store.saveSettings({ ...store.publicSettings(), workspace: path });
+    await agent.configure({ ...store.publicSettings(), workspace: path });
+    monitors.clear();
+    lastFrame = undefined;
+    emit({ type: 'frame-cleared' });
     await artifacts();
     return path;
   });
@@ -447,6 +480,21 @@ function register() {
     doi: z.string().optional(),
     pdfUrl: z.string().url().optional(),
     publicationType: z.string().optional(),
+    venue: z.string().max(5000).optional(),
+    volume: z.string().max(100).optional(),
+    issue: z.string().max(100).optional(),
+    pages: z.string().max(500).optional(),
+    publisher: z.string().max(2000).optional(),
+    authorNames: z
+      .array(
+        z.object({
+          given: z.string().max(500).optional(),
+          family: z.string().max(500).optional(),
+          literal: z.string().max(500).optional(),
+        }),
+      )
+      .max(2000)
+      .optional(),
     url: z.string().url(),
     abstract: z.string().max(50000).optional(),
     source: z.enum(['Crossref', 'arXiv']),
@@ -489,6 +537,7 @@ function register() {
     return testProvider({ ...provider, apiKey: provider.apiKey ?? store.key(provider.id) });
   });
   handle('diagnostics', diagnostics);
+  handle('software-diagnostics', () => softwareDiagnostics());
   handle('voice-cancel', () => {
     speechController?.abort();
     speechController = undefined;
@@ -528,6 +577,8 @@ function register() {
     return path;
   });
   handle('session-new', () => agent.reset());
+  handle('sessions', () => store.sessions());
+  handle('session-restore', (id) => agent.restore(z.string().uuid().parse(id)));
   handle('external-connect', (value) => {
     if (agent.isBusy()) throw new Error('Stop the current task before connecting a server.');
     return external.connect(externalServerSchema.parse(value));
@@ -579,10 +630,13 @@ if (mcpMode) {
       emit,
       execute,
       async () => {
-        if (lastFrame && Date.now() - lastFrame.capturedAt < 2000) return lastFrame;
-        if (lastFrame?.source === 'browser' && browser.page) return observe('browser');
+        const browserOpen = browser.page && !browser.page.isDestroyed();
+        const mayReuseFrame =
+          lastFrame?.source === 'desktop' ? store.settings.observeDesktop : browserOpen;
+        if (lastFrame && mayReuseFrame && Date.now() - lastFrame.capturedAt < 2000) return lastFrame;
+        if (lastFrame?.source === 'browser' && browserOpen) return observe('browser');
         if (store.settings.observeDesktop) return observe('desktop');
-        return browser.page ? observe('browser') : undefined;
+        return browserOpen ? observe('browser') : undefined;
       },
       () => external?.context() || [],
     );
@@ -625,6 +679,8 @@ if (mcpMode) {
           status: store.run.status,
           screenSharing: store.settings.observeDesktop,
           desktopControl: store.settings.desktopEnabled,
+          approvalMode: store.settings.approvalMode,
+          externalTools: external.tools(),
         };
       if (method === 'observe')
         return observe(z.object({ source: z.enum(['browser', 'desktop']) }).parse(args).source);
@@ -650,6 +706,7 @@ if (mcpMode) {
         nodeIntegration: false,
         sandbox: true,
         webSecurity: true,
+        backgroundThrottling: false,
       },
     });
     main.setMenuBarVisibility(false);

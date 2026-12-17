@@ -13,3 +13,7 @@ playwright-report/
 .work/
 
 native-runtime/
+!docs/validation/*.log
+
+__pycache__/
+*.py[cod]

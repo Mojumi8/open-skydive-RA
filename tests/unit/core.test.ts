@@ -174,3 +174,18 @@ it('starts with an empty file list when the remembered workspace was removed', a
   const w = new Workspace(root);
   expect(await w.list()).toEqual([]);
 });
+it('browses deep project directories with explicit pagination', async () => {
+  const w = new Workspace(dir);
+  await mkdir(join(dir, 'src/module/deep'), { recursive: true });
+  await writeFile(join(dir, 'src/module/deep/circuit.py'), '# circuit model');
+  await writeFile(join(dir, 'a.txt'), 'a');
+  await writeFile(join(dir, 'b.txt'), 'b');
+  const first = await w.browse('', 0, 1);
+  expect(first.entries[0].kind).toBe('directory');
+  expect(first.nextOffset).toBe(1);
+  const second = await w.browse('', first.nextOffset!, 1);
+  expect(second.entries[0].path).not.toBe(first.entries[0].path);
+  const nested = await w.browse('src/module/deep');
+  expect(nested.entries[0].path).toBe(join('src/module/deep', 'circuit.py'));
+  await expect(w.browse('../outside')).rejects.toThrow('inside');
+});

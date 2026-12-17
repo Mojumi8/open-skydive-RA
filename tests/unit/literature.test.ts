@@ -1,5 +1,5 @@
-import { it, expect, vi } from 'vitest';
-import { searchLiterature } from '../../electron/services/literature';
+import { expect, it, vi } from 'vitest';
+import { parseArxivFeed, searchLiterature, toBibtex } from '../../electron/services/literature';
 it('uses publication dates, excludes media components and sends date filters to Crossref', async () => {
   const fetch = vi.fn().mockResolvedValue({
     ok: true,
@@ -44,13 +44,11 @@ it('uses publication dates, excludes media components and sends date filters to 
 it('parses real Atom fields and preserves a PDF link without inventing it', async () => {
   vi.stubGlobal(
     'fetch',
-    vi
-      .fn()
-      .mockResolvedValue({
-        ok: true,
-        text: async () =>
-          `<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>https://arxiv.org/abs/2601.00001v1</id><title> A circuit\n paper </title><published>2026-01-01T00:00:00Z</published><author><name>A Researcher</name></author><summary>Evidence.</summary><link title="pdf" type="application/pdf" href="https://arxiv.org/pdf/2601.00001v1"/></entry></feed>`,
-      }),
+    vi.fn().mockResolvedValue({
+      ok: true,
+      text: async () =>
+        `<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>https://arxiv.org/abs/2601.00001v1</id><title> A circuit\n paper </title><published>2026-01-01T00:00:00Z</published><author><name>A Researcher</name></author><summary>Evidence.</summary><link title="pdf" type="application/pdf" href="https://arxiv.org/pdf/2601.00001v1"/></entry></feed>`,
+    }),
   );
   try {
     const [p] = await searchLiterature('circuits', 'arXiv', undefined, { fromYear: 2026 });
@@ -76,4 +74,33 @@ it('keeps citation keys stable when library ordering changes', async () => {
   const key = (s: string) => s.match(/^@\w+\{([^,]+)/)![1];
   expect(key(toBibtex([a]))).toBe(key(toBibtex([a, b])));
   expect(toBibtex([a])).toContain('@inproceedings');
+});
+it('does not save an arXiv error feed as a paper', () => {
+  expect(() =>
+    parseArxivFeed(
+      '<feed><entry><id>http://arxiv.org/api/errors#incorrect_id_format_for_1</id><title>Error</title><summary>Invalid identifier.</summary></entry></feed>',
+    ),
+  ).toThrow('Invalid identifier');
+});
+it('retains venue and author structure in citations without inventing a dissertation degree', () => {
+  const p = {
+    id: 'doi:10.1/journal',
+    title: 'A CMOS circuit',
+    authors: ['Jane van Example'],
+    authorNames: [{ given: 'Jane', family: 'van Example' }],
+    year: 2026,
+    url: 'https://doi.org/10.1/journal',
+    source: 'Crossref' as const,
+    publicationType: 'journal-article',
+    venue: 'Journal of circuits',
+    volume: '12',
+    issue: '3',
+    pages: '10-20',
+  };
+  const bib = toBibtex([p]);
+  expect(bib).toContain('journal = {Journal of circuits}');
+  expect(bib).toContain('author = {van Example, Jane}');
+  expect(bib).toContain('pages = {10--20}');
+  expect(toBibtex([{ ...p, publicationType: 'dissertation' }])).toContain('@misc');
+  expect(toBibtex([{ ...p, publicationType: 'dissertation' }])).not.toContain('@phdthesis');
 });

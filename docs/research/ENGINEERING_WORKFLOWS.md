@@ -12,6 +12,8 @@ Research date: 2026-12-17. Structured adapters are preferred where documented; t
 | Scientific communication | Literature review, citation collection, results figures, research hypotheses | Crossref/arXiv metadata, BibTeX exports, SVG from CSV, optional image API for clearly labeled conceptual art | [Crossref REST](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), [arXiv API](https://info.arxiv.org/help/api/user-manual.html) |
 | Other engineering software | MATLAB/Simulink, LTspice, Cadence/Virtuoso, ADS, COMSOL, ANSYS, LabVIEW, Origin | Screen assistance only in this version; generated scripts can be reviewed and exported, but there are no dedicated validated adapters | Do not label a generic screen controller as a native integration |
 
+See the [expanded engineering software map](ENGINEERING_SOFTWARE.md) for upstream interfaces and implementation boundaries.
+
 ## Practical workflows to validate
 
 1. **RC filter investigation:** inspect a netlist -> explain R/C and cutoff assumptions -> run baseline with ngspice -> inspect actual output -> prepare a bounded sweep -> compare data with units -> write a reproducibility note. Retain the original input.

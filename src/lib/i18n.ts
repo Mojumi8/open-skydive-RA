@@ -7,6 +7,7 @@ const en = {
   settings: 'Settings',
   assistant: 'Research assistant',
   newSession: 'New session',
+  sessionHistory: 'Session history',
   private: 'Your private research space',
   heading: 'Your research, in motion.',
   subtitle:
@@ -89,6 +90,7 @@ const zh: typeof en = {
   settings: '设置',
   assistant: '科研助理',
   newSession: '新会话',
+  sessionHistory: '历史会话',
   private: '你的私人研究空间',
   heading: '让研究，持续向前。',
   subtitle: '从第一个问题到可复现的结果。让助理理解上下文，跟随你的思路一起工作。',
@@ -163,6 +165,7 @@ const zh: typeof en = {
 const other: Record<string, Partial<typeof en>> = {
   ja: {
     newSession: '新しいセッション',
+    sessionHistory: 'セッション履歴',
     private: '自分だけの研究スペース',
     subtitle: '最初の問いから再現可能な結果まで。文脈を理解するアシスタントと研究を進めましょう。',
     send: '指示を送信',
@@ -242,6 +245,7 @@ const other: Record<string, Partial<typeof en>> = {
   },
   de: {
     newSession: 'Neue Sitzung',
+    sessionHistory: 'Sitzungsverlauf',
     private: 'Ihr persönlicher Forschungsraum',
     subtitle:
       'Von der ersten Frage zum reproduzierbaren Ergebnis. Arbeiten Sie mit einer Assistenz, die den Kontext versteht.',
@@ -322,6 +326,7 @@ const other: Record<string, Partial<typeof en>> = {
   },
   es: {
     newSession: 'Nueva sesión',
+    sessionHistory: 'Historial de sesiones',
     private: 'Tu espacio privado de investigación',
     subtitle:
       'De la primera pregunta a un resultado reproducible. Trabaja con un asistente que comprende el contexto.',
@@ -402,6 +407,7 @@ const other: Record<string, Partial<typeof en>> = {
   },
   fr: {
     newSession: 'Nouvelle session',
+    sessionHistory: 'Historique des sessions',
     private: 'Votre espace privé de recherche',
     subtitle:
       'De la première question à un résultat reproductible. Travaillez avec un assistant qui comprend le contexte.',

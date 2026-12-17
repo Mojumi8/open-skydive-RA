@@ -19,6 +19,7 @@ const api: RAApi = {
   listModels: (p) => invoke('models', p),
   testProvider: (p) => invoke('provider-test', p),
   diagnostics: () => invoke('diagnostics'),
+  softwareDiagnostics: () => invoke('software-diagnostics'),
   voiceCancel: () => invoke('voice-cancel'),
   transcribe: (b, m) => invoke('transcribe', b, m),
   watch: (p, i, t) => invoke('watch', p, i, t),
@@ -31,6 +32,8 @@ const api: RAApi = {
   mcpConfig: () => invoke('mcp-config'),
   exportSession: () => invoke('session-export'),
   newSession: () => invoke('session-new'),
+  sessions: () => invoke('sessions'),
+  restoreSession: (id) => invoke('session-restore', id),
   onEvent: (listener) => {
     const handler = (_: Electron.IpcRendererEvent, e: AppEvent) => listener(e);
     ipcRenderer.on('ra:event', handler);

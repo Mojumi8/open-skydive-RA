@@ -103,7 +103,7 @@ export const presets: Provider[] = [
     kind: 'claude-cli',
     baseUrl: '',
     model: '',
-    vision: false,
+    vision: true,
     cliPath: 'claude',
   },
 ];
@@ -127,5 +127,6 @@ export const defaultSettings: Settings = {
     autoSubmit: false,
     speak: false,
     localModel: 'small',
+    vocabulary: '',
   },
 };

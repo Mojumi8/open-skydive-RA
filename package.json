@@ -17,11 +17,13 @@
     "check": "tsc --noEmit",
     "native:setup": "node scripts/setup-native.mjs",
     "native:build": "node scripts/build-native.mjs",
-    "package": "npm run build && electron-builder",
-    "package:linux": "npm run build && electron-builder --linux dir AppImage deb",
-    "package:win": "npm run build && electron-builder --win nsis zip",
-    "package:mac": "npm run build && electron-builder --mac dmg zip",
-    "doctor": "node scripts/doctor.mjs"
+    "package": "npm run build && node scripts/package.mjs",
+    "package:linux": "npm run build && node scripts/package.mjs linux",
+    "package:win": "npm run build && node scripts/package.mjs win",
+    "package:mac": "npm run build && node scripts/package.mjs mac",
+    "doctor": "node scripts/doctor.mjs",
+    "test:live-literature": "node scripts/validate-literature.mjs",
+    "test:claude-protocol": "node scripts/validate-claude-cli.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
@@ -42,7 +44,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.4",
     "electron": "^45.8.1",
-    "electron-builder": "^26.8.0",
+    "electron-builder": "26.18.1",
     "esbuild": "^0.28.2",
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
@@ -72,7 +74,17 @@
       },
       {
         "from": "docs",
-        "to": "docs"
+        "to": "docs",
+        "filter": [
+          "**/*",
+          "!PROJECT_STATUS.md",
+          "!DEVELOPMENT_PLAN.md",
+          "!licenses/overrides/**/*"
+        ]
+      },
+      {
+        "from": "examples",
+        "to": "examples"
       }
     ],
     "linux": {
@@ -161,6 +173,5 @@
     "node": ">=22.12.0",
     "npm": ">=10"
   },
-  "desktopName": "open-skydive-RA.desktop",
-  "homepage": "file:///opt/open-skydive-RA/resources/docs/GETTING_STARTED.md"
+  "desktopName": "open-skydive-RA.desktop"
 }

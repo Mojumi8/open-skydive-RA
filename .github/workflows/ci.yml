@@ -21,7 +21,6 @@ jobs:
           python-version: '3.12'
       - run: npm ci
       - run: node node_modules/electron/install.js
-      - run: npx playwright install chromium
       - run: npm run native:setup
       - run: npm run check
       - run: npm test
@@ -31,11 +30,11 @@ jobs:
       - run: npm run test:e2e
         if: runner.os != 'Linux'
       - run: npm run native:build
-      - run: npx electron-builder --linux AppImage
+      - run: node scripts/package.mjs linux
         if: runner.os == 'Linux'
-      - run: npx electron-builder --win nsis zip
+      - run: node scripts/package.mjs win
         if: runner.os == 'Windows'
-      - run: npx electron-builder --mac zip --config.mac.identity=null
+      - run: npx electron-builder --mac zip --publish never --config.mac.identity=null
         if: runner.os == 'macOS'
       - uses: actions/upload-artifact@v4
         if: always()
@@ -43,6 +42,7 @@ jobs:
           name: open-skydive-RA-${{ runner.os }}
           path: |
             release/*AppImage
+            release/*deb
             release/*exe
             release/*zip
             test-results/*.png

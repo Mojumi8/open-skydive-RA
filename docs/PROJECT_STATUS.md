@@ -1,6 +1,6 @@
 # Active development checkpoint
 
-Updated 2026-12-17 20:26 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
+Updated 2026-12-17 21:49 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
 
 ## Environment
 
@@ -14,23 +14,25 @@ Provider/API/local/CLI adapters, model discovery, bounded one-action loop, revie
 
 ## Evidence so far
 
-- 34 unit/integration checks passed including real ngspice42 and Jupyter; a new real KiCad9.0.9 DRC integration also passed. One combined KiCad run omitted RA_NGSPICE and failed its ngspice setup (not code); final engineering run must set all overrides.
-- 14 Electron E2E scenarios passed against source production build. The **same 14 passed against the actual Linux unpacked release with Chromium sandbox enabled**, including native input, PDF helper, independent browser, MCP gates/forms, global emergency shortcut, voice request cancellation, capture excluding the assistant, real local Whisper and shutdown. Added localization persistence test is being finalized (select accessible label fixed; rebuild needed).
-- Actual installed Codex CLI0.163.0-alpha.10.2, using existing login normally, passed a READY contract and an actual netlist-read -> ideal RC cutoff workflow. Evidence `docs/validation/live-codex-rc.json`: ~29.6s, 1kohm/100nF ->1591.55Hz, correctly marked calculated/not measured. No Claude installation or Chinese/cloud model account tested. Other protocol tests use deterministic fixtures.
-- Live Crossref metadata worked. arXiv Atom parsing/date/PDF fields fixture-tested; live endpoint check pending. Stable citation keys and publication date handling tested.
-- Real ngspice RC81rows, 1kHz gain~-1.44507dB; log `docs/validation/ngspice-rc-baseline.log`. Real Jupyter separate-output execution. Real local Whisper tiny CPU/int8; pinned av>=14,<17 for faster-whisper1.2.1 compatibility. No physical microphone/device validation yet.
-- Linux native helper `native-bin/linux-x64/ra-native` ~35MB, original ctypes X11/XTEST, pypdf; excludes PyAutoGUI and Python Xlib on Linux. Tested fractional/offset host geometry and isolated DPI2 desktop.
-- Linux AppImage167MB and Debian141MB built; unpacked release tested. They predate latest localization/one speech-pipe handler and newest docs, so rebuild before final delivery. Debian metadata points to bundled local getting-started documentation, no fictional public website.
-- Windows portable zip176MB cross-built earlier, needs latest rebuild. Embedded official CPython3.14.11 x64 (~41MB) assembled with verified published SHA and pinned input/PDF dependencies. `native-runtime/windows-x64/RUNTIME_PROVENANCE.json`. No Windows executable run on Linux. Native helper platform directories prevent packaging a Linux ELF into Windows/macOS.
-- npm audit production report0 advisories. Full npm audit had reached0 before recent metadata-only changes. Original dependency notices in docs/licenses and THIRD_PARTY_NOTICES.md; preserved legally required original texts (.gitattributes excludes whitespace normalization/checks there).
+- Source production build/typecheck pass. Unit/integration suite has expanded to 60 passing checks across14 files with all engineering overrides, including all seven real recipe paths (KiCad DRC/ERC/export, ngspice, Jupyter, pytest, Icarus). Real ngspice42, KiCad9.0.9 DRC, Jupyter and Icarus12.0 compile all exercised.
+- Full source E2E19 checks passed at2×DPI with sandbox, English/Mandarin/local VAD flags and forced Python ASCII environment. Actual unpacked Linux release previously passed14 E2E with Chromium sandbox enabled; those artifacts are now stale.
+- New simulated-microphone E2E passed against latest source (21:35): global voice toggle reopens collapsed panel, real VAD + tiny Whisper continues while app hidden, emergency Stop works after panel collapsed again, visible microphone badge clears. No physical microphone tested.
+- Actual installed Codex0.163.0-alpha.10.2 used existing login and passed real netlist reading -> ideal RC cutoff1591.55Hz. Evidence docs/validation/live-codex-rc.json. Vendor Claude2.1.351 passed actual stream-json image protocol against isolated local Anthropic fixture; no Claude account used. Chinese/cloud model APIs untested with real accounts.
+- Live Crossref and arXiv literature requests passed, docs/validation/live-literature.json. Structured author/venue/page metadata and BibTeX, proper error feeds and arXiv3.1s request spacing added.
+- Repeated-session stress200 sequential tasks,400 local fixture model calls,200 notes + provenance, bounded600 events, reload passed. Latest report .work/validation/repeated-session.json (~15.4s; memory metrics not a formal benchmark). Copy final report into docs/validation.
+- Real Whisper English tiny and Mandarin small CPU/int8 tested. Mandarin vocabulary hint corrected a proper noun in the one public fixture. Vocabulary UI/API/local wiring and real Mandarin IPC check passed. Reproducible scripts/prepare-voice-fixtures.py verifies both public audio SHA values and converts English FLAC to WAV with PyAV; clips are never shipped. av>=14,<17 pin retained. No physical mic claim.
+- Added model history/write payload bounds, action result identity retention, paged workspace browsing, recipe log -> CSV with hashes, software diagnostics, UTF8 helper protocol, annotation freshness/display guards, cached-frame invalidation on sharing off, secrets pruning/state recovery copies.
+- Linux helper35MB built with native X11/XTEST and pypdf, excludes PyAutoGUI/Xlib; rebuilt after latest Python prompt change. Windows official CPython3.14.11 embedded runtime assembled with verified SHA and pinned input/PDF libraries. No Windows binary executed.
+- Linux AppImage167MB/deb141MB and unpacked build exist, stale. Windows NSIS139MB and zip176MB cross-build succeeded; stale. Linux-to-Windows NSIS uses original scripts/nsis-linux.cjs preloader + builder26.18.1 UninstallerReader (version/executable checks), no Wine execution required. macOS native build/signing not performed.
+- npm production audit previously0. NPM208 component records,103 original notice texts,0 missing. Native14 records; original Python licenses retained. Fixed notice collector that incorrectly included Python code/pyc from packaging/licenses; working tree removes8 such files. Preserve all actual legal notices.
 
 ## Remaining priorities
 
-1. Rebuild UI and verify new localization persistence; inspect other pages at common desktop sizes. Check cancellation/focus usability as needed, without repeating passed checks unnecessarily.
-2. Improve engineering workflows where useful: actual KiCad/HDL checks, parameter investigation/reproducibility, broader engineering-software guidance. Do not present screen-only commercial software assistance as native integration.
-3. Update VALIDATION/PLATFORMS with final exact evidence, source setup/test fixtures and release metadata. Add checksum/source archives and readable release handoff. Fix stale claims about no real CLI usage and test-only sandbox limits.
-4. Rebuild Linux AppImage/deb and Windows zip/NSIS after source stabilization. Inspect native helper/resource paths and package notices. Actual Windows/macOS microphone/DPI/TCC remain unverified; CI matrix is configured but not run remotely.
-5. Stage/check/commit checkpoints; preserve legally required notices. Reference CSV516 records is curated research, not a guarantee of all GitHub repositories.
+1. Session history implemented and tested: local archives/index, New session preservation, matching-folder restore without action replay, folder-context isolation, serialization lock blocking concurrent tasks. Two store checks, one agent race check and one complete UI/IPC scenario added. Settings changes clear cached observations and refresh artifacts when the folder changes.
+2. VALIDATION/PLATFORMS/README/getting-started/architecture rewritten for current evidence, glibc2.39, Windows NSIS cross-build, actual Codex vs Claude fixture, vocabulary, privacy and history. Add final refreshed-package results to release manifest after running them. Source fixture env RA_LIVE_CODEX expects an executable path, not1.
+3. Native helper rebuilt. All60 unit/integration checks passed21:44;19 source E2E passed21:42. Production npm audit0. New12-page/size visual walkthrough is running (1440×960 and1100×720); inspect images/overflow before release. Scripts/capture-preview.mjs and verify-release.mjs are original added tools.
+4. Commit source checkpoint (only initial2e2349d currently exists). Then refresh Linux AppImage/deb and Windows NSIS/zip, run Linux packaged regression, inspect platform runtimes/examples/docs/notices, generate source archive/checksums/release manifest. Final package script checks are static for Windows, not execution. Never ship .work, account fixtures, models, venv, caches, development dependencies.
+5. Actual Windows/macOS microphone/DPI/TCC remain unverified; CI matrix configured but not run remotely. Manual independent-browser login window is not implemented. Reference CSV516 is curated research, not all GitHub repositories. Do not broaden scope merely to fill24h; finish concrete release and review evidence carefully.
 
 ## Tomorrow delivery
 

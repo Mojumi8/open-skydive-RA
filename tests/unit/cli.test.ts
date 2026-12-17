@@ -72,3 +72,44 @@ it('keeps Claude external tools and MCP disabled for proposal generation', async
     await rm(dir, { recursive: true, force: true });
   }
 });
+it('sends Claude screenshots through structured input and reads the final stream result', async () => {
+  if (process.platform === 'win32') return;
+  const dir = await mkdtemp(join(tmpdir(), 'ra-claude-image-'));
+  try {
+    const executable = join(dir, 'claude-mock'),
+      captured = join(dir, 'request.json');
+    await writeFile(
+      executable,
+      `#!${process.execPath}\nconst fs=require('fs');let input='';process.stdin.on('data',b=>input+=b);process.stdin.on('end',()=>{fs.writeFileSync(${JSON.stringify(captured)},JSON.stringify({args:process.argv.slice(2),input:JSON.parse(input)}));console.log(JSON.stringify({type:'system',subtype:'init'}));console.log(JSON.stringify({type:'result',is_error:false,result:'Image proposal'}));});`,
+    );
+    await chmod(executable, 0o755);
+    const result = await complete(
+      {
+        id: 'test',
+        name: 'Claude image',
+        kind: 'claude-cli',
+        baseUrl: '',
+        model: '',
+        vision: true,
+        cliPath: executable,
+      },
+      'system boundary',
+      'inspect this',
+      {
+        dataUrl: 'data:image/png;base64,aW1hZ2U=',
+        width: 1,
+        height: 1,
+        source: 'desktop',
+        capturedAt: 1,
+      },
+    );
+    expect(result).toBe('Image proposal');
+    const request = JSON.parse(await readFile(captured, 'utf8'));
+    expect(request.args).toContain('--safe-mode');
+    expect(request.args[request.args.indexOf('--input-format') + 1]).toBe('stream-json');
+    expect(request.input.message.content[1].source.data).toBe('aW1hZ2U=');
+    expect(request.input.message.content[0].text).toContain('system boundary');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

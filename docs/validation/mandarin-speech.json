@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-17T13:42:16.154Z",
+  "model": "small",
+  "language": "zh",
+  "compute": "CPU/int8",
+  "fixtureSha256": "a1bd32dc78493c123f9625a66deee562aed2895f53fbc39f2cca3be7e6f4f20f",
+  "vocabulary": "达摩院，语音识别模型。电阻，电容，KiCad，ngspice。",
+  "transcript": "欢迎大家来体验达摩院推出的语音识别模型。",
+  "scope": "One public speech file through desktop IPC; no physical microphone accuracy claim."
+}

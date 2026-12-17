@@ -35,7 +35,15 @@ export async function transcribe(
     try {
       const path = join(dir, `voice.${extension}`);
       await writeFile(path, Buffer.from(bytes));
-      return await localTranscribe({ path, model: voice.localModel, language: voice.language }, signal);
+      return await localTranscribe(
+        {
+          path,
+          model: voice.localModel,
+          language: voice.language,
+          prompt: voice.vocabulary || undefined,
+        },
+        signal,
+      );
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
@@ -43,7 +51,12 @@ export async function transcribe(
   const form = new FormData();
   form.append('file', new Blob([bytes], { type: mime }), `voice.${extension}`);
   form.append('model', voice.model);
-  if (voice.language !== 'auto') form.append('language', voice.language);
+  if (voice.language !== 'auto')
+    form.append(
+      /^gpt-transcribe(?:$|[-.])/i.test(voice.model) ? 'languages[]' : 'language',
+      voice.language,
+    );
+  if (voice.vocabulary?.trim()) form.append('prompt', voice.vocabulary.trim());
   const response = await fetch(endpoint(voice.baseUrl, 'audio/transcriptions'), {
     method: 'POST',
     headers: key ? { Authorization: `Bearer ${key}` } : {},

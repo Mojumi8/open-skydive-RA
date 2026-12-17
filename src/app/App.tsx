@@ -21,6 +21,7 @@ import {
   FlaskConical,
   FolderOpen,
   Globe,
+  History,
   Layers,
   Loader2,
   Mic,
@@ -42,8 +43,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { recipes } from '../../shared/recipes';
-import type { Artifact, Bootstrap, Frame, Paper, RunEvent, Settings } from '../../shared/types';
+import type {
+  Artifact,
+  Bootstrap,
+  Diagnostic,
+  Frame,
+  Paper,
+  RunEvent,
+  Settings,
+} from '../../shared/types';
 import { ApprovalCard } from '../components/ApprovalCard';
+import { SessionHistory } from '../components/SessionHistory';
 import { SettingsPanel } from '../components/Settings';
 import { translator } from '../lib/i18n';
 import { VoiceCapture } from '../lib/voice';
@@ -113,6 +123,7 @@ export function App() {
   const [prompt, setPrompt] = useState('');
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
+  const [showSessions, setShowSessions] = useState(false);
   const [frame, setFrame] = useState<Frame>();
   const [source, setSource] = useState<'browser' | 'desktop'>('browser');
   const [observing, setObserving] = useState(false);
@@ -129,6 +140,8 @@ export function App() {
   const [searching, setSearching] = useState(false);
   const [libraryTab, setLibraryTab] = useState<'search' | 'saved'>('search');
   const [labCategory, setLabCategory] = useState('All');
+  const [software, setSoftware] = useState<Diagnostic[]>([]);
+  const [checkingSoftware, setCheckingSoftware] = useState(false);
   const [selectedRecipe, setSelectedRecipe] = useState('');
   const [recipePath, setRecipePath] = useState('');
   const [preview, setPreview] = useState<{ file: Artifact; text: string }>();
@@ -142,8 +155,24 @@ export function App() {
   const [artifactFilter, setArtifactFilter] = useState('');
   const end = useRef<HTMLDivElement>(null);
   const current = useRef(data);
+  const captureRef = useRef<VoiceCapture | undefined>(undefined);
+  const voiceStateRef = useRef('off');
+  const voiceToggleRef = useRef<(() => Promise<void>) | undefined>(undefined);
   current.current = data;
   const t = translator(data?.settings.locale || 'en');
+  const checkSoftware = useCallback(async () => {
+    setCheckingSoftware(true);
+    try {
+      setSoftware(await window.ra.softwareDiagnostics());
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setCheckingSoftware(false);
+    }
+  }, []);
+  useEffect(() => {
+    if (page === 'lab' && !software.length) void checkSoftware();
+  }, [page, software.length, checkSoftware]);
   useEffect(() => {
     document.documentElement.lang = data?.settings.locale || 'en';
   }, [data?.settings.locale]);
@@ -198,14 +227,18 @@ export function App() {
         setFrame(e.frame);
         return;
       }
+      if (e.type === 'frame-cleared') {
+        setFrame(undefined);
+        return;
+      }
       if (e.type === 'emergency-stop') {
-        document.getElementById('voice-toggle')?.getAttribute('data-active') === 'true' &&
-          document.getElementById('voice-toggle')?.click();
+        void captureRef.current?.stop();
         speechSynthesis.cancel();
         return;
       }
       if (e.type === 'voice-toggle') {
-        document.getElementById('voice-toggle')?.click();
+        setSide(true);
+        void voiceToggleRef.current?.();
         return;
       }
       setData((d) =>
@@ -243,13 +276,17 @@ export function App() {
           void run(text);
         else setPrompt((p) => (p ? p + ' ' : '') + text);
       },
-      setVoiceState,
+      (state) => {
+        voiceStateRef.current = state;
+        setVoiceState(state);
+      },
       (l) => {
         setLevel(l);
         if (l > 0.2) speechSynthesis.cancel();
       },
       setError,
     );
+    captureRef.current = voice;
     setCapture(voice);
     return () => {
       void voice.stop();
@@ -264,7 +301,11 @@ export function App() {
       if (data?.settings.voice.speak) {
         speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(event.text.slice(0, 1600));
-        utterance.lang = data.settings.locale === 'zh-CN' ? 'zh-CN' : data.settings.locale;
+        utterance.lang = /[\u3040-\u30ff]/.test(event.text)
+          ? 'ja'
+          : /[\u3400-\u9fff]/.test(event.text)
+            ? 'zh-CN'
+            : data.settings.locale;
         speechSynthesis.speak(utterance);
       }
     }
@@ -299,7 +340,7 @@ export function App() {
     notify('Settings saved.');
   }
   async function toggleVoice() {
-    if (voiceState !== 'off') {
+    if (voiceStateRef.current !== 'off') {
       await capture?.stop();
       return;
     }
@@ -310,6 +351,7 @@ export function App() {
       setError((e as Error).message);
     }
   }
+  voiceToggleRef.current = toggleVoice;
   async function search() {
     if (searchQuery.trim().length < 2) return;
     setSearching(true);
@@ -629,6 +671,7 @@ export function App() {
                       <div className="paper-meta">
                         <span className="pill">{p.source}</span>
                         <span>{p.year || 'Year unavailable'}</span>
+                        {p.publicationType && <span>{p.publicationType.replaceAll('-', ' ')}</span>}
                         {p.doi && <span className="doi">{p.doi}</span>}
                       </div>
                       <h3>
@@ -640,6 +683,19 @@ export function App() {
                         {p.authors.slice(0, 6).join(', ')}
                         {p.authors.length > 6 ? ' et al.' : ''}
                       </p>
+                      {p.venue && (
+                        <p className="paper-venue">
+                          {p.venue}
+                          {p.volume ? ` · ${p.volume}` : ''}
+                          {p.issue ? `(${p.issue})` : ''}
+                          {p.pages ? ` · ${p.pages}` : ''}
+                        </p>
+                      )}
+                      {p.pdfUrl && (
+                        <a className="text-button" href={p.pdfUrl} target="_blank" rel="noreferrer">
+                          PDF source <ExternalLink size={12} />
+                        </a>
+                      )}
                       {p.abstract && (
                         <details>
                           <summary>Abstract</summary>
@@ -683,6 +739,38 @@ export function App() {
             title={t('lab')}
             subtitle="Small, reproducible steps. Real tools, retained results."
           />
+          <section className="panel software-check">
+            <div className="section-top">
+              <div>
+                <h2>Software readiness</h2>
+                <p className="muted">External engineering programs are installed separately.</p>
+              </div>
+              <button
+                className="secondary compact"
+                onClick={() => void checkSoftware()}
+                disabled={checkingSoftware}
+              >
+                {checkingSoftware ? <Loader2 size={14} className="spin" /> : <Check size={14} />} Check
+                availability
+              </button>
+            </div>
+            <div className="software-status-list">
+              {software.map((item) => (
+                <div key={item.name} title={item.detail} className="software-status">
+                  <span className={'status-dot ' + (item.status === 'ok' ? 'ok' : 'warning')} />
+                  <strong>{item.name === 'python' ? 'pytest / Python' : item.name}</strong>
+                  <small>{item.status === 'ok' ? item.detail : 'Not ready · hover for details'}</small>
+                </div>
+              ))}
+              {!software.length && (
+                <small className="muted">
+                  {checkingSoftware
+                    ? 'Checking installed tools…'
+                    : 'Check the tools available in this app session.'}
+                </small>
+              )}
+            </div>
+          </section>
           <div className="segmented inline">
             {['All', 'Circuits', 'Computing'].map((c) => (
               <button
@@ -794,7 +882,7 @@ export function App() {
           <PageTitle
             eyebrow="A TRACE OF YOUR WORK"
             title={t('artifacts')}
-            subtitle="Research outputs, source data, and reproducibility records."
+            subtitle="Recent files: up to 500 from three folder levels. Ask the assistant to browse deeper folders."
             action={
               <button
                 className="secondary"
@@ -1027,6 +1115,20 @@ export function App() {
             <strong>{t(page)}</strong>
           </div>
           <div className="topbar-actions">
+            {voiceState !== 'off' && (
+              <button
+                className="voice-global-status"
+                onClick={() => void toggleVoice()}
+                aria-label="Stop microphone"
+              >
+                <Mic size={14} />
+                {voiceState === 'transcribing'
+                  ? 'Transcribing'
+                  : voiceState === 'starting'
+                    ? 'Starting microphone'
+                    : t('listening')}
+              </button>
+            )}
             <span className="connection-badge">
               <span className={'status-dot ' + (configured ? 'ok' : 'warning')} />
               {configured ? active?.name : t('notConnected')}
@@ -1129,7 +1231,9 @@ export function App() {
                     <span>
                       {voiceState === 'transcribing'
                         ? 'Transcribing your phrase…'
-                        : 'Listening · speak a research instruction'}
+                        : voiceState === 'starting'
+                          ? 'Starting your microphone…'
+                          : 'Listening · speak a research instruction'}
                     </span>
                     <div className="audio-meter">
                       {Array.from({ length: 9 }, (_, i) => (
@@ -1195,6 +1299,14 @@ export function App() {
                   </div>
                 </div>
                 <div className="composer-footer">
+                  <button
+                    title={t('sessionHistory')}
+                    aria-label={t('sessionHistory')}
+                    disabled={busy}
+                    onClick={() => setShowSessions(true)}
+                  >
+                    <History size={13} />
+                  </button>
                   <button onClick={() => setActivity((v) => !v)}>
                     <ClipboardList size={12} />
                     {activity ? 'Hide tool details' : 'Show tool details'}
@@ -1234,6 +1346,14 @@ export function App() {
           <Check size={16} />
           {toast}
         </div>
+      )}
+      {showSessions && data && (
+        <SessionHistory
+          locale={data.settings.locale}
+          workspace={data.settings.workspace}
+          onClose={() => setShowSessions(false)}
+          onError={setError}
+        />
       )}
       {preview && (
         <div className="modal-backdrop">

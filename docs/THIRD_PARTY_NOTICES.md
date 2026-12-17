@@ -8,7 +8,7 @@ The [NPM component manifest](licenses/npm-manifest.json) indexes the copied orig
 |---|---|---|---|
 | @hono/node-server | 2.1.13 | MIT | [notice](licenses/npm/6895190430d809c4.txt) |
 | @modelcontextprotocol/sdk | 1.32.2 | MIT | [notice](licenses/npm/5e13dbbc1d120fc2.txt) |
-| @nodable/entities | 3.1.0 | MIT | See packaged dependency metadata |
+| @nodable/entities | 3.1.0 | MIT | [notice](licenses/npm/750cb3fb63628049.txt) |
 | @types/debug | 4.1.13 | MIT | [notice](licenses/npm/c2cfccb812fe4821.txt) |
 | @types/estree | 1.0.11 | MIT | [notice](licenses/npm/c2cfccb812fe4821.txt) |
 | @types/estree-jsx | 1.0.5 | MIT | [notice](licenses/npm/c2cfccb812fe4821.txt) |

@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ for (const [key, entry] of Object.entries(lock.packages)) {
   if (!existsSync(join(base, 'package.json'))) continue;
   const meta = JSON.parse(await readFile(join(base, 'package.json'), 'utf8'));
   let found = [];
-  for (const dir of [base, join(base, 'licenses')]) {
+  for (const dir of [base, join(base, 'licenses'), join('docs/licenses/overrides', meta.name)]) {
     if (!existsSync(dir)) continue;
     for (const file of await readdir(dir, { withFileTypes: true })) {
       if (file.isFile() && /^(licen[cs]e|copying|notice)/i.test(file.name)) {

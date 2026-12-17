@@ -43,6 +43,37 @@ export class Workspace {
     await writeFile(final, content, { flag: 'wx' });
     return relative(this.root, final);
   }
+  async browse(sub = '', offset = 0, limit = 100) {
+    const path = await this.path(sub || '.');
+    const entries = (await readdir(path, { withFileTypes: true }))
+      .filter(
+        (e) =>
+          !e.name.startsWith('.') &&
+          e.name !== 'node_modules' &&
+          !e.isSymbolicLink() &&
+          (e.isFile() || e.isDirectory()),
+      )
+      .sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name));
+    const page = await Promise.all(
+      entries.slice(offset, offset + limit).map(async (e) => {
+        const info = await stat(join(path, e.name));
+        return {
+          name: e.name,
+          path: join(sub, e.name),
+          kind: e.isDirectory() ? 'directory' : 'file',
+          size: info.size,
+          modified: info.mtimeMs,
+        };
+      }),
+    );
+    return {
+      path: sub || '.',
+      entries: page,
+      total: entries.length,
+      nextOffset: offset + limit < entries.length ? offset + limit : null,
+      note: 'Direct children only. Browse a returned directory path to explore deeper levels; hidden entries, node_modules and symlinks are omitted.',
+    };
+  }
   async list(sub = '', depth = 0): Promise<Artifact[]> {
     if (!this.root) return [];
     const path = sub ? await this.path(sub) : this.root;
