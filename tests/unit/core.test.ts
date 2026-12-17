@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -38,6 +38,28 @@ describe('workspace isolation and reproducibility', () => {
     expect(a).not.toBe(b);
     expect(await w.read(a)).toBe('first');
     expect(await w.read(b)).toBe('second');
+  });
+  it('versions concurrent binary outputs and preserves their exact bytes', async () => {
+    const w = new Workspace(dir),
+      first = Buffer.from([0, 255, 10]),
+      second = Buffer.from([2, 0, 250]);
+    const [a, b] = await Promise.all([
+      w.writeBinary('figures/data.bin', first),
+      w.writeBinary('figures/data.bin', second),
+    ]);
+    expect(a).not.toBe(b);
+    expect(await readFile(join(dir, a))).toEqual(first);
+    expect(await readFile(join(dir, b))).toEqual(second);
+  });
+  it('keeps returned artifact paths inside a selected symlink root and tolerates a vanished folder', async () => {
+    const alias = join(dir, 'root-alias');
+    await symlink(dir, alias, process.platform === 'win32' ? 'junction' : 'dir');
+    const workspace = new Workspace(alias);
+    const output = await workspace.write('notes/result.md', 'Canonical root.');
+    expect(output.replaceAll('\\', '/')).toBe('notes/result.md');
+    expect(await workspace.read(output)).toBe('Canonical root.');
+    await writeFile(join(dir, 'replaced-folder'), 'not a directory');
+    expect(await new Workspace(join(dir, 'replaced-folder')).list()).toEqual([]);
   });
   it('plots numeric columns, rejects missing data and records dropped rows', async () => {
     const w = new Workspace(dir);

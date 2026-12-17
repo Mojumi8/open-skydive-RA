@@ -1,4 +1,4 @@
-import { stat, writeFile } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import { publicUrl } from '../core/network';
 import { Workspace } from '../core/workspace';
 import { nativeCall } from './native';
@@ -21,8 +21,8 @@ export async function downloadPaper(
   path: string,
   signal: AbortSignal,
 ) {
-  const target = await workspace.path(path, true);
   if (!path.toLowerCase().endsWith('.pdf')) throw new Error('Choose a .pdf output name.');
+  await workspace.path(path);
   const response = await fetch(publicUrl(url), {
     signal: AbortSignal.any([signal, AbortSignal.timeout(60000)]),
     headers: { 'User-Agent': 'open-skydive-RA/0.1.0 research document retrieval' },
@@ -41,7 +41,7 @@ export async function downloadPaper(
     throw new Error(
       'The URL did not return a PDF. Open the publication page to locate an accessible full-text link.',
     );
-  await writeFile(target, bytes, { flag: 'wx' });
+  path = await workspace.writeBinary(path, bytes);
   await workspace.write(
     `${path}.provenance.json`,
     JSON.stringify(

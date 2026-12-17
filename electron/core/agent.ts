@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { realpath, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Action, AppEvent, ApprovalForm, Frame, RunEvent, Settings } from '../../shared/types';
 import { settingsSchema } from '../../shared/types';
@@ -293,6 +294,14 @@ export class Agent {
   }
   async configure(input: Settings) {
     const parsed = settingsSchema.parse(input);
+    if (parsed.workspace) {
+      try {
+        parsed.workspace = await realpath(parsed.workspace);
+        if (!(await stat(parsed.workspace)).isDirectory()) throw new Error('not a folder');
+      } catch {
+        throw new Error('Choose an existing, accessible research folder before saving settings.');
+      }
+    }
     return this.changeSession(async () => {
       const changed = resolve(parsed.workspace) !== resolve(this.store.settings.workspace);
       if (changed) await this.store.archiveSession();

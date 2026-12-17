@@ -16,7 +16,7 @@ An independent desktop research assistant, optimized first for engineering, circ
 
 Linux x64 AppImage/deb and Windows x64 NSIS/zip are prepared. The Linux helper baseline is glibc2.39 (Ubuntu24.04 or compatible/newer). Windows builds are cross-built and unsigned; native behavior has not been tested. macOS has source, entitlements and CI configuration, without a native/signing/notarization run.
 
-64 unit/integration checks and21 source desktop scenarios passed. The Linux unpacked application has also been exercised with the Chromium sandbox enabled; see VALIDATION.md and the accompanying release manifest for final package-specific evidence. Codex account-backed execution and Claude local protocol-fixture execution are recorded separately.
+67 unit/integration checks and21 source desktop scenarios passed. The Linux unpacked application has also been exercised with the Chromium sandbox enabled; see VALIDATION.md and the accompanying release manifest for final package-specific evidence. Codex account-backed execution and Claude local protocol-fixture execution are recorded separately.
 
 Use GETTING_STARTED.md for setup and PLATFORMS.md for compatibility. Provide your own model accounts/weights, optional speech environment and engineering programs. No proprietary Skydive core is bundled. Native Wayland input, scanned-PDF OCR, dedicated commercial EDA/CAD adapters, direct instrument control and full-duplex speech-model streaming are outside this preview.
 

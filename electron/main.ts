@@ -12,6 +12,7 @@ import {
   systemPreferences,
 } from 'electron';
 import { createHash } from 'node:crypto';
+import { stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
 import {
@@ -343,6 +344,11 @@ async function execute(action: Action, signal: AbortSignal): Promise<unknown> {
   return result;
 }
 async function diagnostics(): Promise<Diagnostic[]> {
+  let workspaceReady = false;
+  if (store.settings.workspace)
+    try {
+      workspaceReady = (await stat(store.settings.workspace)).isDirectory();
+    } catch {}
   const shortcutStatus: Diagnostic = {
     name: 'Emergency stop',
     status: stopShortcut ? 'ok' : 'error',
@@ -374,8 +380,10 @@ async function diagnostics(): Promise<Diagnostic[]> {
     },
     {
       name: 'Workspace',
-      status: store.settings.workspace ? 'ok' : 'warning',
-      detail: store.settings.workspace || 'Choose a research folder.',
+      status: workspaceReady ? 'ok' : 'warning',
+      detail: workspaceReady
+        ? store.settings.workspace
+        : 'Choose an existing, accessible research folder.',
     },
     {
       name: 'Browser',
@@ -423,6 +431,7 @@ function register() {
     if (agent.isBusy()) throw new Error('Stop the task before changing settings.');
     const previousWorkspace = store.settings.workspace;
     const result = await agent.configure(value);
+    emit({ type: 'settings', settings: result });
     if (
       previousWorkspace !== store.settings.workspace ||
       (!store.settings.observeDesktop && lastFrame?.source === 'desktop')
@@ -444,11 +453,12 @@ function register() {
     if (agent.isBusy()) throw new Error('Stop the current task before changing the workspace.');
     const path = r.filePaths[0];
     await agent.configure({ ...store.publicSettings(), workspace: path });
+    emit({ type: 'settings', settings: store.publicSettings() });
     monitors.clear();
     lastFrame = undefined;
     emit({ type: 'frame-cleared' });
     await artifacts();
-    return path;
+    return store.settings.workspace;
   });
   handle('run', (prompt) => {
     z.string().min(1).max(20000).parse(prompt);

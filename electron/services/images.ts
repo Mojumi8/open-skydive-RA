@@ -1,4 +1,3 @@
-import { writeFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 import type { Provider } from '../../shared/types';
 import { endpoint, publicUrl } from '../core/network';
@@ -18,6 +17,7 @@ export async function generateImage(
 ) {
   if (!['openai', 'ollama'].includes(provider.kind))
     throw new Error('Choose an OpenAI-compatible image endpoint.');
+  await workspace.path(args.path);
   const response = await fetch(endpoint(provider.baseUrl, 'images/generations'), {
     method: 'POST',
     headers: {
@@ -60,9 +60,10 @@ export async function generateImage(
       'No image in the API response. Expected data[].b64_json, data[].url or images[].url.',
     );
   const extension = format(bytes);
-  const path = args.path.slice(0, -extname(args.path).length) + '.' + extension;
-  const target = await workspace.path(path, true);
-  await writeFile(target, bytes, { flag: 'wx' });
+  const path = await workspace.writeBinary(
+    args.path.slice(0, -extname(args.path).length) + '.' + extension,
+    bytes,
+  );
   await workspace.write(
     `${path}.provenance.json`,
     JSON.stringify(

@@ -1,6 +1,6 @@
 # Active development checkpoint
 
-Updated 2026-12-17 22:18 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
+Updated 2026-12-17 22:29 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
 
 ## Environment
 
@@ -36,9 +36,9 @@ Provider/API/local/CLI adapters, model discovery, bounded one-action loop, revie
 -Added Windows Python launcher3.11/3.13 fallbacks, native microphone-loss/recorder-error cleanup and rejection of late browser-recognition results after stop/end/error. Added action intent before execution, retained even if cancellation prevents a success result. Monitor UI now describes actual review modes accurately.
 -Added optional Linux private-desktop external-client preset (`opendyv mcp --ghost --ghost-size 1280x720`), persisted without starting the engine. Docs/OFFICIAL_SERVICE_BRIDGE.md records upstream flags/trust boundary, normal file access and unverified service/ghost account behavior. Nine reference repos rechecked through GitHub connector; DeskDive dual license verified in Cargo.toml despite GitHub detected-license metadata choosing Apache.516 catalog entries include191 unclassified and152 without a recorded license; not516 vetted open-source alternatives.
 -Fixed bounded-log UI effect: key by last event ID, not array length, so automatic scroll/speech dispatch continues after600 events. Actual200-task stress passed with115 speech-reply dispatch checks at the event limit and final scroll-position assertion; speech output is mocked (no speaker claim). Report docs/validation/repeated-session.json.
--64 unit/integration checks across16 files passed, all real engineering flags enabled.21 sandboxed source E2E passed (includes mic disconnect and Linux preset persistence). Subsequent last-event UI fix separately passed200-task stress. Need final packaged21 E2E after refreshing artifacts.
+-67 unit/integration checks across17 files passed, all real engineering flags enabled.21 sandboxed source E2E passed (includes mic disconnect and Linux preset persistence). Subsequent last-event UI fix separately passed200-task stress. Need final packaged21 E2E after refreshing artifacts.
 -Visual walkthrough expanded to16 combinations, including Voice and Tool servers at two sizes. Confirm latest /tmp/open-skydive-ra-visual-candidate.log and inspect small-window Tools screenshot. Quiet speech stress harness smoke verifies init-script mocking across reload; /tmp/open-skydive-ra-session-quiet.log.
--REQUIREMENTS_AUDIT.md maps full request to implementation/evidence/limits. Source/native/assets/dependencies otherwise unchanged. No agents spawned.
+-REQUIREMENTS_AUDIT.md maps full request to implementation/evidence/limits. Native/assets/dependencies unchanged. Further boundary fixes: browser visible controls filtered before cap; valid/canonical workspace folders checked before saving; settings broadcast to UI; ENOTDIR bootstrap recovery; concurrent text/binary versioning; repeated PDF/image paths retain provenance.67 unit/integration checks across17 files passed; a fresh full21 E2E run passed46.5s. No agents spawned.
 
 ## Intentionally stopped baseline
 
@@ -46,7 +46,7 @@ Old exact3924d7b cadence run started21:58:52SGT and was intentionally stopped af
 
 ## Next release / overnight actions
 
-1. Confirm new targeted/source stress/visual checks, commit the clean updated source and record its revision. Refresh BOTH Linux and Windows artifacts from that commit, plus matching source ZIP; do not accidentally archive the old391 source. Native helper is unchanged and need not be rebuilt.
+1. Fresh full21 E2E after final boundary fixes passed46.5s; targeted two-browser/history cases and full67 unit checks passed. Commit the clean updated source and record its revision. Refresh BOTH Linux and Windows artifacts from that commit, plus matching source ZIP; do not accidentally archive the old391 source. Native helper is unchanged and need not be rebuilt.
 2. Run actual Linux packaged21 E2E (sandbox/DPI2/native/local speech/all mic flags), static package checks, ZIP CRCs, source CRC and SHA sums. Update release/validation-results.json and handoff to new revision/counts64/21. Do not copy stale manifests/preview counts.
 3. Start a new12h cadence run against the new exact Linux executable, after confirming no active prior soak. Use systemd-inhibit sleep scope and Xvfb,5min interval, hourly renderer reload. Record session/PID/hash/start/end estimate here. It must actually finish before claiming12h passed. Its report/log are .work/validation/soak.json/.log. No cloud account/physical control.
 4. Final delivery tomorrow: copy actual soak result into release, attach actual status/duration/samples; verify hashes and exact source match. If it fails, investigate concrete error and rerun only affected checks. Native Windows/macOS behavior remains unverified. User planned later checks on other machines; do not claim remote CI executed.

@@ -39,7 +39,9 @@ test.beforeAll(async () => {
       } else if (req.url === '/fixture') {
         res.setHeader('Content-Type', 'text/html');
         res.end(
-          '<html><head><title>Engineering fixture</title></head><body><h1>Experiment control</h1><label>Gain <input id="gain" /></label><button id="apply" onclick="document.querySelector(\'h1\').textContent=\'Gain applied\'">Apply</button></body></html>',
+          '<html><head><title>Engineering fixture</title></head><body>' +
+            '<button hidden>Hidden prefix</button>'.repeat(150) +
+            '<h1>Experiment control</h1><label>Gain <input id="gain" /></label><button id="apply" onclick="document.querySelector(\'h1\').textContent=\'Gain applied\'">Apply</button></body></html>',
         );
       } else res.end('{}');
     });
@@ -326,10 +328,50 @@ test('native screenshot, approved click, Unicode paste and annotation on an isol
 });
 test('independent browser accepts Unicode input without moving the OS pointer or exposing IPC', async () => {
   const page = await application.firstWindow();
-  await page.evaluate(async () => {
+  await page.evaluate(
+    async ({ workspace, url }) => {
+      const b = await window.ra.bootstrap();
+      await window.ra.saveSettings({
+        ...b.settings,
+        workspace,
+        approvalMode: 'review',
+        desktopEnabled: false,
+        observeDesktop: false,
+        providers: [
+          {
+            id: 'browser-fixture',
+            name: 'Browser fixture',
+            kind: 'openai',
+            baseUrl: url + '/v1',
+            model: 'test',
+            vision: false,
+          },
+        ],
+        activeProviderId: 'browser-fixture',
+      });
+    },
+    { workspace: join(dir, 'workspace'), url: api },
+  );
+  responses = [
+    {
+      message: 'Open the long DOM fixture.',
+      action: {
+        tool: 'browser_open',
+        args: { url: api + '/fixture' },
+        reason: 'Observe actual visible elements.',
+      },
+      done: false,
+    },
+    { message: 'Visible browser controls observed.', action: null, done: true },
+  ];
+  await page.evaluate(() => window.ra.run('Inspect the browser fixture.'));
+  await expect(page.getByText('Visible browser controls observed.', { exact: true })).toBeVisible();
+  const browserResult = await page.evaluate(async () => {
     const b = await window.ra.bootstrap();
-    await window.ra.saveSettings({ ...b.settings, desktopEnabled: false, observeDesktop: false });
+    return b.run.events.filter((e) => e.type === 'tool' && e.action?.tool === 'browser_open').at(-1)
+      ?.data;
   });
+  expect((browserResult as any).elements.some((e: any) => e.tag === 'INPUT')).toBe(true);
   const target = await application.evaluate(async ({ BrowserWindow, screen }) => {
     const w = BrowserWindow.getAllWindows().find((w) => w.webContents.getURL().endsWith('/fixture'))!;
     const data = await w.webContents.executeJavaScript(
@@ -686,6 +728,15 @@ test('archives sessions, separates research folders and restores without replayi
   await page.evaluate(() => window.ra.run('Session archive fixture: RC analysis.'));
   await expect(page.getByText('RC history retained.', { exact: true })).toBeVisible();
   const before = await page.evaluate(() => window.ra.bootstrap());
+  await expect(
+    page.evaluate((settings) => window.ra.saveSettings(settings), {
+      ...before.settings,
+      workspace: join(dir, 'workspace', 'measurements.csv'),
+    }),
+  ).rejects.toThrow('research folder');
+  expect((await page.evaluate(() => window.ra.bootstrap())).settings.workspace).toBe(
+    before.settings.workspace,
+  );
   await page.getByRole('button', { name: 'New session', exact: true }).click();
   await expect(page.getByText('RC history retained.', { exact: true })).toHaveCount(0);
   const archive = (await page.evaluate(() => window.ra.sessions())).find((s) => s.id === before.run.id);

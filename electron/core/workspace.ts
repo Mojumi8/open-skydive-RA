@@ -31,17 +31,31 @@ export class Workspace {
     return readFile(path, 'utf8');
   }
   async write(value: string, content: string) {
-    if (Buffer.byteLength(content) > 4_000_000) throw new Error('Artifact exceeds 4 MB');
+    return this.writeArtifact(value, content, 4_000_000);
+  }
+  async writeBinary(value: string, content: Uint8Array) {
+    return this.writeArtifact(value, content, 25_000_000);
+  }
+  private async writeArtifact(value: string, content: string | Uint8Array, limit: number) {
+    if ((typeof content === 'string' ? Buffer.byteLength(content) : content.byteLength) > limit)
+      throw new Error(`Artifact exceeds ${limit / 1_000_000} MB`);
     const path = await this.path(value, true);
-    let final = path;
-    try {
-      await stat(path);
-      final = join(dirname(path), `${basename(path, extname(path))}-${Date.now()}${extname(path)}`);
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const final =
+        attempt === 0
+          ? path
+          : join(
+              dirname(path),
+              `${basename(path, extname(path))}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}${extname(path)}`,
+            );
+      try {
+        await writeFile(final, content, { flag: 'wx' });
+        return relative(await realpath(this.root), final);
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+      }
     }
-    await writeFile(final, content, { flag: 'wx' });
-    return relative(this.root, final);
+    throw new Error('Could not create a unique artifact name. Existing files were preserved.');
   }
   async browse(sub = '', offset = 0, limit = 100) {
     const path = await this.path(sub || '.');
@@ -81,7 +95,7 @@ export class Workspace {
     try {
       entries = await readdir(path, { withFileTypes: true });
     } catch (e) {
-      if (['ENOENT', 'EACCES'].includes((e as NodeJS.ErrnoException).code || '')) return [];
+      if (['ENOENT', 'EACCES', 'ENOTDIR'].includes((e as NodeJS.ErrnoException).code || '')) return [];
       throw e;
     }
     const out: Artifact[] = [];

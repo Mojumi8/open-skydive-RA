@@ -32,6 +32,25 @@ it('accepts a standard base64 image, detects its real format and records provena
       JSON.parse(await readFile(join(dir, result.path + '.provenance.json'), 'utf8')).kind,
     ).toContain('conceptual');
     expect(JSON.parse(mock.mock.calls[0][1].body)).not.toHaveProperty('response_format');
+    const second = await generateImage(
+      new Workspace(dir),
+      {
+        id: 'img',
+        name: 'Image test',
+        kind: 'openai',
+        baseUrl: 'http://localhost/v1',
+        model: 'chat',
+        vision: false,
+      },
+      { prompt: 'Second concept', model: 'gpt-image-test', path: 'figures/concept.jpg' },
+      new AbortController().signal,
+    );
+    expect(second.path).not.toBe(result.path);
+    expect(await readFile(join(dir, result.path))).toEqual(bytes);
+    expect(await readFile(join(dir, second.path))).toEqual(bytes);
+    expect(JSON.parse(await readFile(join(dir, second.path + '.provenance.json'), 'utf8')).prompt).toBe(
+      'Second concept',
+    );
   } finally {
     vi.unstubAllGlobals();
     await rm(dir, { recursive: true, force: true });

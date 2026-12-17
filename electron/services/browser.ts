@@ -55,7 +55,7 @@ export class ResearchBrowser {
   async read() {
     const page = await this.ready();
     return page.webContents.executeJavaScript(
-      `(()=>({url:location.href,title:document.title,text:(document.body?.innerText||'').slice(0,22000),elements:Array.from(document.querySelectorAll('a,button,input,textarea,select,[role=button]')).slice(0,100).map((e,i)=>{const r=e.getBoundingClientRect();return{index:i,tag:e.tagName,text:(e.textContent||e.getAttribute('aria-label')||e.getAttribute('placeholder')||'').trim().slice(0,120),type:e.getAttribute('type'),x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2),visible:r.width>0&&r.height>0&&r.y>=0&&r.y<800};}).filter(e=>e.visible),links:Array.from(document.querySelectorAll('a[href]')).slice(0,70).map(a=>({text:a.textContent.trim().slice(0,100),url:a.href}))}))()`,
+      `(()=>({url:location.href,title:document.title,text:(document.body?.innerText||'').slice(0,22000),elements:Array.from(document.querySelectorAll('a,button,input,textarea,select,[role=button]')).map((e,i)=>{const r=e.getBoundingClientRect();return{index:i,tag:e.tagName,text:(e.textContent||e.getAttribute('aria-label')||e.getAttribute('placeholder')||'').trim().slice(0,120),type:e.getAttribute('type'),x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2),visible:r.width>0&&r.height>0&&r.y>=0&&r.y<800};}).filter(e=>e.visible).slice(0,100),links:Array.from(document.querySelectorAll('a[href]')).slice(0,70).map(a=>({text:a.textContent.trim().slice(0,100),url:a.href}))}))()`,
     );
   }
   async frame(): Promise<Frame> {
