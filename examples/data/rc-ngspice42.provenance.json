@@ -1,0 +1,9 @@
+{
+  "kind": "actual simulator output",
+  "simulator": "ngspice 42",
+  "source": "examples/circuits/rc-lowpass.cir",
+  "command": "ngspice -b -o rc.log rc-lowpass.cir",
+  "rows": 81,
+  "date": "2026-12-17",
+  "environment": "Linux x86_64; Ubuntu archive ngspice 42+ds-3build1"
+}

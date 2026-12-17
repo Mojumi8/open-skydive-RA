@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-electron
+release
+native/.venv
+native-bin
+.work
+test-results
+package-lock.json

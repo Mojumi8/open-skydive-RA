@@ -1,0 +1,69 @@
+import { lstat, mkdir, readdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
+import type { Artifact } from '../../shared/types';
+export class Workspace {
+  constructor(public root: string) {}
+  async path(value: string, write = false) {
+    if (!this.root) throw new Error('Choose a research workspace in Settings first.');
+    if (!value || value.includes('\0')) throw new Error('Invalid workspace path');
+    const root = await realpath(this.root);
+    const target = resolve(root, value);
+    const rel = relative(root, target);
+    if (rel.startsWith('..') || isAbsolute(rel))
+      throw new Error('Path must stay inside the selected workspace.');
+    let part = root;
+    for (const segment of rel.split(/[\\/]/).filter(Boolean)) {
+      part = join(part, segment);
+      try {
+        if ((await lstat(part)).isSymbolicLink())
+          throw new Error('Symlinks are not followed in the research workspace.');
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+      }
+    }
+    if (write) await mkdir(dirname(target), { recursive: true });
+    return target;
+  }
+  async read(value: string) {
+    const path = await this.path(value);
+    const s = await stat(path);
+    if (!s.isFile() || s.size > 2_000_000) throw new Error('Select a text file smaller than 2 MB.');
+    return readFile(path, 'utf8');
+  }
+  async write(value: string, content: string) {
+    if (Buffer.byteLength(content) > 4_000_000) throw new Error('Artifact exceeds 4 MB');
+    const path = await this.path(value, true);
+    let final = path;
+    try {
+      await stat(path);
+      final = join(dirname(path), `${basename(path, extname(path))}-${Date.now()}${extname(path)}`);
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+    }
+    await writeFile(final, content, { flag: 'wx' });
+    return relative(this.root, final);
+  }
+  async list(sub = '', depth = 0): Promise<Artifact[]> {
+    if (!this.root) return [];
+    const path = sub ? await this.path(sub) : this.root;
+    let entries;
+    try {
+      entries = await readdir(path, { withFileTypes: true });
+    } catch (e) {
+      if (['ENOENT', 'EACCES'].includes((e as NodeJS.ErrnoException).code || '')) return [];
+      throw e;
+    }
+    const out: Artifact[] = [];
+    for (const e of entries.slice(0, 300)) {
+      if (e.name.startsWith('.') || e.name === 'node_modules') continue;
+      const rel = join(sub, e.name);
+      if (e.isSymbolicLink()) continue;
+      if (e.isDirectory() && depth < 2) out.push(...(await this.list(rel, depth + 1)));
+      if (e.isFile()) {
+        const s = await stat(join(path, e.name));
+        out.push({ name: e.name, path: rel, size: s.size, modified: s.mtimeMs });
+      }
+    }
+    return out.sort((a, b) => b.modified - a.modified).slice(0, 500);
+  }
+}

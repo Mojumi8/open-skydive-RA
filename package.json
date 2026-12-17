@@ -1,0 +1,166 @@
+{
+  "name": "open-skydive-ra",
+  "productName": "open-skydive-RA",
+  "version": "0.1.0",
+  "description": "Your private research assistant for engineering, science and discovery.",
+  "author": "open-skydive-RA contributors",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:ui": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/build-electron.mjs",
+    "start": "electron .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "tsc --noEmit",
+    "native:setup": "node scripts/setup-native.mjs",
+    "native:build": "node scripts/build-native.mjs",
+    "package": "npm run build && electron-builder",
+    "package:linux": "npm run build && electron-builder --linux dir AppImage deb",
+    "package:win": "npm run build && electron-builder --win nsis zip",
+    "package:mac": "npm run build && electron-builder --mac dmg zip",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "fast-xml-parser": "^5.3.6",
+    "lucide-react": "^0.577.0",
+    "papaparse": "^5.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.10.0",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.4",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.8.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^4.0.18",
+    "playwright": "^1.66.0"
+  },
+  "build": {
+    "appId": "org.openskydive.ra",
+    "productName": "open-skydive-RA",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native",
+        "to": "native",
+        "filter": [
+          "**/*",
+          "!__pycache__/**",
+          "!.venv/**"
+        ]
+      },
+      {
+        "from": "docs",
+        "to": "docs"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "dir"
+      ],
+      "category": "Science",
+      "icon": "build/icon.png",
+      "executableName": "open-skydive-RA",
+      "syncDesktopName": true,
+      "extraResources": [
+        {
+          "from": "native-bin/linux-${arch}",
+          "to": "native-bin/linux-${arch}",
+          "filter": [
+            "ra-native"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "extraResources": [
+        {
+          "from": "native-bin/win32-${arch}",
+          "to": "native-bin/win32-${arch}",
+          "filter": [
+            "ra-native.exe"
+          ]
+        },
+        {
+          "from": "native-runtime",
+          "to": "native-runtime",
+          "filter": [
+            "windows-x64/**/*"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Listen to your spoken research instructions when you enable the microphone.",
+        "NSScreenCaptureUsageDescription": "Observe the screen you choose for research assistance.",
+        "NSAppleEventsUsageDescription": "Control research applications when you allow desktop actions."
+      },
+      "extraResources": [
+        {
+          "from": "native-bin/darwin-${arch}",
+          "to": "native-bin/darwin-${arch}",
+          "filter": [
+            "ra-native"
+          ]
+        }
+      ]
+    },
+    "deb": {
+      "maintainer": "open-skydive-RA contributors"
+    }
+  },
+  "type": "module",
+  "overrides": {
+    "tar": "^8.0.2",
+    "semver": "^7.8.6",
+    "minimatch": "^11.0.8",
+    "glob": "^14.0.6"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "desktopName": "open-skydive-RA.desktop",
+  "homepage": "file:///opt/open-skydive-RA/resources/docs/GETTING_STARTED.md"
+}

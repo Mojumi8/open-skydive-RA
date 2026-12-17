@@ -1,0 +1,517 @@
+Repository,URL,Classification,License,Summary
+0xfrench75-rgb/the-keyboard,https://github.com/0xfrench75-rgb/the-keyboard,平替候选,MIT,The ultimate alternative to Skydive.
+1510207073/skydive-bridge,https://github.com/1510207073/skydive-bridge,周边工具,MIT,Let Codex hand a UI task to Skydive on macOS and check the result. An unofficial MCP server with a live verification demo.
+21ar/skydive,https://github.com/21ar/skydive,待核实,MIT,
+3bai233/SkydiveRealRobot,https://github.com/3bai233/SkydiveRealRobot,机器人实验,MIT,
+47thtechcorner/RayCodes_Dexter_1_0.8B,https://github.com/47thtechcorner/RayCodes_Dexter_1_0.8B,待核实,,FREE OpenAI Skydive?! This Tiny 0.8B AI Controls My PC with 99% Accuracy! (Dexter-1 0.8B Review) — Local Windows ONNX + Google Antigravity mouse automation suite.
+47thtechcorner/RayCodes_Freefall_Agent,https://github.com/47thtechcorner/RayCodes_Freefall_Agent,待核实,,Freefall GitHub:  OpenAI Skydive Clone Runs 736ms Two-Brain AI + MCP! Local Ollama & Windows PR #62 guide.
+47thtechcorner/RayCodes_OpenSky,https://github.com/47thtechcorner/RayCodes_OpenSky,待核实,,"OpenSky vs OpenAI Skydive: $0 Local AI Takes Over Your Windows PC in 309ms! MIT desktop agent with Ollama, Whisper, and Gemini Live prompts."
+4912sanskar-arch/skydive-mac,https://github.com/4912sanskar-arch/skydive-mac,待核实,,
+4ls4mi/Zahra-Dive,https://github.com/4ls4mi/Zahra-Dive,待核实,NOASSERTION,"Zahra: a free, open-source AI voice assistant app for Windows that uses your PC for you, an alternative to ChatGPT Skydive. She sees the screen, clicks, types, resizes windows and draws, in the background, in Arabic or English."
+51bodila/skydive_tv,https://github.com/51bodila/skydive_tv,待核实,MIT,
+57ggfk/open-skydive,https://github.com/57ggfk/open-skydive,平替候选,Apache-2.0,开源的实时电脑操作界面：让 AI agent 通过 skill 与 MCP 实时操作本机（非官方项目，与 OpenAI 无关）
+619lyz/skydive-in-robotics,https://github.com/619lyz/skydive-in-robotics,机器人实验,MIT,Can OpenAI Skydive complete simulated robot manipulation tasks using only two camera views and on-screen controls? ｜ 只看双路相机画面、只用屏幕控件，OpenAI Skydive 能完成机械臂仿真任务吗？
+aaa-g/Bell,https://github.com/aaa-g/Bell,平替候选,MIT,"Bell: A fully sandboxed, continuous autonomous AI assistant harness with Aegis v5, multi-provider LLM & Skydive fast mode, PDF studio, and Discord/email integration."
+Aadhihub/wingmate,https://github.com/Aadhihub/wingmate,平替候选,Apache-2.0,"Open-source Windows and Mac alternative to OpenAI Skydive: steer your desktop with speech, text and live annotations"
+AashJ/skydive-bridge,https://github.com/AashJ/skydive-bridge,周边工具,MIT,"A macOS CLI and agent skill for Skydive. Send a desktop task, get JSON back, and answer follow-up questions."
+abdul-haadi/glidewise,https://github.com/abdul-haadi/glidewise,平替候选,MIT,"Open-source OpenAI Skydive alternative for Windows. Talk to your PC and it does the clicking: a voice and screen AI agent that works with any model (OpenAI, Claude, Gemini, local)."
+abhiishek340/skydive,https://github.com/abhiishek340/skydive,待核实,,
+abhijitsantra01/SkyDiveLite,https://github.com/abhijitsantra01/SkyDiveLite,待核实,,"Talk to Chrome and browse hands-free. A voice-controlled browser companion powered by Gemini Live that lets you navigate tabs, control videos, and interact with web apps just by speaking."
+abhinv98/blink,https://github.com/abhinv98/blink,平替候选,MIT,"Voice control for your Mac. Hold a key, say it, Blink does it. Fast, cheap, on-device speech, Claude when it needs to think."
+Abhishek764/opensky,https://github.com/Abhishek764/opensky,平替候选,MIT,"Open-source alternative to OpenAI Skydive: tell your computer what to do by text or voice. It sees your screen, clicks, types and draws on screen. Windows, macOS, Linux."
+Abhisheklang/deskdora,https://github.com/Abhisheklang/deskdora,平替候选,MIT,"Desktop agent for Linux, Windows and macOS. Type what you want done and it operates your computer through the accessibility tree, with Ollama planning on your own machine, optional cloud planners with your own API key, a phone companion on your local network, confirmation before deleting or sending, and an audit log."
+abuzar0013/spacedive,https://github.com/abuzar0013/spacedive,平替候选,MIT,"Open-source alternative to OpenAI Skydive: a real-time AI voice agent for macOS. Control your Mac by voice with computer use over the Gemini Live API. It sees the screen, clicks, types, scrolls and opens apps. Native Swift, bring your own API key."
+adbarc92/agent-ux,https://github.com/adbarc92/agent-ux,周边工具,MIT,"Skydive-first, human-supplemental UI/UX runtime (<7KB gzipped, zero deps), WebMCP bridge, static 10-rule audit CLI, and coding-agent skill"
+Admire-ljb/AeroDive,https://github.com/Admire-ljb/AeroDive,待核实,,UAV vision-language navigation in simulation with TravelUAV and PyRUA-Skydive.
+aezizhu/skydive-reverse-engineering,https://github.com/aezizhu/skydive-reverse-engineering,资料评测,MIT,"Reverse engineering notes on OpenAI Skydive (macOS): voice-first computer-use agent architecture, protocol, command DSL, capture pipeline, and state design"
+afei337/OpenSkydive-Windows,https://github.com/afei337/OpenSkydive-Windows,平替候选,MIT,"OpenSkydive Windows: tray, HUD, global hotkeys, local Whisper voice dictation, background computer control and real-mouse drawing for AI agents."
+agentsea/agentdesk,https://github.com/agentsea/agentdesk,类似框架,MIT,A desktop for AI agents
+AhmedSayedSk/sikadive,https://github.com/AhmedSayedSk/sikadive,官方服务客户端,MIT,"SikaDive — open-source AI screen assistant for OpenAI Skydive on Linux (GNOME, KDE, Hyprland, X11) & Windows. Ask by voice or text, get answers drawn over your apps, let the AI click & type. Rust. Sikasio's fork of Freefall."
+AiChaosN/Claude4Dive,https://github.com/AiChaosN/Claude4Dive,平替候选,MIT,"OpenAI's Skydive is impressive, but macOS-only, so I had Claude Code build a Windows version.  Claude4Dive: talk, and Claude drives your PC with its own pointer and circles things on screen. Local speech-to-text + Claude API."
+AidenNovak/open-skydive,https://github.com/AidenNovak/open-skydive,平替候选,MIT,开源版 Skydive：把实时桌面 AI 的国内网络时延和价格一起打下来 | Open-source native real-time desktop AI built to break both latency & price walls (Rust + Swift/WinUI3 + StepFun Realtime + DeepSeek Flash)
+aifbr/rasante,https://github.com/aifbr/rasante,平替候选,MIT,"Agente de voz e tela para macOS, de código aberto e com custo baixo por hora. Alternativa ao Skydive."
+aipojing/SkydiveRelay,https://github.com/aipojing/SkydiveRelay,周边工具,GPL-3.0,小飞唤醒 · 想省 Token？让 Mac 在本地等你开口，按需唤醒 ChatGPT Skydive，静默自动停听，减少后台监听占用的共享额度。 | Save your Skydive allowance with on-device voice matching and automatic mic timeout on macOS.
+Akchops/overcast,https://github.com/Akchops/overcast,平替候选,MIT,"Native 3.3 MB Rust/Tauri open-source alternative to OpenAI Skydive for Windows 11 — live clicking, Ctrl+Space voice, on-screen drawing,  local/Gemini."
+AlbertAlchemist/wingsuit,https://github.com/AlbertAlchemist/wingsuit,平替候选,MIT,"🪂 Talk, and it clicks. Open-source real-time voice computer-use agent — 300 actions/min, two-stage live safety, zero core deps. An open answer to OpenAI Skydive."
+alexchen1337/clickround,https://github.com/alexchen1337/clickround,平替候选,MIT,open source skydive
+alexeykrol/AI_Sound_SkyDive,https://github.com/alexeykrol/AI_Sound_SkyDive,待核实,,Voice Bridge for Skydive • Local English and Russian text-to-speech on Apple silicon with macOS voices or Qwen3-TTS via MLX.
+altryne/wake-dive,https://github.com/altryne/wake-dive,待核实,NOASSERTION,Ultra-low-power native macOS menu bar wake word ('Hey Skydive') that wakes Skydive directly into voice mode
+AmphionTeam/AmphionLive,https://github.com/AmphionTeam/AmphionLive,平替候选,Apache-2.0,"AmphionLive: An open-source full-duplex voice interaction agent. Open models, data, and harness. Research preview for full-duplex voice features in SkyDive."
+AmphionTeam/Open-SkyDive,https://github.com/AmphionTeam/Open-SkyDive,待核实,,Run locally on your Mac! Voice interaction with your Mac
+amr-dev-git/deskpilot,https://github.com/amr-dev-git/deskpilot,平替候选,MIT,"The open-source alternative to OpenAI Skydive Talk to your Mac. Freefall sees the screen and clicks, types and scrolls in your apps, with any model you choose."
+AnAQwQ/Embodive,https://github.com/AnAQwQ/Embodive,待核实,,"An independent robot control framework connecting OpenAI Skydive to AgiBot G1 in Isaac Sim. Visual decisions, local motion planning and grasp recovery."
+AnCoSONG/anti-skydive,https://github.com/AnCoSONG/anti-skydive,周边工具,MIT,Detect superhuman-speed computer-use operations and raise a global error.
+Andrea010725/Skydive-CoDriver,https://github.com/Andrea010725/Skydive-CoDriver,机器人实验,MIT,Exploring full-duplex streaming AI (Skydive paradigm) for real-time autonomous co-driving on CARLA UE 5.8 + Qwen2.5-VL-7B
+andrewmlu/parachute,https://github.com/andrewmlu/parachute,平替候选,MIT,"Parachute 🪂 Skydive for the rest of us. Powerful Agentic Retrieval And Capture Harness for Ultra-fast Task Execution: Chrome tasks with any model, from one CLI your agent can call."
+anfreshman/dsh-skydive,https://github.com/anfreshman/dsh-skydive,平替候选,MIT,"⚡ Ultra-fast Skydive-style Windows desktop computer-use & transparent voice pet plugin for DeepSeek Harness (thinking OFF, streaming micro-actions, 20ms VAD barge-in, <1ms safety brake)"
+Anil-matcha/open-skydive,https://github.com/Anil-matcha/open-skydive,平替候选,MIT,"Open-source voice-and-screen agent. Say it, your Mac does it."
+anirajkumar/OpenClick,https://github.com/anirajkumar/OpenClick,平替候选,MIT,Free Alternative to SkyDive :)
+anneheartrecord/skydive-eval,https://github.com/anneheartrecord/skydive-eval,资料评测,MIT,Skydive gameplay evaluation with a reproducible prompt and trial-level evidence
+anoop22/mac-voice-agent-research,https://github.com/anoop22/mac-voice-agent-research,待核实,NOASSERTION,Theory and first-principles research: a local voice-driven computer-use agent like OpenAI's Skydive on a Mac Studio M1 Ultra within 32 GB
+AnshKanyadi/freedive,https://github.com/AnshKanyadi/freedive,平替候选,MIT,"Open source alternative to OpenAI's Skydive. Real-time computer use for any model: tell your computer what to do, by voice or text, and watch it happen."
+anubhavraj14/personal-skydive,https://github.com/anubhavraj14/personal-skydive,待核实,,
+anzal1/openskydive,https://github.com/anzal1/openskydive,平替候选,Apache-2.0,"Talk to your computer and watch it work, with any model as the brain. An open, plug-anything take on desktop agents like Skydive."
+apoorvgarg31/glide,https://github.com/apoorvgarg31/glide,平替候选,MIT,"An independent, open-source alternative to OpenAI’s Skydive for Mac. Speak or type to open apps, point to controls and draw diagrams on your screen."
+arsh-aitech/ai-skydive-android,https://github.com/arsh-aitech/ai-skydive-android,待核实,,Personal AI assistant for Android
+arshad-muhammad/thezero,https://github.com/arshad-muhammad/thezero,平替候选,MIT,"The top alternative to OpenAI Skydive. Speak, it listens. Voice + screen agent for windows that works with any model."
+arushva/SkydiveLite,https://github.com/arushva/SkydiveLite,待核实,,
+arushva/SkydiveLite1,https://github.com/arushva/SkydiveLite1,待核实,,
+arushva/SkydiveLite2,https://github.com/arushva/SkydiveLite2,待核实,,
+asanthoshachari50-sys/Skydive,https://github.com/asanthoshachari50-sys/Skydive,待核实,,AI Assistance
+AshtonVaughan/Skydive,https://github.com/AshtonVaughan/Skydive,待核实,,"High-speed native macOS computer-use agent for Apple Silicon (Swift, Metal 4, ScreenCaptureKit, MLX Holo-3.1-0.8B, DeepSeek V4.1) with 120 Hz glowing cursor overlay and reproducible real-app benchmarks."
+atsicadellianef-hub/freefall-windows,https://github.com/atsicadellianef-hub/freefall-windows,平替候选,MIT,"Open-source Windows 10/11 (+ macOS) alternative to OpenAI Skydive — model-agnostic streaming computer-use agent with Win32 SendInput, UIA, Esc x2 killswitch, floating companion bar & MCP server"
+autonom-ia/voz-skydive,https://github.com/autonom-ia/voz-skydive,待核实,MIT,
+Avatar-stack/skydive-voice-bridge,https://github.com/Avatar-stack/skydive-voice-bridge,周边工具,MIT,"VoiceBridge: read Skydive replies aloud with any TTS — macOS voices, Volcengine, OpenAI-compatible, ElevenLabs, or any HTTP API · 用任意语音服务朗读 Skydive 的回复"
+awesome-agents-hq/awesome-skydive-alternatives,https://github.com/awesome-agents-hq/awesome-skydive-alternatives,待核实,,"Curated list of open-source and developer alternatives to OpenAI Skydive (voice + vision desktop computer-use agents, VLA mouse-hand models, and GUI automation harnesses)."
+AXT224/OpenSkydive,https://github.com/AXT224/OpenSkydive,待核实,,
+ayhan-gurbangeldiyev/openrustdive,https://github.com/ayhan-gurbangeldiyev/openrustdive,平替候选,Apache-2.0,"An independent open-source alternative to OpenAI Skydive, in development for Apple Silicon Macs. Built in Rust. Speak. See. Act."
+AZERDSQ131/Open-Skydive,https://github.com/AZERDSQ131/Open-Skydive,待核实,,"Open-Skydive — local-first voice + computer-use agent backend on Mistral Large 4: always-on Voxtral transcription, Omarchy CLI commands, cua-driver computer use, HUD pill, git workspaces and streaming events. Zero-dependency TypeScript on Node 24+."
+AzizMuminov/open-skydive,https://github.com/AzizMuminov/open-skydive,待核实,,Control your Mac by voice: every action decided by TypeSafe's Jev decision model (prototype)
+BAAI-Agents/Cradle,https://github.com/BAAI-Agents/Cradle,类似框架,MIT,"The Cradle framework is a first attempt at General Computer Control (GCC). Cradle supports agents to ace any computer task by enabling strong reasoning abilities, self-improvment, and skill curation, in a standardized general environment with minimal requirements."
+bcs2025047-maker/open-skydive,https://github.com/bcs2025047-maker/open-skydive,待核实,MIT,
+bdjben/Skydive-Speech,https://github.com/bdjben/Skydive-Speech,待核实,,Hear Skydive replies aloud as they appear on your Mac. Choose a built-in Mac voice or an OpenAI voice. Download for Apple silicon Macs running macOS 14 or later.
+Bharyang/skydune,https://github.com/Bharyang/skydune,平替候选,MIT,"Open-source alternative to OpenAI Skydive for voice and text desktop control on Windows, macOS, and Linux."
+bhbmaster/skydive-reader,https://github.com/bhbmaster/skydive-reader,待核实,,Local macOS companion that reads written Skydive and Codex voice-chat replies aloud with Kokoro. Built for Apple silicon.
+bigerbigernerd/open-skydive,https://github.com/bigerbigernerd/open-skydive,平替候选,MIT,"Tell your computer what to do. Watch it happen. Open-source, low-latency computer-use agent powered by DeepSeek V4.1 Flash."
+Bill-Fei/ai-intercom,https://github.com/Bill-Fei/ai-intercom,平替候选,ISC,"AI 对讲机 · A lightweight Skydive alternative for macOS. Right ⌘ to talk, right ⌥ to dictate. Floating capsule, direct web search and Music playback. Bring your own OpenAI-compatible model."
+BitLogic-Dynamics/wingsuit,https://github.com/BitLogic-Dynamics/wingsuit,待核实,Apache-2.0,"Open-source voice and screen agent for Windows. Say or type what you want; Wingsuit reads your screen through UI Automation and clicks and types for you, with any AI model (Claude, OpenAI, Gemini, Ollama…). MCP server included. Safe by default."
+blondothenerd/Spoken-Replies,https://github.com/blondothenerd/Spoken-Replies,待核实,,"A compact macOS voice companion for Skydive: direct text input, local Kokoro speech, and no screen capture. Not a native integration."
+BobQC/Awesome-Skydive-for-Robotics,https://github.com/BobQC/Awesome-Skydive-for-Robotics,待核实,,A curated guide to OpenAI Skydive for robot manipulation. Entries are primarily grouped by the control interface between the agent and the robot to highlight different design choices and identify opportunities for future research.
+Bochishido/nexus-skydive-project,https://github.com/Bochishido/nexus-skydive-project,待核实,,Agi
+BOT-HARI-01/opendive,https://github.com/BOT-HARI-01/opendive,平替候选,MIT,"Open-source Skydive alternative: a voice and screen desktop agent for Linux, macOS, and Windows. Gemini Live, OpenAI Realtime, OpenRouter, local Whisper. TypeScript + Electron."
+browser-use/browser-use,https://github.com/browser-use/browser-use,类似框架,MIT,"Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7."
+browserbase/stagehand,https://github.com/browserbase/stagehand,类似框架,MIT,"The SDK to extract data and interact with any site on the web. Get started with Claude Code, Codex, Eve, Mastra, and more."
+browseros-ai/BrowserOS,https://github.com/browseros-ai/BrowserOS,类似框架,AGPL-3.0,🌐 The browser built for your agents!
+bryanlin850/Jumpmaster,https://github.com/bryanlin850/Jumpmaster,周边工具,MIT,Unofficial macOS MCP server for delegating computer-use tasks to Skydive.
+BuiltByJL/skydive-memory,https://github.com/BuiltByJL/skydive-memory,周边工具,MIT,"Skycall — Project memory for Skydive on Mac. Find rules in local guides, remember app sequences and review workflow drafts."
+BurdenOff/fluidAct,https://github.com/BurdenOff/fluidAct,平替候选,Apache-2.0,"Open-source alternative to OpenAI Skydive for macOS: a voice assistant you name, that uses your apps, Calendar, Notes and the terminal, and hands coding to Claude Code or Codex. Works with ChatGPT, Claude, Gemini or Claude Code."
+by-luckk/skydive-robot-harness,https://github.com/by-luckk/skydive-robot-harness,机器人实验,MIT,
+byte271/BlinkDive,https://github.com/byte271/BlinkDive,平替候选,Apache-2.0,"A native macOS menu bar agent for typed and spoken commands. Preview clicks, run sequences and verify results in the front window."
+bytebot-ai/bytebot,https://github.com/bytebot-ai/bytebot,类似框架,Apache-2.0,"Bytebot is a self-hosted AI desktop agent that automates computer tasks through natural language commands, operating within a containerized Linux desktop environment."
+bytedance/UI-TARS-desktop,https://github.com/bytedance/UI-TARS-desktop,类似框架,Apache-2.0,The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI Models and Agent Infra
+cadet008ux/apex,https://github.com/cadet008ux/apex,平替候选,MIT,Open source Skydive
+caoxing9/openskydive,https://github.com/caoxing9/openskydive,平替候选,MIT,"Open-source Skydive for macOS: talk to your Mac and watch it work, or let any AI agent (Claude Code, Codex, Cursor) see and drive it via MCP. Native Swift."
+carbongotfound/altitude,https://github.com/carbongotfound/altitude,平替候选,Apache-2.0,"Open-source, local-first computer-use assistant for macOS. It sees your screen and clicks and types for you. Works with Claude Code, Codex, Ollama, LM Studio and any API."
+casperamy/hey-skydive,https://github.com/casperamy/hey-skydive,周边工具,MIT,Say “Computer” to restart Skydive voice on your Mac. Local wake word detection lets you stop listening between questions and resume hands-free.
+castor639/airglide,https://github.com/castor639/airglide,平替候选,MIT,Open Source Skydive
+Cerbur/dsh-deepdive,https://github.com/Cerbur/dsh-deepdive,平替候选,MIT,"A DeepSeek Harness plugin for low-latency visual desktop automation (Mini Skydive) reusing DSH's native macOS Computer Use with OpenAI Computer Use models, fail-closed safety policies, and a dedicated sidebar console."
+ceyhuncakir/OpenSkydive,https://github.com/ceyhuncakir/OpenSkydive,待核实,,
+ChaosRealmsAI/skydive-timer,https://github.com/ChaosRealmsAI/skydive-timer,周边工具,MIT,"One macOS shortcut for Skydive, with a floating timer and Codex weekly quota."
+ChenlizheMe/deepseek-open-skydive,https://github.com/ChenlizheMe/deepseek-open-skydive,待核实,,"A Python tray assistant for voice-driven desktop and browser control with DeepSeek. Hold Alt+Q, speak, and review actions on screen."
+chinhanxt/Vela,https://github.com/chinhanxt/Vela,平替候选,Apache-2.0,"Vela - Trợ lý AI giọng nói tiếng Việt thời gian thực, điều khiển màn hình Skydive 60fps & Lá chắn chống lừa đảo cuộc gọi"
+chrisjay629/skydive-reader,https://github.com/chrisjay629/skydive-reader,待核实,,"Give Skydive a voice in ChatGPT for Mac. This free beta reads on-screen notes aloud as they appear, with on-device voices and no per-minute fees."
+chrisjo-dev/skydive-focus-shortcut,https://github.com/chrisjo-dev/skydive-focus-shortcut,待核实,,Double-tap left Command to focus the Skydive composer on macOS.
+christossolonos-bit/Marcus-manager,https://github.com/christossolonos-bit/Marcus-manager,平替候选,Apache-2.0,a custom design of grokbot and skydive
+cianmag/scubadive,https://github.com/cianmag/scubadive,待核实,,"Ultra-lightweight (~150 MB RAM), voice-first Windows OS orchestrator and open-source Skydive alternative. Sub-150ms streaming voice, pure-vision GUI clicking, and silent background CLI agents (Pi, OpenCode)."
+CiphersLab/Wispx,https://github.com/CiphersLab/Wispx,平替候选,MIT,"Open-source alternative to OpenAI Skydive: a voice-and-screen companion for Windows, Linux and macOS that works with any model - OpenAI, Anthropic, Gemini, local models, Claude Code, Codex and OpenCode."
+civen-cn/dsh-skydive,https://github.com/civen-cn/dsh-skydive,平替候选,MIT,DSH voice phone plugin: interruptible main agent + background worker subagents (Windows)
+ClementineY/inside-skydive,https://github.com/ClementineY/inside-skydive,待核实,,"Reverse engineering the Skydive macOS client across two ChatGPT releases. Explore Swift metadata, command dispatch, WebRTC settings and task storage with reproducible byte offsets."
+CloudWaddie/skydive,https://github.com/CloudWaddie/skydive,待核实,,
+cnych/awesome-skydive,https://github.com/cnych/awesome-skydive,资料评测,CC0-1.0,"A curated bilingual list of OpenAI Skydive demos, tutorials, prompts, reviews and tools. 精选 OpenAI Skydive 案例、教程、提示词和资源合集"
+codedbyeallenlobo/freefall,https://github.com/codedbyeallenlobo/freefall,平替候选,MIT,"A computer-use agent for Windows 11: a vision model sees the screen and clicks, types and navigates apps from a typed or spoken command. Inspired by OpenAI's Skydive."
+codewithbro95/skyfloe,https://github.com/codewithbro95/skyfloe,平替候选,MIT,Open-source on-device  alternative to OpenAI SkyDive
+colonelpanic8/freefall,https://github.com/colonelpanic8/freefall,官方服务客户端,MIT,"Use OpenAI Skydive on Linux (Wayland/X11), Windows and Android. Ask by voice or text, draw click-through hints over apps and control them in real time. Unofficial open-source client built with Rust, Kotlin and WebRTC."
+colonelpanic8/freefall-sc2-benchmarks,https://github.com/colonelpanic8/freefall-sc2-benchmarks,待核实,MIT,"StarCraft II benchmarks, replays, transcripts, and harnesses for freefall's continuous strategic planner (Tandem vs Solo Skydive)"
+Conradmaker/freedive,https://github.com/Conradmaker/freedive,平替候选,MIT,"Open-source, cross-platform computer-use copilot inspired by OpenAI Skydive. macOS primary, Linux beta, Windows alpha."
+CoolersCoder/RH-OpenSkydive,https://github.com/CoolersCoder/RH-OpenSkydive,待核实,Apache-2.0,
+crawfordxx/skywan,https://github.com/crawfordxx/skywan,平替候选,MIT,"Open-source voice + screen computer-use agent for macOS. All of Freefall plus OpenAI Skydive's capabilities; works with any model (GLM 5.4, OpenAI, Anthropic, Gemini, OpenRouter, local)."
+Cuizi7/skydive-skill,https://github.com/Cuizi7/skydive-skill,周边工具,MIT,Let coding agents operate Mac apps through ChatGPT Skydive and get short results back.
+cyanseek/OpenSkydive-Windows,https://github.com/cyanseek/OpenSkydive-Windows,资料评测,MIT,"OpenAI Skydive alternative for Windows. Portable desktop assistant for voice control in Mandarin and English. Guide the agent with your mouse, edit Excel and PowerPoint charts, ask about a screen region or restore a minimized window. Local Windows OCR. 独立开源屏幕助手。用中文语音控制电脑，鼠标指着说“点击这里”。支持屏幕标注、框选截图提问和图表编辑。对语音助手说“读取计算器文字”，它会启动应用或恢复最小化窗口，确认后在本机识别。免安装下载。"
+cybopal/PauliBot,https://github.com/cybopal/PauliBot,平替候选,Apache-2.0,Full-duplex omni-modal AI assistant for Computer Use & Robot Use by CyboPal Lab
+DavidHooper/skydive-skill-macos,https://github.com/DavidHooper/skydive-skill-macos,待核实,,
+DaxYang-03/AlwaysDive,https://github.com/DaxYang-03/AlwaysDive,周边工具,MIT,让 Skydive 全天候待命，指令只说一遍。AlwaysDive 在 Mac 上过滤闲聊，识别到操作指令才唤醒 Skydive 并转交。仅由 AlwaysDive 监听时，不消耗 Skydive 额度。
+ddrager/dive-bar,https://github.com/ddrager/dive-bar,周边工具,MIT,Control Skydive Voice on macOS from BUSY Bar and monitor ChatGPT usage.
+DECRUX9812/hermes-skydive,https://github.com/DECRUX9812/hermes-skydive,待核实,,"Hermes Skydive — cross-platform real-time voice & vision computer-use agent for Hermes (Linux, macOS, Windows)"
+demeyer1/Autobot,https://github.com/demeyer1/Autobot,平替候选,MIT,"Open-source agent harness for ChatGPT and Codex on Mac. Delegate by voice, resume interrupted tasks and verify the work. See how AutoBot compares with OpenAI Skydive."
+DennyBoy07/divewind,https://github.com/DennyBoy07/divewind,平替候选,MIT,"Divewind — a free, open-source Windows computer-use agent (Skydive-class). Clean-room, MIT."
+deongdion/OpenSkydive,https://github.com/deongdion/OpenSkydive,平替候选,MIT,"Open-source alternative to OpenAI Skydive: a computer-use AI agent that sees your screen and uses the mouse and keyboard, with you in control. Windows and macOS, Python."
+desaleyash8007-source/SKYSHOOT,https://github.com/desaleyash8007-source/SKYSHOOT,待核实,,open alternative to SKYDIVE by OPENAI
+DeskDive/DeskDive,https://github.com/DeskDive/DeskDive,资料评测,Apache-2.0,"Install DeskDive - open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP."
+dev-dipeshkumar/Skydive,https://github.com/dev-dipeshkumar/Skydive,待核实,,"""API-swappable clone of OpenAI Skydive: live screen stream, voice control, Guide + Act modes, safety gates"""
+dev-lucccaslp/freedive,https://github.com/dev-lucccaslp/freedive,待核实,NOASSERTION,"A Skydive-style voice and screen agent for Windows. Say it, it dives in. Runs on your ChatGPT or Claude plan, no API key."
+DhanushNehru/SpaceDive,https://github.com/DhanushNehru/SpaceDive,平替候选,MIT,"Open-source, on-device alternative to OpenAI's Skydive: a small local model reads the front window, then clicks, types and opens apps for you. No account, API key or cloud."
+dimivelev/skydive-android,https://github.com/dimivelev/skydive-android,平替候选,Apache-2.0,"Skydive for Android — open-source live voice + screen agent powered by Gemini 4 Live (unofficial). Talk, see, annotate, control your phone."
+Dinik-CoderG/wingsuit,https://github.com/Dinik-CoderG/wingsuit,平替候选,MIT,"Wingsuit: open-source Skydive / Freefall alternative for Windows. Voice-controlled AI that uses your PC, with any API key or a local model."
+divyanshsinghtomar-ds/skydive-linux,https://github.com/divyanshsinghtomar-ds/skydive-linux,平替候选,MIT,Control your Linux desktop by voice or text — a Skydive-equivalent streaming vision agent for Hyprland/Wayland
+divyanshsinghtomar-ds/skydive-teardown,https://github.com/divyanshsinghtomar-ds/skydive-teardown,待核实,,Reverse-engineering teardown of Skydive — ChatGPT's voice-driven macOS computer control
+DollarAkshay/Windows-Skydive,https://github.com/DollarAkshay/Windows-Skydive,待核实,,"lightweight Windows MCP server that lets AI agents control desktop apps through accessibility controls, screenshots, mouse, and keyboard over Tailscale. Built with Rust and Tauri."
+dongsheng123132/dsh-skydive-freefall,https://github.com/dongsheng123132/dsh-skydive-freefall,周边工具,MIT,Skydive-style computer use for DeepSeek Harness (DSH): 2 skills around the MIT Freefall macOS agent + a goal-loop skill
+dr-jd-allen/speech-dive,https://github.com/dr-jd-allen/speech-dive,待核实,,"A manual macOS reply pad for ChatGPT's (OpenAI) ""Skydive"" using Speechify text-to-speech"
+droidrun/mobilerun,https://github.com/droidrun/mobilerun,类似框架,MIT,"Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖"
+duggal1/Flash,https://github.com/duggal1/Flash,待核实,NOASSERTION,"The world's smallest, most accurate, and most capable Skydive alternative. Built for real professional work by someone frustrated with half-baked Skydive clones"
+echoes1984/skydive-duplex-survey,https://github.com/echoes1984/skydive-duplex-survey,资料评测,MIT,由 Skydive 整理：持续屏幕感知、实时多模态双工与行动相关工作 survey
+Eileenes/skydive-control,https://github.com/Eileenes/skydive-control,周边工具,MIT,Turn the official OpenAI Skydive (macOS) into agent-callable computer-use tools: CLI + MCP stdio server (9 tools).
+elreco/opendive,https://github.com/elreco/opendive,平替候选,MIT,"Open-source alternative to OpenAI Skydive for Windows, macOS and Linux. Control apps by voice or text with ChatGPT, Gemini Live or offline Ollama and Whisper."
+Envious-Labs-LLC/skydive-skill,https://github.com/Envious-Labs-LLC/skydive-skill,周边工具,MIT,Claude Code skill that hands a task to OpenAI Skydive and gets the report back in the same chat
+ergini/spotter,https://github.com/ergini/spotter,平替候选,MIT,"Stuck in an app? Spotter rings the next thing to press. An open-source Skydive alternative for Mac, Windows, Linux and the browser. You pick who clicks."
+erossx/computer-use-voice-remote,https://github.com/erossx/computer-use-voice-remote,周边工具,MIT,Airo is an open-source Mac and iPhone voice remote for OpenAI’s Skydive. Use AirPods or your iPhone. Notarized Mac download available. Free App Store release planned.
+erubboli/waypilot,https://github.com/erubboli/waypilot,平替候选,MIT,a better Skydive - for a real OS
+EschatiaLabs/localdive,https://github.com/EschatiaLabs/localdive,平替候选,Apache-2.0,"The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action,Deixis points and clicks, listens, VoxCPM or a local voice talks back and language model answers. Use all four parts or only the clicker."
+ethangoble/wispr-flow-for-skydive-old,https://github.com/ethangoble/wispr-flow-for-skydive-old,周边工具,MIT,A macOS push-to-talk shortcut for dictating into Skydive with Wispr Flow.
+Ezra-Zhao/computer-use-agents-cheatsheet,https://github.com/Ezra-Zhao/computer-use-agents-cheatsheet,资料评测,MIT,桌面 computer-use 智能体速查表：Skydive / Freefall / OpenSky / DeskDive / UI-TARS / Cua 对比表＋上手命令＋权限安全清单（中英双语）
+f1oatingdust/skydive-local-duplex,https://github.com/f1oatingdust/skydive-local-duplex,待核实,,在单卡 RTX 4080 上复刻 Skydive 全双工实时桌面 Agent：双工时间轴缓存 / 旁路打断 / 两阶段提交 / 延迟预算
+falcons-eyes/open-skydive,https://github.com/falcons-eyes/open-skydive,待核实,MIT,
+FBddcz/Embodied-RUA-Skydive,https://github.com/FBddcz/Embodied-RUA-Skydive,机器人实验,MIT,"A modular robotics playground for Skydive: screen-based robot use across MuJoCo, LIBERO and DexJoCo, with on-demand environments and extensible task adapters."
+FFute/skydive-lite,https://github.com/FFute/skydive-lite,待核实,,Windows realtime screen + voice computer-use demo with Qwen-Omni-Realtime
+fivetaku/bungee,https://github.com/fivetaku/bungee,待核实,,Claude Code plugin that holds the cord on OpenAI Skydive realtime computer-use sessions on macOS. Coming soon.
+flavioaugustops/skydive,https://github.com/flavioaugustops/skydive,待核实,,
+FrankieBot/AirPilot-Windows-10-11,https://github.com/FrankieBot/AirPilot-Windows-10-11,待核实,,"Open-source alternative to OpenAI ChatGPT Skydive and Freefall, built for Windows 10/11. A standalone AI desktop assistant with voice and text interaction, screen awareness, on-screen annotations, computer control, task automation, and camera-based hand gesture recognition."
+Freefall-Windows/Freefall-Windows,https://github.com/Freefall-Windows/Freefall-Windows,平替候选,MIT,Freefall-Windows Rust desktop voice and DXGI screen-stream agent porting the open-source Skydive alternative with planner-plus-fast-decision routing and dry-run safety gates.
+FriedSushi87/mr-handy,https://github.com/FriedSushi87/mr-handy,平替候选,MIT,"Open-source Skydive-style AI desktop co-pilot for Windows — glowing click-through screen highlights, live voice steering, persistent background agents, Gemini 4 Live + Carbon/Neon, Windows-MCP PC control, and $0 offline LM Studio Qwen4."
+fundotinc/joyride,https://github.com/fundotinc/joyride,官方服务客户端,MIT,Skydive foreground prototype for stock Android
+Futr1/skydive-windows,https://github.com/Futr1/skydive-windows,平替候选,MIT,skydive-windows版 · 基于 Freefall 和阿里云百炼 Qwen 的中文 Windows 桌面助手，支持语音、屏幕理解与多步操作
+GageSorrell/OpenskyCommandPalette,https://github.com/GageSorrell/OpenskyCommandPalette,待核实,,"Command Palette extension for Opensky, the open-source alternative to Skydive."
+Galactic717/Canopy,https://github.com/Galactic717/Canopy,待核实,,Open-source analog of OpenAI Skydive — real-time voice/text computer-use agent
+gasxchenzho/kestrel,https://github.com/gasxchenzho/kestrel,平替候选,MIT,"The best open-source alternative to OpenAI Skydive: a native macOS voice and screen agent (computer use) for any model — Claude, OpenAI, Gemini, Qwen, local models, or your ChatGPT plan."
+gatesenman/openSkydive,https://github.com/gatesenman/openSkydive,待核实,MIT,
+glidebridge-ai/glidebridge,https://github.com/glidebridge-ai/glidebridge,待核实,,"A noncommercial Windows alternative to OpenAI Skydive. Sign in with ChatGPT, no API key required."
+Go-Youngster/-skydive-ur3,https://github.com/Go-Youngster/-skydive-ur3,机器人实验,MIT,
+grafikcemm/bilgisayar-ajanlari-rehberi,https://github.com/grafikcemm/bilgisayar-ajanlari-rehberi,资料评测,MIT,"ChatGPT Skydive, Claude Code, Codex ve Antigravity için 1 dakikalık karar matrisi, kota özeti, 7 gizlilik kuralı ve ücretsiz/düşük bütçeli alternatifler rehberi."
+gulbaki/skydive-mcp,https://github.com/gulbaki/skydive-mcp,周边工具,MIT,Experimental local MCP server for Skydive on macOS. Human-confirmed by default.
+guptaishaan03/skydive-harness,https://github.com/guptaishaan03/skydive-harness,待核实,,"Model-agnostic, voice-first desktop harness — perception, action, verify-every-step, safety gates. The harness is the product."
+gxcsoccer/skydive-re,https://github.com/gxcsoccer/skydive-re,待核实,,
+gxinxing/kestrel,https://github.com/gxinxing/kestrel,平替候选,MIT,"Native, zero-bloat Skydive for macOS — a ~1.4MB pure Swift 6 living desktop companion. Zero Python, Audio-In-Only, Zero API Keys required."
+HaochengWang23/SkydivetoLab,https://github.com/HaochengWang23/SkydivetoLab,机器人实验,MIT,"SkydivetoLab: Skydive into the lab. Scientific robot workflows, instruments and reproducible screen-agent trials."
+HardikCoder45/swan,https://github.com/HardikCoder45/swan,平替候选,MIT,"A free, open-source alternative to ChatGPT Skydive for macOS. Control Mac apps by voice, ask about your screen, and annotate your desktop."
+hasanyahsitr/opendive,https://github.com/hasanyahsitr/opendive,平替候选,MIT,"Open-source Skydive alternative for Windows & macOS: minimal floating voice orb, native neural TTS (BYOK), live barge-in steering, and high-speed desktop automation in Rust + Tauri v2."
+Hatim-shah/Skyfall,https://github.com/Hatim-shah/Skyfall,平替候选,MIT,Opensource Version of Openai Skydive
+HexaFuture/SkyRUA,https://github.com/HexaFuture/SkyRUA,机器人实验,Apache-2.0,Use Skydive as Robot Use Agent
+HiAPIAI/skydive-tapes,https://github.com/HiAPIAI/skydive-tapes,资料评测,CC-BY-4.0,"A bilingual watch list of OpenAI Skydive sessions, linking the original videos and posts. Curated by HiAPI."
+HKUDS/AutoAgent,https://github.com/HKUDS/AutoAgent,类似框架,MIT,"""AutoAgent: Fully-Automated and Zero-Code LLM Agent Framework"""
+honzasanford-vangst/skydive-remote,https://github.com/honzasanford-vangst/skydive-remote,周边工具,MIT,"iPhone remote for ChatGPT Skydive on macOS: talk to Skydive by voice and watch your Mac's screen live. End-to-end encrypted, with an optional self-hosted relay for calls away from home."
+Hooraydaydayup/skydive2robot,https://github.com/Hooraydaydayup/skydive2robot,待核实,,Skydive control for RoboDojo dual-arm simulation with browser teleoperation and macOS screen recording.
+howtomakeaname/dsh-skydive,https://github.com/howtomakeaname/dsh-skydive,待核实,,DSH plugin for faster computer use in DeepSeek Harness. Stream commands and batch actions in an authorized window.
+hrabanazviking/RuneForgeAI-SnowFall,https://github.com/hrabanazviking/RuneForgeAI-SnowFall,平替候选,MIT,"SnowFall is an open-source, Linux-only clean-room reimplementation of OpenAI Skydive and freefall: talk or type, and an AI watches your screen and drives mouse and keyboard in real time — any model, safety-gated by Hugr Gate, interruptible instantly."
+Hu-xiao-max/robot_skydive,https://github.com/Hu-xiao-max/robot_skydive,待核实,,
+hushanp71-beep/skydive-proxy,https://github.com/hushanp71-beep/skydive-proxy,待核实,,
+iamtahiralvi/DeskPilot,https://github.com/iamtahiralvi/DeskPilot,平替候选,MIT,"Low-token Windows computer-use MCP server for Claude, Codex, Cursor & any MCP agent. Text-first screen reading, one-display control, ask-first permissions, Pause/Stop anytime."
+iamvaar-dev/nodsky,https://github.com/iamvaar-dev/nodsky,平替候选,Apache-2.0,"Open-source alternative to OpenAI Skydive for macOS — talk or type, with every desktop step verified live."
+icodehq/icode-dive,https://github.com/icodehq/icode-dive,平替候选,Apache-2.0,"Open-source alternative to OpenAI Skydive: voice-first, local-first computer-use harness with agent voice for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi."
+ImLukeF/scuba,https://github.com/ImLukeF/scuba,平替候选,MIT,"The free, open-source Skydive alternative for Mac. Press Control+Space, say what you want, and it works your apps. Runs on your Claude Code or Codex plan."
+imMamdouhaboammar/glide,https://github.com/imMamdouhaboammar/glide,平替候选,MIT,"The #1 open-source Rust alternative to OpenAI Skydive... Talk, it clicks. Voice + screen agent for macOS that works with any model."
+INotSleep/ripcord,https://github.com/INotSleep/ripcord,官方服务客户端,MIT,"Independent Windows client for AI-assisted desktop control. Works with the interface behind OpenAI's Skydive feature (unofficial, not affiliated with OpenAI)."
+ItayCohen-Prog/skydive-omarchy,https://github.com/ItayCohen-Prog/skydive-omarchy,官方服务客户端,MIT,Standalone open-source Skydive client for Omarchy and Hyprland. Based on Freefall by Ivan Malison.
+itcharge/SayDo,https://github.com/itcharge/SayDo,平替候选,Apache-2.0,Open-source alternative to OpenAI Skydive — voice-driven computer-use agent for macOS
+its-zain-dev/skydroid,https://github.com/its-zain-dev/skydroid,待核实,,SkyDroid — Android control agent powered by Gemini Decisions (Skydive-inspired)
+jackshengzy/skydive,https://github.com/jackshengzy/skydive,待核实,,
+JEMINT/skydivelocal,https://github.com/JEMINT/skydivelocal,平替候选,Apache-2.0,"Open-source, local alternative to OpenAI Skydive for Mac. Talk or type, and it does the work. Runs on Ollama."
+jiacongfang/skydive-lightroom-results,https://github.com/jiacongfang/skydive-lightroom-results,待核实,,"Skydive Adobe Lightroom Computer-Use retouching benchmark, outputs, and interactive Streamlit comparison viewer"
+JiamingCui/AcousticCascade,https://github.com/JiamingCui/AcousticCascade,待核实,,Audio Cascade Test on Skydive
+jiangjiangshishi123/skydive-doubao-qianwen,https://github.com/jiangjiangshishi123/skydive-doubao-qianwen,待核实,MIT,
+jiangnan030-del/dsh-skydive-guarded,https://github.com/jiangnan030-del/dsh-skydive-guarded,平替候选,MIT,Human-gated browser automation plugin for DeepSeek Harness (experimental)
+jimmy-h16/skydive-RUA-interface,https://github.com/jimmy-h16/skydive-RUA-interface,待核实,,A browser dashboard and adapter API for controlling robot arms and viewing live camera feedback. Includes a software simulator.
+jnsahaj/skydive-wake,https://github.com/jnsahaj/skydive-wake,周边工具,MIT,Menu bar on/off switch and wake word for Skydive
+JulianRjz/AutoSky,https://github.com/JulianRjz/AutoSky,平替候选,MIT,Open-source Skydive for macOS — native Swift/SwiftUI real-time AI desktop control assistant (ScreenCaptureKit + Set-of-Mark + SSE / ChatGPT Plan / Qwen Omni Realtime)
+junhyeongkim2/skydive-tandem,https://github.com/junhyeongkim2/skydive-tandem,周边工具,MIT,"Claude Code and Codex drive OpenAI Skydive on your Mac: hand over UI tasks, get verified results back. MCP server, recipes, HTTP API. Unofficial."
+jx-qiu/freedive,https://github.com/jx-qiu/freedive,待核实,,open source skydive
+Kadapalakiran/Skydive_clone,https://github.com/Kadapalakiran/Skydive_clone,待核实,,
+Kaedesumi/Qwen-Skydive,https://github.com/Kaedesumi/Qwen-Skydive,平替候选,Apache-2.0,基于 Qwen-Omni 的 Skydive 非官方复现。
+kamihicouki/skydive-remote,https://github.com/kamihicouki/skydive-remote,待核实,MIT,
+kareem-g/swoop,https://github.com/kareem-g/swoop,平替候选,MIT,"OpenAI Skydive Linux Alternative — talk, it clicks. Voice + screen agent for Linux that works with any model."
+Karishma-Reddy2511/Skydive-in-one,https://github.com/Karishma-Reddy2511/Skydive-in-one,待核实,,"That's how I created AI Clicks for You – a simple, step-by-step guide to exploring AI-powered computer interaction tools without having to hunt across the internet."
+kenveroworks/benson,https://github.com/kenveroworks/benson,平替候选,MIT,"The fastest open-source Skydive alternative for macOS (native Swift, 100% local voice, BYOK, private)"
+kgy7247/jumpsuit-skill,https://github.com/kgy7247/jumpsuit-skill,周边工具,MIT,JumpSuit: Skydive-style parallel observer/planner/actor/safety orchestration skill for AI agents that cannot stream
+kingMid/deskglide,https://github.com/kingMid/deskglide,平替候选,MIT,"Interruptible Windows Computer-Use MCP Server & CLI with UIA perception, Set-of-Marks screenshots, visual HUD preview, background control, and instant human takeover (inspired by Skydive / Open Skydive)."
+Kirakila7/dsh-oceandive,https://github.com/Kirakila7/dsh-oceandive,平替候选,MIT,"Open-source alternative to OpenAI Skydive for macOS & Windows — Gemini Live voice + screen agent, 1-click Antigravity & DSH plugin reusing your subscription (0 API key), MCP server, hard local safety gate."
+kiransvr/SkydiveProgramManagement,https://github.com/kiransvr/SkydiveProgramManagement,待核实,,
+kisara115522/Skydive-Mobile,https://github.com/kisara115522/Skydive-Mobile,周边工具,MIT,"An independent Android companion for OpenAI’s Skydive. View your Mac desktop, tap to click, and hold to talk over Wi-Fi or Tailscale."
+KleinDokja23/Skydive-voice,https://github.com/KleinDokja23/Skydive-voice,待核实,,A macOS menu bar app that reads Skydive replies aloud with built-in voices or local Kokoro and Paradee voice packs.
+KodandaraoChellapilli/renewable-ai-workspace,https://github.com/KodandaraoChellapilli/renewable-ai-workspace,平替候选,MIT,"The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model."
+koo8chun/skydive-guide,https://github.com/koo8chun/skydive-guide,待核实,,
+krishna226-test/Skydive,https://github.com/krishna226-test/Skydive,待核实,,
+LambdaHumanoid/Awesome-skydive-robotics,https://github.com/LambdaHumanoid/Awesome-skydive-robotics,待核实,NOASSERTION,"🪂 Can Skydive control robots? An open collection of experiments, demos, and benchmarks exploring computer use for embodied AI."
+lancelin111/open-skydive,https://github.com/lancelin111/open-skydive,平替候选,MIT,Open-source alternative to OpenAI Skydive — sub-100ms macOS real-time computer-use stack: Skydive-style cloud engine (Shadow KV + Micro-DSL + Guardian) + hardened Freefall Swift client + local voice & MCP server
+LarryWg/freedive,https://github.com/LarryWg/freedive,平替候选,MIT,An open-source Skydive alternative for Android.
+lavague-ai/LaVague,https://github.com/lavague-ai/LaVague,类似框架,Apache-2.0,Large Action Model framework to develop AI Web Agents
+LdwS123/skydive-review,https://github.com/LdwS123/skydive-review,待核实,,
+learningpro/OpenSkyDive,https://github.com/learningpro/OpenSkyDive,资料评测,MIT,"Independent open-source research on low-latency desktop agents, inspired by OpenAI Skydive."
+leezhuuuuu/Skydive-Research,https://github.com/leezhuuuuu/Skydive-Research,资料评测,MIT,
+lhj1026/skyDiveHM,https://github.com/lhj1026/skyDiveHM,待核实,,HarmonyOS 手机界面感知、多步规划与执行验证实验工程
+Liang-ZX/SkyDive-RUA-DexJoCo,https://github.com/Liang-ZX/SkyDive-RUA-DexJoCo,机器人实验,MIT,"A real-time Dexterous Hand playground for SkyDive, enabling computer-use agents to control robotic hands through visual observation and keyboard actions across 11 DexJoCo tasks."
+liangzhiyu/OpenSkydive,https://github.com/liangzhiyu/OpenSkydive,待核实,MIT,
+lijundan/shanghai-07,https://github.com/lijundan/shanghai-07,待核实,,冰封上海 · 地下城 07 号换乘站｜AI 怪人拖把的 Skydive 许愿实验。原创科幻车票体验，非官方作品。
+linnoff88-dev/arckhe-skydive,https://github.com/linnoff88-dev/arckhe-skydive,平替候选,MIT,ARCKHÉ AI
+LivsynRobotics/CUA2RUA-Harness,https://github.com/LivsynRobotics/CUA2RUA-Harness,待核实,,C2R Harness: From Skydive to Skyline
+llMooreyll/mini-skydive,https://github.com/llMooreyll/mini-skydive,平替候选,GPL-3.0,Minimal end-to-end native audio-visual streaming GUI agent prototype (Qwen3.5-0.8B-Base + kyutai/mimi @ 6.25 Hz)
+LLYlab/LDCS,https://github.com/LLYlab/LDCS,平替候选,MIT,"LDCS - LLY DSH Core Skydive: an open-source, voice-driven computer-use prototype on DeepSeek Harness (SenseVoice + CUA/PYSH)."
+loperdev/wingsuit,https://github.com/loperdev/wingsuit,平替候选,MIT,"Open-source voice control and AI agent for Mac. Talk to your Mac and it does the work. An alternative to OpenAI Skydive for Claude, OpenAI, OpenRouter or local models."
+Lovomi100/SkyVoice,https://github.com/Lovomi100/SkyVoice,待核实,,Skydive auf dem Mac mit einer Funktionstaste starten und stoppen. Mit Mikrofonstatus und optionalem Abschalttimer.
+ltBai/MiniSkydive,https://github.com/ltBai/MiniSkydive,待核实,,"SkyDive-Memory project page | Real-time voice, desktop actions and long-horizon memory"
+lusknchars/free-dive,https://github.com/lusknchars/free-dive,平替候选,Apache-2.0,"Control your desktop as you speak, on macOS, Windows and Linux. A community fork of Open Skydive."
+lymvista/DeskDive,https://github.com/lymvista/DeskDive,平替候选,MIT OR Apache-2.0,"Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP."
+lynote-ai/ai-tutor,https://github.com/lynote-ai/ai-tutor,资料评测,MIT,"A study agent that asks before it acts. An Agent Skill whose permissions are a table, and a benchmark of what 19 models do when a student asks them to move an exam, wipe a history, or just give the answer. The open edition of the rules behind Kit, the AI Tutor in Lynote."
+m4dd0c/cliffdive,https://github.com/m4dd0c/cliffdive,待核实,,openai skydive for different models. (CLI only)
+MadSuleiman/wingsuit,https://github.com/MadSuleiman/wingsuit,周边工具,GPL-3.0,"Microphone pass-through for remote Macs over Tailscale. Use your phone or laptop mic for dictation, calls, or recording without ChatGPT. Wingsuit also works as a ChatGPT Skydive companion to open Skydive, check its audio input, and quit it."
+makersradar/stormrider-mcp,https://github.com/makersradar/stormrider-mcp,平替候选,MIT,"Open-source OpenAI Skydive alternative for Windows: real-time computer use for Claude Code, Cursor, Codex or any MCP agent, plus a built-in voice agent. Local vision, instant commands, background mode. Free, MIT."
+Malaybhai11/Skydive-linux,https://github.com/Malaybhai11/Skydive-linux,待核实,,
+manncodes/open-skydive,https://github.com/manncodes/open-skydive,待核实,,"A local computer-use agent for Windows and Linux. Watch it work in a disposable Ubuntu VM, take control, and inspect each decision."
+manuelpaulo/awesome-skydive-alternatives,https://github.com/manuelpaulo/awesome-skydive-alternatives,资料评测,MIT,"Every open-source alternative to OpenAI Skydive, compared: platforms, models, local support, safety and maturity. 120+ projects indexed."
+Mars-CRM-Agent/OpenSkydive,https://github.com/Mars-CRM-Agent/OpenSkydive,平替候选,MIT,"Intent-level background computer use for any AI agent (independent, not affiliated with OpenAI)"
+MarselOtska/hypernous,https://github.com/MarselOtska/hypernous,平替候选,MIT,"Talk to your Mac. Choose who clicks. Hypernous is an open-source alternative to OpenAI Skydive for macOS. Use voice or text to get step-by-step guidance, preview actions, or control your apps. Bring your own model with Ollama, OpenAI, or OpenRouter. Built by Marsel Otska."
+marshal0004/RustDive,https://github.com/marshal0004/RustDive,平替候选,Apache-2.0,Rust version of skydive
+matthsena/open-skydive,https://github.com/matthsena/open-skydive,待核实,,Open source alternative of OpenAI Skydive
+mculp/orca-skydive,https://github.com/mculp/orca-skydive,待核实,,Hand off macOS tasks from Orca to ChatGPT Skydive through the local Orca CLI.
+mdsabibahamedsad/Open-Skydive,https://github.com/mdsabibahamedsad/Open-Skydive,待核实,NOASSERTION,"Free, open-source AI alternative to Skydive — a cross-platform computer-use app built with safety, auditability, and local control."
+Melinda-Mel/OpenSkydive,https://github.com/Melinda-Mel/OpenSkydive,平替候选,MIT,"ChatGPT Skydive 只向 Pro / Business Premium 开放？开源平替：说句话，Mac 自己动手。边说边识别、话停就出手，比通用 Computer Use 更跟手；豆包听懂中文，DeepSeek 看懂屏幕。无需订阅，自备 Key 或本地模型。 | Open-source ChatGPT Skydive alt (Pro/Business Premium only): streaming speech + DeepSeek vision, faster than generic computer-use loops. BYO key or local models."
+metahubaifeel/skyclick,https://github.com/metahubaifeel/skyclick,平替候选,MIT,"Open-source Skydive alternative for Linux: speak Chinese/English, local Whisper STT, Freefall planner, Orca accessibility clicks (computer use, voice agent, OpenAI-compatible)."
+mgc2375/Claude-Skydive,https://github.com/mgc2375/Claude-Skydive,待核实,,Skydive but for claude - built for AI powered Autodesk modifications and live computer control
+microsoft/OmniParser,https://github.com/microsoft/OmniParser,类似框架,CC-BY-4.0,A simple screen parsing tool towards pure vision based GUI agent
+microsoft/UFO,https://github.com/microsoft/UFO,类似框架,MIT,UFO³: Weaving the Digital Agent Galaxy
+microsoft/WindowsAgentArena,https://github.com/microsoft/WindowsAgentArena,类似框架,MIT,Windows Agent Arena (WAA) 🪟 is a scalable OS platform for testing and benchmarking of multi-modal AI agents.
+MiG-NJU/MiniSkydive,https://github.com/MiG-NJU/MiniSkydive,平替候选,Apache-2.0,MiniSkydive: An Open-Source Exploration of OpenAI's Skydive
+mikedeng183/SkyVoice,https://github.com/mikedeng183/SkyVoice,待核实,,"A local macOS voice companion for Skydive with Jarvis wake word, Chinese-to-English narration and speech interruption."
+mikilezen/arsidesk,https://github.com/mikilezen/arsidesk,平替候选,MIT,Open-source AI computer-use agent A Windows alternative to OpenAI's Skydive.
+milind-soni/tiptour-macos,https://github.com/milind-soni/tiptour-macos,平替候选,MIT,"An open-source alternative to Skydive for macOS. Control your Mac with your voice. Download for Mac: https://github.com/milind-soni/tiptour-releases/releases/latest/download/TipTour.dmg · For an open-source alternative to Grok Bot, visit https://mausbot.com."
+Mist-wu/phone-skydive,https://github.com/Mist-wu/phone-skydive,周边工具,MIT,"Control a paired iPhone from macOS with Skydive voice and text, AirPlay mirroring and Bluetooth input."
+ml-rust/gliderun,https://github.com/ml-rust/gliderun,平替候选,Apache-2.0,"Open-source OpenAI Skydive alternative — multi-OS, multi-provider voice & text desktop AI agent in Rust for macOS, Windows, and Linux"
+mmlong818/voxpilot,https://github.com/mmlong818/voxpilot,平替候选,MIT,"An open-source alternative to OpenAI Skydive for Windows & macOS (built on Freefall, MIT; tested with OpenAI GPT)"
+mnreddy69/freefall,https://github.com/mnreddy69/freefall,待核实,,Clone of Open AI Skydive
+moabbas7/jumpmaster,https://github.com/moabbas7/jumpmaster,平替候选,MIT,"The best open-source alternative to OpenAI Skydive. Just talk, and it does it."
+moekoelueker/skydive-voice,https://github.com/moekoelueker/skydive-voice,周边工具,MIT,"Free, open-source Mac app that reads ChatGPT Skydive's answers out loud with a natural voice that runs on your Mac (Kokoro)."
+molly554/whiteboard-ai-tutor,https://github.com/molly554/whiteboard-ai-tutor,资料评测,MIT,"Open-source whiteboard AI tutor: it draws while it explains and the student can interrupt, like the on-screen drawings in OpenAI's Skydive, as an open protocol for teaching. Claude, Gemini & DeepSeek compared across 288 runs and 64 blind-reviewed boards."
+monicaffy108-alt/skylive-so-arm101,https://github.com/monicaffy108-alt/skylive-so-arm101,待核实,,Control SO-ARM101 robot arm through a web GUI — designed for Skydive / AI agent computer-use interaction.
+morganlinton/wait-actually,https://github.com/morganlinton/wait-actually,资料评测,MIT,How well does a desktop agent adapt when you change your mind? A local voice steering eval for OpenAI Skydive and other computer-use agents.
+Mosi-AI/Skydive-StreamRUA,https://github.com/Mosi-AI/Skydive-StreamRUA,待核实,,
+Mosi-AI/SlimSkydive,https://github.com/Mosi-AI/SlimSkydive,待核实,,
+Mpayro/skydive-talk-to-me,https://github.com/Mpayro/skydive-talk-to-me,周边工具,MIT,"Give Skydive a voice. Hear replies while you work on your Mac. The built-in voice is completely free. No tokens, API keys or subscriptions for speech."
+MrArun005/FriedLiver-Code,https://github.com/MrArun005/FriedLiver-Code,平替候选,MIT,"Open-source Skydive alternative for Windows and Mac: talk to it, and it reads any app on screen and does the work with the AI agent you already have (Claude, Codex, Gemini). Asks before paying, sending or deleting."
+mrhapile/winglet,https://github.com/mrhapile/winglet,待核实,,Winglet — a Skydive-like computer-use environment for Muse on macOS. Voice-first control of your Mac with instant takeover and approval-gated actions.
+Mrkennyhungry/dsh-skydive,https://github.com/Mrkennyhungry/dsh-skydive,待核实,,
+mrstarnge09/Skydive-for-Windows-E.V.E.-Desktop-Co-Pilot-,https://github.com/mrstarnge09/Skydive-for-Windows-E.V.E.-Desktop-Co-Pilot-,平替候选,MIT,"Built a Windows 11 desktop implementation inspired by macOS Skydive—combining real-time live screen streaming, full-duplex voice interaction, transparent click-through visual overlays, and direct Win32 desktop automation."
+mu-sec/wechat-computer-use-fix,https://github.com/mu-sec/wechat-computer-use-fix,待核实,NOASSERTION,macOS WeChat window screenshot fix for Codex Computer Use and skydive
+MudassarZia/local-skydive,https://github.com/MudassarZia/local-skydive,待核实,,Local-AI Windows replication of OpenAI Skydive powered by Qwen4-35B-A3B (NVMe engram + MTP) and Qwen3.5-9B
+mumu1001ai-jpg/dsh-skydive-voice,https://github.com/mumu1001ai-jpg/dsh-skydive-voice,平替候选,MIT,"Skydive-style Windows voice control for DeepSeek Harness: local X-ASR, acoustic media-source isolation, current-app music search, cursor/window following, and long-term memory."
+muqsitnawaz/open-dive,https://github.com/muqsitnawaz/open-dive,待核实,,Open-source experiment in real-time Mac computer-use — a Skydive-like system built on computer-cli and Inkling.
+MuQY1818/Skydive-Robot-Use,https://github.com/MuQY1818/Skydive-Robot-Use,机器人实验,Apache-2.0,"Two MuJoCo Panda tasks for humans and computer-use agents. Sort blocks or open a microwave door with relative moves, wrist rotations and gripper controls. 方块分拣与微波炉开门，纯仿真。Quick start and screenshots in Releases."
+NafiGit/skydive-clone,https://github.com/NafiGit/skydive-clone,待核实,NOASSERTION,"Open-source Skydive-style computer-use agent: frame+DOM perception, planner, decisions-API policy gate, CDP execution, overlay UI"
+nafisfaysal/OpenSkydive,https://github.com/nafisfaysal/OpenSkydive,平替候选,MIT,"An open-source alternative to OpenAI Skydive for macOS. Control your desktop by voice or text. Run locally with Apple Intelligence, Qwen, or Ollama, or connect OpenAI, Claude, or Gemini"
+namish800/openSkydive,https://github.com/namish800/openSkydive,待核实,,
+nanfengy/Swoop,https://github.com/nanfengy/Swoop,平替候选,MIT,Open-source Skydive alternative for Windows. 中文语音操作、后台口令和 Codex 录屏交办。Built with Rust.
+nanobrowser/nanobrowser,https://github.com/nanobrowser/nanobrowser,类似框架,Apache-2.0,"Open-source AI agent for web automation. Use your real, logged-in browser to automate daily tasks."
+nathanvonhatten/parachute,https://github.com/nathanvonhatten/parachute,待核实,,Parachute: Local guard agent for Open AI Skydive (Mac) - continuation of Redactd for video models and voice interaction
+naveen672/max,https://github.com/naveen672/max,平替候选,MIT,"Talk to your Mac, and Claude drives it — open, local ChatGPT Skydive alternative built on Claude Code"
+NAVEENKCG/skydive,https://github.com/NAVEENKCG/skydive,待核实,,
+nawinsharma/sewak,https://github.com/nawinsharma/sewak,待核实,,"Sewak (सेवक, ""one who serves"") alternative of OpenAI's SkyDive — an open-source AI agent that operates your Mac for you. Say what you want; it watches the screen and clicks, types and scrolls to get it done. Works with any model, asks before risky actions, Esc twice to stop."
+Neloy262/skydive_local,https://github.com/Neloy262/skydive_local,待核实,,
+new-town-studio/openskydived,https://github.com/new-town-studio/openskydived,待核实,,Open source version of OpenAI Skydive
+Nexting-ai/open-skydive,https://github.com/Nexting-ai/open-skydive,平替候选,MIT,"Bring Skydive to Any AI Agent. An independent, open-source alternative to OpenAI Skydive for Mac with local OCR, voice control and interruptible computer use. External agent support is planned."
+Nexting-ai/open-skydive-bench,https://github.com/Nexting-ai/open-skydive-bench,资料评测,MIT,"Independent computer-use benchmarks for task accuracy, interruption and action latency. Includes an offline judge, stdio adapters and reproducible examples."
+niranjansri1208-jpg/Open-skydive,https://github.com/niranjansri1208-jpg/Open-skydive,平替候选,Apache-2.0,"OPEN SKYDIVE is an AI-powered desktop assistant for Windows, featuring voice interaction, computer automation, real-time vision, multi-provider AI integration, creative workflows, and secure API key management — all through a minimalist, logo-only interface."
+nisbenz/skydive-clone,https://github.com/nisbenz/skydive-clone,待核实,,
+nishankk18/glide,https://github.com/nishankk18/glide,平替候选,MIT,"🪂 Talk, it clicks. Open-source voice + screen agent for macOS that works with any model: OpenAI, Anthropic, Gemini, OpenRouter or local. An OpenAI Skydive alternative with dry-run, background mode and a safety gate."
+NithinSGowda/dsh-skyfall,https://github.com/NithinSGowda/dsh-skyfall,平替候选,MIT,Deepseek Skyfall - live voice sessions for DeepSeek Harness - Open source Skydive alternative - Any model any provider
+nitsan-mint/skydive-activity,https://github.com/nitsan-mint/skydive-activity,待核实,,View Skydive task history and activity locally on macOS.
+nivokvo/dotdive,https://github.com/nivokvo/dotdive,待核实,,"A Skydive-inspired Mac control experiment for your Dot, with verified local actions and an MCP starter."
+Nomi011/NoseDive-,https://github.com/Nomi011/NoseDive-,待核实,,Skydive alternative for Android
+nullarch/skydive-mcp,https://github.com/nullarch/skydive-mcp,周边工具,MIT,Send Mac tasks from Claude Code or Codex CLI to ChatGPT’s Skydive and get a status report in the same session. Unofficial Swift MCP server for macOS.
+obkaro/hey-skydive,https://github.com/obkaro/hey-skydive,周边工具,MIT,Say “Hey Skydive” to start talking to Skydive. A little macOS menu bar app that listens for your wake phrase on device.
+occcat/hi-skydive,https://github.com/occcat/hi-skydive,周边工具,MIT,"Say “Hi Skydive” to start a ChatGPT Skydive voice session on macOS without Siri. An independent Swift menu bar app with on-device wake phrase recognition, microphone handoff, session-aware pausing and a CLI for testing."
+oceanz0312/dsh-skydive,https://github.com/oceanz0312/dsh-skydive,平替候选,MIT,Skydive-style continuous-vision & low-latency Computer Use plugin for DeepSeek Harness (DSH).
+octer-ai/skydive_worker,https://github.com/octer-ai/skydive_worker,周边工具,MIT,"Give Skydive a desk. A Mac chat app with a work queue, a work log, and Self-Evolving Memory. Built by Octer, a team researching recursive self-improvement (RSI) so AI agents can learn from the results of their work."
+okyssta/opendive,https://github.com/okyssta/opendive,平替候选,MIT,"Open-source Skydive-style computer-use agent — talk or type, it drives your desktop in real time. 50+ providers, local models, windowed app, MCP."
+onemanorbit/ozerfly,https://github.com/onemanorbit/ozerfly,平替候选,AGPL-3.0,Open-source Skydive alternative. Choose your own model.
+OnlyTerp/skydive-audio-routing,https://github.com/OnlyTerp/skydive-audio-routing,待核实,,Notes on mixing microphone and video audio for Skydive on macOS.
+Open-Dev-Society/OpenSkydive,https://github.com/Open-Dev-Society/OpenSkydive,资料评测,AGPL-3.0,"Open-source Mac AI assistant by Open Dev Society. Control apps by voice or text with local Whisper, personal spellings, on-screen guides and your choice of AI."
+open-jarvis/OpenJarvis,https://github.com/open-jarvis/OpenJarvis,类似框架,Apache-2.0,"Personal AI, On Personal Devices"
+open-skydive/skydive-app,https://github.com/open-skydive/skydive-app,资料评测,Apache-2.0,Uses AwesomeOs under the hood to give you a free alternative to skydive that is opensource.
+Open-Ultron/OpenUltron,https://github.com/Open-Ultron/OpenUltron,平替候选,MIT,"OpenUltron speaker-locked voice AI assistant with a WebGL2 neural orb HUD, offline wake-word detection, NVIDIA Nemotron via OmniRoute, and Ollama fallback built on OpenJarvis."
+OpenBMB/AgentCPM-GUI,https://github.com/OpenBMB/AgentCPM-GUI,类似框架,Apache-2.0,"AgentCPM-GUI: An on-device GUI agent for operating Android apps, enhancing reasoning ability with reinforcement fine-tuning for efficient task execution."
+opencracken/highdive,https://github.com/opencracken/highdive,平替候选,Apache-2.0,Opensource & native implementation of OpenAI Skydive
+OpenGVLab/GUI-Odyssey,https://github.com/OpenGVLab/GUI-Odyssey,待核实,,"[ICCV 2025] GUIOdyssey is a comprehensive dataset for training and evaluating cross-app navigation agents. GUIOdyssey consists of 8,834 episodes from 6 mobile devices, spanning 6 types of cross-app tasks, 212 apps, and 1.4K app combos."
+openJiuwen-ai/computer-use,https://github.com/openJiuwen-ai/computer-use,类似框架,Apache-2.0,"openJiuwen's cross-platform desktop assistant, Give your agent hands for real desktop work."
+openskydive/skydive,https://github.com/openskydive/skydive,待核实,,"Open-source, local-first alternative to voice-driven computer-use agents. Work in progress, updates soon."
+OS-Copilot/OS-Copilot,https://github.com/OS-Copilot/OS-Copilot,类似框架,MIT,An self-improving embodied conversational agent seamlessly integrated into the operating system to automate our daily tasks.
+osaki42/wingman,https://github.com/osaki42/wingman,平替候选,MIT,"Open-source Skydive alternative for Mac, written in Rust. Hold a key, say what you want, and watch your computer do it."
+OthersideAI/self-operating-computer,https://github.com/OthersideAI/self-operating-computer,类似框架,MIT,A framework to enable a multimodal model to operate a computer.
+OttoOps/opendyv,https://github.com/OttoOps/opendyv,官方服务客户端,Apache-2.0,"Cross-platform native Rust client for OpenAI Skydive (Linux Wayland/X11, Windows, macOS)"
+owainlewis/skyfall,https://github.com/owainlewis/skyfall,平替候选,MIT,"Open-source voice control for macOS. A lightweight Skydive alternative with on-device dictation, instant commands and OpenAI Codex computer use."
+PallavAg/skydive-mac-cli,https://github.com/PallavAg/skydive-mac-cli,周边工具,MIT,"Run ChatGPT Skydive from your terminal or AI agent. Native macOS CLI, JSON replies, portable agent skill."
+Panda-F/open-skydive-mobile,https://github.com/Panda-F/open-skydive-mobile,平替候选,Apache-2.0,"Open-source full-duplex voice & real-time screen GUI agent for Mobile (iOS & Android) — You speak, it taps. Apache-2.0 code & weights."
+PansaLegrand/open-source-skydive,https://github.com/PansaLegrand/open-source-skydive,资料评测,Apache-2.0,"Open Source Skydive — an independent, benchmark-first voice and visual desktop assistant for macOS and Windows. Apache-2.0."
+Parithosh-Varma/Skydive,https://github.com/Parithosh-Varma/Skydive,待核实,,Skydive
+parthamburle12345/skydive_parth_voice,https://github.com/parthamburle12345/skydive_parth_voice,待核实,MIT,
+passeth/orca-skydive,https://github.com/passeth/orca-skydive,平替候选,MIT,"Talk to your Orca bot on a Mac: voice, shell, code and Mac apps (unofficial, release candidate)"
+pavanmannem732/SKYDIVE,https://github.com/pavanmannem732/SKYDIVE,待核实,,
+pavanmannem732/SKYDIVE_PRO,https://github.com/pavanmannem732/SKYDIVE_PRO,待核实,,
+Pavanspoojary/Open-Skydive,https://github.com/Pavanspoojary/Open-Skydive,平替候选,MIT,Open Skydive - Control your desktop by voice or text
+pawarvivek539/mac-claude-skydive,https://github.com/pawarvivek539/mac-claude-skydive,平替候选,MIT,"Hands-free voice agent that controls your Mac with Claude: talk, and it clicks, types, scripts and draws for you."
+Peaceful-World-X/RUAWeb,https://github.com/Peaceful-World-X/RUAWeb,待核实,,Skydive 的 RUA 统一机器人网页控制台，支持 1D 按键、2D 坐标板、6D 向量与单步/连续多方式控制。
+pesach/Parachuting,https://github.com/pesach/Parachuting,平替候选,MIT,"Free, open-source Windows alternative to OpenAI Skydive. Talk, it clicks — a voice and screen AI assistant with your choice of models."
+PHANTOMTONYT/line,https://github.com/PHANTOMTONYT/line,平替候选,MIT,"Line: a voice agent for Windows and Android. Say 'Hey Line, open YouTube, GitHub and Maps' and it opens, arranges and uses your apps in 2 seconds. Skydive-style computer-use agent on your own devices."
+Phorceon/riprod,https://github.com/Phorceon/riprod,待核实,,Clean-room Windows Computer Use suite: normal (open-cua) + thunder (hardened async Skydive-style engine)
+phy17/RoboSky,https://github.com/phy17/RoboSky,待核实,NOASSERTION,"Real-time streaming multimodal LLM harness for robotics over frozen VLAs, zero-failure support probes, and analytic contact primitives (inspired by Skydive & Opensky)"
+PixifyAI/OpenSkyDive,https://github.com/PixifyAI/OpenSkyDive,平替候选,Apache-2.0,Local implementation of Skydive
+Piyusinha/open-skydive-alternative,https://github.com/Piyusinha/open-skydive-alternative,平替候选,MIT,"Open-source Skydive alternative for Mac: a voice computer-use agent that acts while you speak. Works with ChatGPT, Claude, OpenRouter or any model. Freefall-style overlay, on-device speech, MIT."
+plazatm/skydive-jarvis-voice,https://github.com/plazatm/skydive-jarvis-voice,周边工具,MIT,"A local JARVIS-style voice and idle auto-stop for Skydive, the computer-use agent in ChatGPT for macOS"
+PrabhashNandan78/winfall,https://github.com/PrabhashNandan78/winfall,平替候选,MIT,"The open-source Skydive alternative for Windows. Talk, it clicks — voice + screen agent that works with any model. Dry-run by default."
+Prakashmaheshwaran/OpenSkyDive,https://github.com/Prakashmaheshwaran/OpenSkyDive,平替候选,MIT,"An open-source OpenAI Skydive alternative for macOS. Speak or type a goal, get on-screen guidance and review actions across apps with local AI."
+pristren/skydive-codex-workflow-library,https://github.com/pristren/skydive-codex-workflow-library,待核实,,"A local workflow library prototype created with Skydive and Codex, featuring three suggested playbooks."
+prixgigdev3/skydive,https://github.com/prixgigdev3/skydive,待核实,,
+priyank003/echo-for-skydive,https://github.com/priyank003/echo-for-skydive,待核实,,An independent Mac companion that speaks short Skydive replies using on-device voices.
+priyanshusaini105/paraglide,https://github.com/priyanshusaini105/paraglide,平替候选,Apache-2.0,"Open-source OpenAI Skydive alternative for Linux and Windows: talk, and your computer does it. Voice computer-use agent in Rust, local Whisper speech-to-text."
+priyanshusta/ZEHEN,https://github.com/priyanshusta/ZEHEN,平替候选,AGPL-3.0,"Free, open-source AI agent for Windows: say ""Hey Zehen"" and it opens apps, clicks, types, reads your screen and draws. English + Hindi, offline-capable, works with your Claude or Antigravity plan. A Skydive-style computer-use agent, plus a webcam gesture mouse."
+Pruthviraj141/skydivetv,https://github.com/Pruthviraj141/skydivetv,待核实,MIT,
+pughal-prog/skydive-altranative,https://github.com/pughal-prog/skydive-altranative,待核实,,
+qbicorn/skydiver,https://github.com/qbicorn/skydiver,平替候选,MIT,"#Top1 OpenAI Skydive open-source alternative that remembers. You speak, it clicks: voice + screen agent for macOS with team memory. Any model or your ChatGPT plan."
+Qian-456/xianyin-browser,https://github.com/Qian-456/xianyin-browser,平替候选,MIT,弦音 Xianyin · 面向 Windows 的桌面操作助手，目标是成为 Skydive 的低成本替代方案。让 Agent 抓住网页关键信息，持续规划多步任务，也能直接操作本机应用。
+qiming520/ds-skydive,https://github.com/qiming520/ds-skydive,平替候选,MIT,"AX-first computer control for DeepSeek Harness: drive macOS apps by reading the accessibility tree, without screenshots."
+rajesh-mudavath/open-skydive,https://github.com/rajesh-mudavath/open-skydive,待核实,,
+RambleRainbow/wind-skydive,https://github.com/RambleRainbow/wind-skydive,资料评测,MIT,万得金融终端上 Skydive vs Freefall 电脑操作智能体对比测试
+ramgopal99/saydo,https://github.com/ramgopal99/saydo,平替候选,MIT,Say it. It's done. The open-source voice agent that uses your computer for you. An open-source alternative to Skydive.
+ramitbuilds/OpenSkydive,https://github.com/ramitbuilds/OpenSkydive,平替候选,MIT,"The open source alternative to OpenAI's Skydive works cross-platform on macOS, Windows and Linux. Control your desktop by voice or text."
+rathishsiva/Reserve,https://github.com/rathishsiva/Reserve,待核实,,"Build skydive like capabilities to control apple Car Play while riding my bike using Bluetooth headset.   Also since I have a tracer 9gt, I would like to enable apple car play natively on the built it bike screen.   So 2 different capabilities baked into one."
+RealFoye/skydiving,https://github.com/RealFoye/skydiving,资料评测,MIT,An open-source alternative to OpenAI Skydive for macOS. Speak or type to guide your Mac. 用自然语言指挥你的 Mac。
+ReallyFloppyPenguin/OpenDive,https://github.com/ReallyFloppyPenguin/OpenDive,平替候选,MIT,"Open-source, real-time 'tell your computer what to do' agent for Linux, modelled on OpenAI's Skydive. Streams the screen, acts while the model is still talking, works with open-weight models."
+Resova137/touchdown,https://github.com/Resova137/touchdown,平替候选,MIT,Windows real-time visual-motor streaming Computer Use engine (MCP + SKILL.md + HUD) powered by Gemini 4 Live & Dexter-1 — no OpenAI Skydive required.
+retro-labs/OpenSkydive,https://github.com/retro-labs/OpenSkydive,待核实,GPL-3.0,
+rhinorescuejason-cpu/voice-nle-macros-mcp,https://github.com/rhinorescuejason-cpu/voice-nle-macros-mcp,周边工具,MIT,"Deterministic voice-to-shortcut NLE macros for OpenAI Skydive, Freefall & Opensky (Premiere Pro, DaVinci Resolve, CapCut, FCPX). Zero-dep MCP + CLI."
+Rikinshah787/open-skydive,https://github.com/Rikinshah787/open-skydive,平替候选,MIT OR Apache-2.0,"🪂 Talk to your computer and watch it work. Open-source, real-time computer-use agent for macOS in Rust: live voice + screen video to Gemini Live / OpenAI Realtime, 42 ms on-device reflexes, any model (Ollama, OpenAI, Claude, Hermes, Qwen-VL), skills and MCP. An experimental open-source alternative to OpenAI Skydive for macOS."
+rishu-tgbmrk11-boop/mini-skydive,https://github.com/rishu-tgbmrk11-boop/mini-skydive,待核实,,"Voice-controlled computer agent: sees the screen, clicks and types for you. Gemini baseline, local open-weight model next."
+Ritul-Jaiswal-21/tellmac,https://github.com/Ritul-Jaiswal-21/tellmac,平替候选,Apache-2.0,"Tell your Mac what to do, by voice or text. Open-source computer-use agent in Rust; runs on your Claude Code or Codex CLI sign-in, any API, or local models. Fork of Open Skydive."
+Roboparty/skydive-RUA,https://github.com/Roboparty/skydive-RUA,机器人实验,GPL-3.0,Asynchronous visual control for simulated robots with a local MuJoCo demo and a pluggable vision backend. GPLv3.
+romangalaxys10-spec/zcode-skydive,https://github.com/romangalaxys10-spec/zcode-skydive,平替候选,MIT,"skydive - full end-to-end Open Skydive desktop control in ZCode (MCP: observe, locate, decide, annotate, act with approval)"
+romanyrefaat1/skydive-locally,https://github.com/romanyrefaat1/skydive-locally,待核实,,
+rpaszekdev/opendive,https://github.com/rpaszekdev/opendive,平替候选,MIT,"Free, open-source (MIT) AI voice + screen agent for macOS, an alternative to OpenAI Skydive. Talk or type; it sees your screen and clicks, types and scrolls for you, or draws arrows and circles to show you how. Any model: OpenAI, Claude, Gemini, OpenRouter, or local Ollama and LM Studio."
+rriyansh/skydive-macagent,https://github.com/rriyansh/skydive-macagent,待核实,,"Independent, local-first macOS assistant with Ollama, approval-gated tools, and a private iPhone companion over Tailscale."
+Ruiqi-Yan/Awesome-Skydive,https://github.com/Ruiqi-Yan/Awesome-Skydive,待核实,,A curated list of skydive-related resources
+runtime-si/Open-Skydive,https://github.com/runtime-si/Open-Skydive,待核实,MIT,
+s3mipi/Muse-Orb,https://github.com/s3mipi/Muse-Orb,待核实,,Free Skydive-like desktop companion for Muse on Windows
+saadkamal/opensky,https://github.com/saadkamal/opensky,平替候选,MIT,"The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper."
+sachdevvv87/skydive-for-windows,https://github.com/sachdevvv87/skydive-for-windows,平替候选,MIT,Alternative to skydive
+Saipavanq/Airfall,https://github.com/Saipavanq/Airfall,平替候选,MIT,"Open-source Skydive alternative: continuous screen + voice desktop agent for Windows, macOS, Linux"
+Samad126/ghosthand,https://github.com/Samad126/ghosthand,平替候选,MIT,"Open-source Rust alternative to OpenAI Skydive: a fast, interruptible computer-use agent with REST/WS/MCP APIs"
+Samraaj/Pocketdive,https://github.com/Samraaj/Pocketdive,周边工具,GPL-3.0,"See your Mac’s screens, show your phone camera and talk to Skydive from your phone’s browser. Free and open source."
+sanoriva/reins-releases,https://github.com/sanoriva/reins-releases,待核实,,"OpenAI Skydive alternative for Windows and Linux: an AI agent on your computer, with the model you choose."
+saphid/skydive-usage,https://github.com/saphid/skydive-usage,周边工具,MIT,"A tiny native macOS widget (and CLI) showing remaining Skydive / Codex usage, tucked neatly next to your Dock."
+sgtkellogg2/orbital-dive,https://github.com/sgtkellogg2/orbital-dive,待核实,,"Orbital Dive: a local, free, open source Skydive variant (see README)"
+shahan27348/saydo,https://github.com/shahan27348/saydo,平替候选,MIT,"Saydo: free open-source OpenAI Skydive alternative. AI computer-use agent: say it, it clicks and types for you. Any model, Windows/macOS/Linux."
+shahroodazerov-stack/local-skydive,https://github.com/shahroodazerov-stack/local-skydive,待核实,MIT,
+shajuye/skydive-opensource,https://github.com/shajuye/skydive-opensource,待核实,,"Copies of Freefall and Opensky (MIT) with a feasibility analysis for voice-driven desktop control using Gemini, DeepSeek and local vision models"
+shayne-snap/SkyKite,https://github.com/shayne-snap/SkyKite,待核实,NOASSERTION,"An open-source alternative to OpenAI Skydive for macOS. Point. Speak. Done. — Lock to one app, run in the background without stealing your mouse, or go Live."
+ShengqianChen/Skydive-Humanoid,https://github.com/ShengqianChen/Skydive-Humanoid,机器人实验,Apache-2.0,"A browser task for Skydive to control a Unitree G1 in MuJoCo, with Anchor 1 whole-body tracking, dexterous hands and RGB-D views."
+shihabalratul/swoopr,https://github.com/shihabalratul/swoopr,待核实,,"The open-source alternative to OpenAI Skydrive, for Linux. Talk to your Linux desktop. Swoopr is an open-source, voice-first computer-use agent for any Linux distro and any OpenAI-compatible model. Say or type what you want; Swoopr reads the screen through the accessibility tree and does it -- fast."
+showlab/ShowUI,https://github.com/showlab/ShowUI,类似框架,Apache-2.0,"[CVPR 2025] Open-source, End-to-end, Vision-Language-Action model for GUI Agent & Computer Use."
+shreyvaughn/osmodive,https://github.com/shreyvaughn/osmodive,平替候选,MIT,"Talk to your Mac and it clicks, types and scrolls. An open-source alternative to OpenAI Skydive that runs on your Claude plan."
+simplexai-labs/open-skydive,https://github.com/simplexai-labs/open-skydive,待核实,,
+simular-ai/Agent-S,https://github.com/simular-ai/Agent-S,类似框架,Apache-2.0,Agent S: the state-of-the-art open source computer use agents
+Sinista121/rustdive,https://github.com/Sinista121/rustdive,平替候选,AGPL-3.0,"A blazingly fast, cross-platform, local-first desktop vision & voice agent written in Rust. Inspired by ChatGPT's new Skydive."
+sittharthan11-dot/voicedive,https://github.com/sittharthan11-dot/voicedive,待核实,,my copy of skydive
+skydive-ai/skydive-ai-free-desktop,https://github.com/skydive-ai/skydive-ai-free-desktop,资料评测,MIT,skydive-ai-free-desktop TypeScript telemetry and session planner for OpenAI Skydive AI live video and voice computer-use workflows powered by GPT-6.1 Terra.
+skydiver-assistant/skydiver-assistant.github.io,https://github.com/skydiver-assistant/skydiver-assistant.github.io,待核实,,Presentation & legal Page for mobile Application
+Skyvern-AI/skyvern,https://github.com/Skyvern-AI/skyvern,类似框架,AGPL-3.0,Automate browser based workflows with AI
+sleep2agi/Awesome-SkyDive,https://github.com/sleep2agi/Awesome-SkyDive,待核实,NOASSERTION,"Curated list of OpenAI Skydive resources, open-source alternatives (Freefall, OpenSky, iCode Dive, localdive, DeskDive), streaming computer-use agents & architectures."
+Slldyd2077/LumaDesk,https://github.com/Slldyd2077/LumaDesk,周边工具,Apache-2.0,"Remote desktop for Windows and macOS, designed for people and computer-use agents like Skydive. One-time invitations and native input. 为 Mac 上的 Skydive 操作 Windows 远程桌面而设计。"
+smilingshl-jpg/SkyLift,https://github.com/smilingshl-jpg/SkyLift,平替候选,MIT,A open source full copy of SkyDive for all devices
+somsagar07/open-dive,https://github.com/somsagar07/open-dive,平替候选,MIT,Open-source AI desktop assistant with voice control and local models via Ollama or Transformers. Compare 9 models on 202 computer use tasks and replay the mistakes. No paid API key.
+sonukumar-87/Cloudy,https://github.com/sonukumar-87/Cloudy,待核实,,"☁️ An open-source alternative to OpenAI Skydive for Mac. Talk to your apps, draw on screen, or let Cloudy work in another window. Run locally, use Codex, or bring your own API key."
+sourabhrajcodes/freefall,https://github.com/sourabhrajcodes/freefall,平替候选,MIT,"Voice + screen agent for Windows 11 ARM64 and macOS that works with any model. Native Rust Windows app + Python brain: hold Ctrl+Space to talk, it clicks. ChatGPT/Codex, OpenAI, Gemini, OpenRouter or local models."
+sourabhsinha396/opendive,https://github.com/sourabhsinha396/opendive,平替候选,MIT,Open source alternative to Skydive. Works with existing subscription + local models | Built in Rust
+Souravdey777/notchling,https://github.com/Souravdey777/notchling,平替候选,MIT,"Bob the Notchling: an open-source alternative to OpenAI's Skydive that lives in your Mac's notch. Watches your Claude Code sessions, uses your Mac, and types what you say."
+South-River/awesome-dive,https://github.com/South-River/awesome-dive,待核实,,🪂 OpenAI Skydive 项目目录，按用途浏览非官方客户端、替代实现、扩展工具与机器人实验。
+Srujan3208/aster-desktop,https://github.com/Srujan3208/aster-desktop,平替候选,MIT,Independent AI-powered Windows desktop assistant inspired by OpenAI Skydive.
+starixs/SeedDive,https://github.com/starixs/SeedDive,待核实,PolyForm Noncommercial 1.0.0,SeedDive · 用中文语音控制 Mac。基于 Freefall 的 Mac 语音助手，接入字节豆包 Seed，可看屏幕、指导、预演、点击与输入。对标 OpenAI Skydive。Mandarin voice agent for macOS with Doubao Seed 2.2 Turbo for screen understanding and computer use. 源码公开，新增部分限非商用。
+StarLight1212/open-skydive-mobile,https://github.com/StarLight1212/open-skydive-mobile,资料评测,MIT,"Open Skydive for Android · An independent, open-source voice agent inspired by OpenAI Skydive. Guide Android apps in Mandarin, review taps and interrupt tasks by voice. Access and Research APKs for Android 11+."
+StarLight1212/open-skydive-moblie,https://github.com/StarLight1212/open-skydive-moblie,资料评测,MIT,"OpenSkyDive Mobile is an open-source Android assistant for voice and touch. Speak a task, hear the next step and decide when to act. Access offers larger controls. Research lets you study each interaction."
+Steelman-Labs/open-skydive,https://github.com/Steelman-Labs/open-skydive,平替候选,Apache-2.0,"Agentic voice control for your Mac, open-source analog to OpenAI Skydive"
+stephenprasetyachrismawan/open-dive,https://github.com/stephenprasetyachrismawan/open-dive,平替候选,MIT,"Sky Dive alternative, use your own AI subs on Windows"
+strangewrapping/dsh-skydive,https://github.com/strangewrapping/dsh-skydive,待核实,,DeepSeek Harness 的伴随式桌面操控插件：静默优先，可切教学/代操作，故障自动回档原生。
+Subha2009/serena,https://github.com/Subha2009/serena,平替候选,MIT,Serena is an opensource alternative to OpenAI Skydive
+sudeshmekala/Sudesh-ai,https://github.com/sudeshmekala/Sudesh-ai,待核实,,Ai like skydive
+sushanth-web/SkyDive-Agent-But-For-Mobile,https://github.com/sushanth-web/SkyDive-Agent-But-For-Mobile,待核实,,We know that recently openAI launched skydive I built a similar agent but for mobile phones
+synsis/StreamRUA,https://github.com/synsis/StreamRUA,机器人实验,MIT,"Built on Freefall & OpenAI Skydive: full-duplex streaming Robot-Use Agents (RUAs) for real-time 3D manipulation with line-by-line Robot DSL, JIT 3D re-binding, and <300 ms TTFM."
+szhjia/skydive-voice,https://github.com/szhjia/skydive-voice,周边工具,MIT,A macOS voice notification companion for Skydive.
+szzg007/skydive-mirrors,https://github.com/szzg007/skydive-mirrors,待核实,,OpenAI Skydive 开源平替镜像集（ConDive 对标）
+tapsboy/freefall,https://github.com/tapsboy/freefall,平替候选,MIT,OSS OpenAI Skydive - Work in Progress
+techman44/dive-deck-mac,https://github.com/techman44/dive-deck-mac,平替候选,MIT,"An independent, open-source Mac assistant inspired by OpenAI’s Skydive. Give it a task by voice or text, steer it across apps and use your own model. Built in Swift."
+technomozart/wickline,https://github.com/technomozart/wickline,待核实,,"A voice companion for Solana meme coin research on Axiom. Codex skill, Skydive brief, public mint checks and paper scenarios."
+tejassachdeva2710/Glide,https://github.com/tejassachdeva2710/Glide,待核实,NOASSERTION,Open-source alternative to OpenAI Skydive for Windows — real-time voice + screen desktop agent that works with any model.
+terencela/spacedive,https://github.com/terencela/spacedive,平替候选,MIT,"Open-source Skydive. Say the task, your Mac does it, in any app, with any model. Nothing risky without your OK."
+thakshak/FlyHigh,https://github.com/thakshak/FlyHigh,平替候选,GPL-3.0,A computer use MCP server that has the same exact features as OpenAI's newly announced skydive
+the-ternellius/OPENDIVE,https://github.com/the-ternellius/OPENDIVE,平替候选,Apache-2.0,"Open-source voice computer use for macOS: talk, and Pip drives your Mac. Claude/Qwen brain, Dexter-1 hands, Skydive-style captions."
+TheAakashSingh/skydive-linux,https://github.com/TheAakashSingh/skydive-linux,待核实,MIT,
+thekaifansari01/Jarvis-OS-Agent,https://github.com/thekaifansari01/Jarvis-OS-Agent,平替候选,GPL-3.0,"Open-source autonomous AI OS agent for Windows. Voice-native, MCP-ready, 5-tier local memory + hybrid RAG, live mid-run correction & Android control."
+themanojdesai/open-skydive,https://github.com/themanojdesai/open-skydive,待核实,,
+themanojdesai/skydive,https://github.com/themanojdesai/skydive,待核实,,
+themanojdesai/skydive-oss,https://github.com/themanojdesai/skydive-oss,待核实,,
+ThePeeps191/OpenDive,https://github.com/ThePeeps191/OpenDive,平替候选,Apache-2.0,Open-source OpenAI Skydive alternative.
+TheTechPayoff/local-skydive,https://github.com/TheTechPayoff/local-skydive,待核实,,Scripted macOS demo that turns 13 illustrated U.S. slides into verified postcards and two PDFs using Finder and Preview.
+ThinkFlowLab/openSkydive,https://github.com/ThinkFlowLab/openSkydive,平替候选,Apache-2.0,"Open-source alternative to OpenAI Skydive. Control your desktop by voice, text or MCP with any model. macOS, Windows and Linux."
+TianyuCodings/NanoSkydive,https://github.com/TianyuCodings/NanoSkydive,平替候选,MIT,"A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no training."
+tic-top/windive,https://github.com/tic-top/windive,官方服务客户端,Apache-2.0,Windive: run Skydive with a Codex sign-in on macOS and Windows
+TinevimboMusingadi/Skydive-clone-,https://github.com/TinevimboMusingadi/Skydive-clone-,待核实,,
+TKasperczyk/jarvis-arc,https://github.com/TKasperczyk/jarvis-arc,资料评测,MIT,ESP32-S3 voice & USB Windows overtake firmware + OpenAI Skydive protocol research and WebRTC tooling
+tomamateimihaii/Skydive-Lab,https://github.com/tomamateimihaii/Skydive-Lab,待核实,,"The OVERFIT experiment in local computer use. Qwen3-VL, a NumPy inference engine, supervised Windows tools, and a 2048 controller with recorded runs."
+towerking2010-hue/heyx-vex,https://github.com/towerking2010-hue/heyx-vex,待核实,,"HeyVex - AI API key rotation proxy with anime girl interface. Multi-provider support with automatic failover, Frellmapi integration, and seamless key rotation. 1-to-1 recreation of HeyClicky and Skydive."
+tripplen23/open-skydive,https://github.com/tripplen23/open-skydive,平替候选,Apache-2.0,"Open-source real-time computer-use agent for macOS in Rust with Google Vertex AI, Gemini Live, and MCP server support."
+trycua/cua,https://github.com/trycua/cua,类似框架,MIT,"Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation."
+TurixAI/TuriX-CUA,https://github.com/TurixAI/TuriX-CUA,类似框架,MIT,This is the official website for TuriX Computer-use-Agent
+tuzengji/Phone2Skydive,https://github.com/tuzengji/Phone2Skydive,周边工具,MIT,"Text Skydive on your Mac from iPhone Safari. Follow tasks, reply and stop from your phone. Independent, open-source companion."
+twna/open-skydive-live,https://github.com/twna/open-skydive-live,平替候选,MIT,"Open-source real-time voice & live-screen Windows desktop agent powered by Gemini Live API - 0-pixel-error UIA clicking, Win32 SendInput smooth drawing, self-correction & Free Tier auto-failover."
+tyoung515-svg/skydive-linux,https://github.com/tyoung515-svg/skydive-linux,官方服务客户端,MIT,"Unofficial Linux desktop client for OpenAI Skydive, based on Freefall. Portable x86-64 build with isolated login and fresh KDE Wayland permissions."
+UllrAI/OpenSkydive,https://github.com/UllrAI/OpenSkydive,平替候选,Apache-2.0,"🔥 An open-source alternative to OpenAI Skydive for macOS, built with SwiftUI and AppKit. Use on-device speech or text for screen guidance and interruptible actions with OpenRouter."
+universalking66/Skydiver,https://github.com/universalking66/Skydiver,资料评测,MIT,🪂 Skydive QA · macOS UI testing with OpenAI Skydive. AI 产品走查与自动化测试，快速生成带截图的走查报告。
+usersx/dsh-skydive,https://github.com/usersx/dsh-skydive,待核实,,DeepSeek Harness 实时桌面助手插件，探索可打断的语音交互、窗口感知与受控的 Computer Use 执行。
+Valen-Team/open-skydive,https://github.com/Valen-Team/open-skydive,平替候选,Apache-2.0,"Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and click approval."
+valenciana-nc/OpenDive,https://github.com/valenciana-nc/OpenDive,平替候选,MIT,Open Source SkyDive
+Vansh-Sharmaa/voxclick,https://github.com/Vansh-Sharmaa/voxclick,平替候选,MIT,"Open-source, free alternative to OpenAI Skydive for Windows. Control your desktop with voice and text instant local OCR clicking, natural-language shortcuts, parameterized workflows, and Gemini / local AI support."
+vanshsharma69/ronnie,https://github.com/vanshsharma69/ronnie,平替候选,GPL-3.0,"Free, open-source Skydive alternative for Windows: an AI desktop agent you control by voice or text (English, Hindi, Hinglish). Runs locally with Ollama, Whisper and Piper."
+veora-sizen-dev/Freefall-free-Skydive,https://github.com/veora-sizen-dev/Freefall-free-Skydive,待核实,MIT,
+Verisw/dsh-skydive,https://github.com/Verisw/dsh-skydive,平替候选,MIT,Skydive-style real-time desktop pilot for DeepSeek Harness — 鲸鱼娘帮你干活
+vicfei/Skydive,https://github.com/vicfei/Skydive,平替候选,MIT,"Open-source real-time desktop agent runtime for Linux, with any model. The model proposes; the core permits, dispatches and records every action. Unofficial alternative to OpenAI Skydive, not affiliated with OpenAI. Design v0.2.4; run once against a real model end to end."
+VIEViti/Viti-SkyBridge,https://github.com/VIEViti/Viti-SkyBridge,平替候选,MIT,Early prototype of a freely accessible Skydive alternative for Windows. Automic Chat integration is still missing. Substantial development and testing remain.
+vinghunter-blip/skydiveai,https://github.com/vinghunter-blip/skydiveai,平替候选,Apache-2.0,"Open-source desktop assistant for macOS, Windows and Linux. Local commands, vision and approval before each action. https://skydiveai.app"
+vipulgote1999/openskydive,https://github.com/vipulgote1999/openskydive,平替候选,MIT,"OpenSkydive — a clean-room, Linux-first digital twin of OpenAI Skydive (computer-use interface). Built from source; not affiliated with OpenAI."
+virahitvin8/skyfall,https://github.com/virahitvin8/skyfall,平替候选,MIT,"Skyfall — Open-source AI desktop agent for Windows, macOS, Linux and Android (Skydive alternative)"
+virajverse/freefall,https://github.com/virajverse/freefall,待核实,MIT,"Open-source AI voice and screen computer-use agent for Windows 10/11 & macOS. Talk to click and automate desktop apps with Native Rust Direct2D UI, Groq Whisper STT, free Edge-TTS voices, DPAPI encrypted keys, MCP server, and OpenAI, Claude, Gemini, OpenRouter or Ollama. Free OpenAI Skydive alternative."
+vishnuvsdevtech/skydive-vo,https://github.com/vishnuvsdevtech/skydive-vo,待核实,,Malayalam voiceover for the Skydive explainer: 15 timed clips + full 244s track.
+vivekdurai/SkydiveVoice,https://github.com/vivekdurai/SkydiveVoice,待核实,,A macOS menu-bar app that speaks marked Skydive replies through Voicebox.
+w2112515/skydive-open,https://github.com/w2112515/skydive-open,平替候选,MIT,Linux-first open computer-use agent: pure-vision desktop automation (Xvfb + XTEST) with DeepSeek planner + TypeSafe JEV visual grounding
+Wajahat698/waji,https://github.com/Wajahat698/waji,平替候选,MIT,"WAJI AI: talk to your computer and it does the work. Open-source voice + screen AI agent for macOS, any model (OpenAI, Claude, Gemini, local). Free alternative to OpenAI Skydive."
+walidboulanouar/freefall,https://github.com/walidboulanouar/freefall,平替候选,MIT,"The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model."
+Wangnov/skydive-cli,https://github.com/Wangnov/skydive-cli,周边工具,MIT,"Unofficial CLI and skill for OpenAI Skydive on macOS. Any agent with local shell access can run desktop tasks, check status and capture window screenshots."
+wangyuxinwhy/skydive-cli,https://github.com/wangyuxinwhy/skydive-cli,周边工具,MIT,Unofficial macOS CLI adapter for invoking OpenAI Skydive Computer Use from the command line and AI agents
+Wanli-Lee/awesome-skydive,https://github.com/Wanli-Lee/awesome-skydive,资料评测,MIT,"A community collection of real-world OpenAI Skydive use cases, videos, and firsthand reports."
+wazeruan/skydive-decider,https://github.com/wazeruan/skydive-decider,待核实,,
+wdzhwsh4067/woodox,https://github.com/wdzhwsh4067/woodox,平替候选,MIT,"Open-source alternative to OpenAI Skydive for macOS: talk and your Mac does it. On-device with no API key, or Qwen / Gemini Live. English & Chinese. 木牛：开源版 Skydive 中文版，说句话，Mac 替你动手，不用 key 就能用"
+webdevshayan/skydive-superseded,https://github.com/webdevshayan/skydive-superseded,待核实,,Superseded by webdevshayan/blink (renamed per owner). Archived.
+weishuyue/SkydiveKit,https://github.com/weishuyue/SkydiveKit,平替候选,MIT,"An independent open-source experiment inspired by OpenAI Skydive. Rust + Tauri computer use, interruptible actions, stale-screen checks and a zero-key playground."
+wenfengwang/opendive,https://github.com/wenfengwang/opendive,平替候选,MIT,An open-source alternative to OpenAI Skydive (https://openai.com/index/meet-skydive/) for macOS. Early developer preview.
+Wesker-ai/windows-skydive,https://github.com/Wesker-ai/windows-skydive,平替候选,MIT,Windows 桌面语音助手与自动化测试环境，基于 MIT 授权的 Opensky，独立非官方实现。
+whale4rain/updraft,https://github.com/whale4rain/updraft,待核实,,an opensource implecation of Skydive like compute use
+WilShi/canopy,https://github.com/WilShi/canopy,平替候选,MIT,"An open-source Rust take on real-time computer use for macOS: screenshot → plan → act, intent fast path, deterministic safety gate, MCP server."
+wjayesh/skyvoice,https://github.com/wjayesh/skyvoice,待核实,,"Read ChatGPT Skydive replies aloud on macOS. Local text-to-speech with Kokoro Heart, Apple Vision OCR and ScreenCaptureKit. Works with Skywake."
+wjayesh/skywake,https://github.com/wjayesh/skywake,周边工具,MIT,Hey Sky and Hey Skydive wake words for ChatGPT Skydive on macOS. Local keyword detection with sherpa-onnx on Apple silicon.
+wr-web/openskydive,https://github.com/wr-web/openskydive,平替候选,Apache-2.0,"Open-source real-time computer-use agent for the desktop — the FIRST and currently only open Skydive alternative covering both algorithms (omni-VLA, grounding, RL) and engineering (real-time orb, gateway, safety, training stack)."
+wuula/sideray,https://github.com/wuula/sideray,平替候选,MIT,"Open-source JARVIS for macOS — like OpenAI Skydive, but it speaks up first. Sees your screen,flags errors & typos before you hit send, drives your Mac on request. Claude / GPT / Gemini / Ollama · MCP ｜开源的 macOS 版贾维斯、Skydive 开源平替：一直看着屏幕，该说时先开口，你让它做它就动手"
+X-PLUG/MobileAgent,https://github.com/X-PLUG/MobileAgent,类似框架,MIT,Mobile-Agent: The Powerful GUI Agent Family
+x3r081/antigravity-computer-use,https://github.com/x3r081/antigravity-computer-use,平替候选,MIT,Your open source alternative to Skydive - For Antigravity
+xfey/skydive-skills,https://github.com/xfey/skydive-skills,待核实,NOASSERTION,CUA skills for OpenAI Skydive
+xiaomiaiazhao-tech/stardive,https://github.com/xiaomiaiazhao-tech/stardive,官方服务客户端,Apache-2.0,基于skydive 逆向，可以直接操控iPhone，执行速度提升数倍以上！并支持UI验证
+xiayulxy/dive-longer,https://github.com/xiayulxy/dive-longer,周边工具,MIT,"On-demand dictation for Skydive on macOS. Hold to talk, release to review, tap to send. 支持键盘快捷键与遥控器，按需听写。"
+xlang-ai/OpenCUA,https://github.com/xlang-ai/OpenCUA,类似框架,MIT,[NeurIPS 2025 Spotlight] OpenCUA: Open Foundations for Computer-Use Agents
+XM-71-HOPE/openskydive,https://github.com/XM-71-HOPE/openskydive,平替候选,Apache-2.0,"Open-source real-time computer-use agent for the desktop — an open alternative to OpenAI Skydive. Live screen + voice, streaming actions, two-tier safety, virtual demo, and an omni-VLA LoRA model."
+y521188/skydive,https://github.com/y521188/skydive,待核实,MIT,"Independent computer-use acceleration project for Windows and Android. Rust core, Flutter UI and a DSH plugin. Planning stage."
+Yangheyu123/ProSkydive,https://github.com/Yangheyu123/ProSkydive,平替候选,MIT,全中文桌面 AI 语音控电脑助手：阿里云百炼视觉模型 + CosyVoice 实时流式语音播报开箱即用，中文零 Token 本地秒执行，极致速度与 Token 优化
+Yanhu007/open-skydive,https://github.com/Yanhu007/open-skydive,平替候选,MIT,"Open-source, cross-platform real-time Computer Use engine and desktop runtime targeting parity with OpenAI Skydive, powered by GitHub Copilot API (gpt-6.1-terra)."
+yash1501-arch/SkydiveAndroid,https://github.com/yash1501-arch/SkydiveAndroid,待核实,,
+yepher/skydive-talk,https://github.com/yepher/skydive-talk,待核实,,
+yijianyi/skydive2arm,https://github.com/yijianyi/skydive2arm,待核实,,面向 Skydive 的 RM65 双相机离线仿真台，支持偏心腕部视角、离散控制和抓放演示。
+Yonas143/skydive-ui,https://github.com/Yonas143/skydive-ui,待核实,,"Skydive is a UI/UX skill for Codex, Claude Code and Cursor. Test websites and apps with 32 design checks, find navigation blockers, retest fixes and share an interactive scoreboard."
+yuchenwang3/open-skydive,https://github.com/yuchenwang3/open-skydive,平替候选,MIT,Hybrid macOS computer-use agent (ScreenCaptureKit + Accessibility Tree + Streaming Actions + Tiered Safety Gate + MCP)
+yuwenGueen/clouddive,https://github.com/yuwenGueen/clouddive,平替候选,MIT,支持 CNB + GitHub Codespaces 双后端的开源云端 Skydive 与持久化 Linux 桌面：为 AI Agent 提供按需唤醒、20fps 高清流、动态标注、零摩擦接管、加密存档与内置多厂商实时语音
+zai-org/Open-AutoGLM,https://github.com/zai-org/Open-AutoGLM,类似框架,Apache-2.0,An Open Phone Agent Model & Framework. Unlocking the AI Phone for Everyone
+zaiqltd/skydive-mcp,https://github.com/zaiqltd/skydive-mcp,周边工具,MIT,"MCP server for macOS that lets Claude, Cursor and other MCP clients run tasks in ChatGPT's Skydive computer-use mode."
+zaneliglhf-hash/voice-wake-for-skydive,https://github.com/zaneliglhf-hash/voice-wake-for-skydive,待核实,,喊一声 Jarvis，让 Mac 上的 ChatGPT Skydive 开始听你说话。战甲另购。 · Hands-free voice launch with macOS Voice Control and Shortcuts.
+zaoann8/open-skydive,https://github.com/zaoann8/open-skydive,平替候选,MIT,OpenAI Skydive 的非官方开源实现，支持在 macOS 上用语音或文字预览、确认和执行桌面操作。
+Zeric-W/skydive-linux-ur5e,https://github.com/Zeric-W/skydive-linux-ur5e,待核实,NOASSERTION,Skydive on Linux with Freefall: UR5e pick-and-place in MuJoCo
+zhengguoguo58-max/AeroVision,https://github.com/zhengguoguo58-max/AeroVision,平替候选,MIT,"AeroVision — Windows voice & screen AI desktop assistant with Liquid Glass Dynamic Island, Skydive companion, and hybrid OS tools (based on walidboulanouar/freefall)"
+zicojiao/opendive,https://github.com/zicojiao/opendive,平替候选,MIT,Building an open-source alternative to OpenAI Skydive for macOS.
+ziloai/openzilo-skydive,https://github.com/ziloai/openzilo-skydive,待核实,MPL-2.0,
+Zippowxk/open-skydive,https://github.com/Zippowxk/open-skydive,待核实,,
+zkcpku/OpenWebSkydive,https://github.com/zkcpku/OpenWebSkydive,待核实,MIT,
+zorkary/walkeytalkey,https://github.com/zorkary/walkeytalkey,待核实,,Remote dictation and push-to-talk between two Macs. A Swift and Core Audio case study with verified drafts in Codex and live voice in Skydive.
+zouravv/open-skydive,https://github.com/zouravv/open-skydive,平替候选,MIT,"Open source alternative to OpenAI Skydive. Voice and text control for your Windows PC, with Claude, Gemini, ChatGPT or local models."
+zqkra/cloudglide,https://github.com/zqkra/cloudglide,平替候选,MIT,"Native macOS voice-first, model-agnostic desktop assistant in Swift 6 + Metal"
+zzm1234560621-prog/skydive-ds,https://github.com/zzm1234560621-prog/skydive-ds,平替候选,MIT,OpenAI Skydive for Windows — Native Windows 10/11 ultra-low-latency AI Desktop Copilot & Accessibility Assistant powered by DeepSeek V4.1 Flash & 0.1s offline SenseVoice STT.
+Zzsf11/Skydive-Collection,https://github.com/Zzsf11/Skydive-Collection,待核实,,Collection some interesting demo and information by OpenAI Skydive
+zzzeal2026/SkyRise,https://github.com/zzzeal2026/SkyRise,平替候选,Apache-2.0,"An open-source Windows desktop assistant inspired by OpenAI Skydive. Point and speak to edit a canvas, revise moves before confirming, or highlight controls in other apps."

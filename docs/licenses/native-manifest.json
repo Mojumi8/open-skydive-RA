@@ -1,0 +1,166 @@
+{
+  "note": "Components across platform helper builds and optional developer/runtime environments. Linux helper excludes PyAutoGUI and Python Xlib. Optional Whisper is installed separately, not bundled in the helper.",
+  "components": [
+    {
+      "name": "pypdf",
+      "version": "7.4.0",
+      "license": "BSD-3-Clause",
+      "files": [
+        "licenses/native/pypdf-7.4.0/pypdf-7.4.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "files": [
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+        "licenses/native/numpy-2.5.5/numpy/_core/include/numpy/random/LICENSE.txt",
+        "licenses/native/numpy-2.5.5/numpy/ma/LICENSE",
+        "licenses/native/numpy-2.5.5/numpy/random/LICENSE.md"
+      ]
+    },
+    {
+      "name": "Pillow",
+      "version": "12.3.0",
+      "license": "MIT-CMU",
+      "files": [
+        "licenses/native/Pillow-12.3.0/pillow-12.3.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "PyAutoGUI",
+      "version": "0.9.54",
+      "license": "BSD",
+      "files": [
+        "licenses/native/PyAutoGUI-0.9.54/pyautogui-0.9.54.dist-info/licenses/AUTHORS.txt",
+        "licenses/native/PyAutoGUI-0.9.54/pyautogui-0.9.54.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "PyScreeze",
+      "version": "1.0.1",
+      "license": "MIT",
+      "files": [
+        "licenses/native/PyScreeze-1.0.1/pyscreeze-1.0.1.dist-info/licenses/AUTHORS.txt",
+        "licenses/native/PyScreeze-1.0.1/pyscreeze-1.0.1.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "pytweening",
+      "version": "1.2.0",
+      "license": "MIT",
+      "files": [
+        "licenses/native/pytweening-1.2.0/pytweening-1.2.0.dist-info/licenses/AUTHORS.txt",
+        "licenses/native/pytweening-1.2.0/pytweening-1.2.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "pymsgbox",
+      "version": "2.0.1",
+      "license": "Copyright (c) 2014, Al Sweigart\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the {organization} nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+      "files": [
+        "licenses/native/pymsgbox-2.0.1/pymsgbox-2.0.1.dist-info/licenses/AUTHORS.txt",
+        "licenses/native/pymsgbox-2.0.1/pymsgbox-2.0.1.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "PyGetWindow",
+      "version": "0.0.9",
+      "license": "BSD",
+      "files": []
+    },
+    {
+      "name": "PyRect",
+      "version": "0.2.0",
+      "license": "BSD",
+      "files": [
+        "licenses/native/PyRect-0.2.0/pyrect-0.2.0.dist-info/licenses/AUTHORS.txt",
+        "licenses/native/PyRect-0.2.0/pyrect-0.2.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "pyperclip",
+      "version": "1.11.0",
+      "license": "BSD",
+      "files": [
+        "licenses/native/pyperclip-1.11.0/pyperclip-1.11.0.dist-info/licenses/AUTHORS.txt",
+        "licenses/native/pyperclip-1.11.0/pyperclip-1.11.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "PyInstaller",
+      "version": "6.22.3",
+      "license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+      "files": [
+        "licenses/native/PyInstaller-6.22.3/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt"
+      ]
+    },
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "license": "MIT",
+      "files": [
+        "licenses/native/altgraph-0.17.5/altgraph-0.17.5.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "files": [
+        "licenses/native/packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE",
+        "licenses/native/packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "licenses/native/packaging-26.4/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+        "licenses/native/packaging-26.4/packaging/licenses/__init__.py",
+        "licenses/native/packaging-26.4/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
+        "licenses/native/packaging-26.4/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
+        "licenses/native/packaging-26.4/packaging/licenses/_spdx.py"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "license": "MIT",
+      "files": [
+        "licenses/native/setuptools-84.2.1/setuptools-84.2.1.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/__init__.py",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/packaging/licenses/_spdx.py",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "licenses/native/setuptools-84.2.1/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "licenses/native/setuptools-84.2.1/setuptools/config/NOTICE",
+        "licenses/native/setuptools-84.2.1/setuptools/config/_validate_pyproject/NOTICE"
+      ]
+    }
+  ]
+}

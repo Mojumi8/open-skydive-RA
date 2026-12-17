@@ -1,0 +1,8 @@
+* open-skydive-RA example: ideal RC low-pass baseline
+* R = 1 kohm, C = 100 nF; nominal fc = 1591.55 Hz
+Vinput in 0 AC 1
+R1 in out 1k
+C1 out 0 100n
+.ac dec 20 10 100k
+.print ac vdb(out) vp(out)
+.end

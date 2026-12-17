@@ -1,0 +1,49 @@
+name: Build and verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - run: npx playwright install chromium
+      - run: npm run native:setup
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: xvfb-run -a -s '-screen 0 1600x1000x24' env RA_NATIVE_TEST=1 XDG_SESSION_TYPE=x11 npm run test:e2e
+        if: runner.os == 'Linux'
+      - run: npm run test:e2e
+        if: runner.os != 'Linux'
+      - run: npm run native:build
+      - run: npx electron-builder --linux AppImage
+        if: runner.os == 'Linux'
+      - run: npx electron-builder --win nsis zip
+        if: runner.os == 'Windows'
+      - run: npx electron-builder --mac zip --config.mac.identity=null
+        if: runner.os == 'macOS'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-skydive-RA-${{ runner.os }}
+          path: |
+            release/*AppImage
+            release/*exe
+            release/*zip
+            test-results/*.png
+          if-no-files-found: warn
