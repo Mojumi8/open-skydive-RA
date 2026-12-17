@@ -1,6 +1,6 @@
 # Active development checkpoint
 
-Updated 2026-12-17 22:35 Asia/Singapore. User requested careful development within24h and delivery tomorrow. Engineering focus: circuits and computing, with broader engineering guidance. Goal remains active until real validation and delivery complete.
+Updated 2026-12-18 00:16 Asia/Singapore. User requested careful development within24h and delivery tomorrow. Engineering focus: circuits and computing, with broader engineering guidance. Goal remains active until real validation and delivery complete.
 
 ## Environment and source
 
@@ -36,18 +36,23 @@ Windows app.asar SHA `c1b79571bebb3fb58e55df6937d4eb4a7600f88010777cd6678fccb549
 
 release/START_HERE.md, release/release-manifest.json, release/validation-results.json and SHA256SUMS are present. README, primary-source engineering software map, REFERENCES (516 curated records,191 unclassified,152 no recorded license), bridge guide and requirements audit are complete. Nine key repos rechecked; DeskDive dual license verified in Cargo.toml. Do not call the516 records vetted open-source alternatives.
 
-## Active exact-build soak — confirmed live
+## Active supervised exact-build soak — confirmed live
 
-Started **2026-12-17T14:33:12.814Z UTC =2026-12-17 22:33:12SGT**, expected completion around2026-12-18 10:33SGT. Source/app.asar hash matches frozen Linux artifact above. Process PID **183271**, managed exec session **76670**; sleep-only inhibitor PID183256, automatically released at process exit. No persistent power setting changed.
+The original managed exec76670 exited143 after19 verified observations (last sample5405107ms). PID183271 and its children were confirmed gone; no app-written failure was recorded, so the SIGTERM source is unconfirmed. It is NOT a12h pass. Evidence preserved in .work/validation/soak-ac9f20f-managed-interrupted.json/.log. Watcher cellg2:390 is terminal.
 
--Harness: scripts/validate-soak.mjs,12h intended,5min cadence, hourly renderer reload. Hidden sandboxed Xvfb, local protocol fixture only, actual file monitor -> read -> write -> verify. No cloud account or physical control.
--Report `.work/validation/soak.json`, log `.work/validation/soak.log`; first observation verified10s. Actual status/samples/elapsedMs are authoritative. Intended hours are not completion evidence. Do not mutate release/linux-unpacked or start another soak while live.
--`.work/STOP_SOAK` intentionally stops the harness; absent now. The earlier3924d7b run was deliberately stopped after951054ms/four observations for source hardening; retained as `.work/validation/soak-baseline-3924d7b-stopped.json` and.log, not a12h pass. Old exec3454 terminal; no duplicate remains.
+A standalone systemd user-service launch failed before the test; direct probe exited133 with Chromium SUID sandbox-helper configuration error. Current tool process runs under `chatgpt (unconfined)` AppArmor profile; unprofiled services have a different namespace policy. Global AppArmor/sandbox settings were NOT changed. A detached user scope inherits the already-tested development-session profile while moving the job out of managed foreground execution. Its61.2s/two-observation/two-renderer-reload smoke passed. This is an execution-context adjustment, not an app-code change.
+
+**New final run started 2026-12-17T16:13:49.298Z UTC =2026-12-18 00:13:49SGT**, expected completion about12:14SGT. Actual Node PID **215014**; launcher214999. Specific unit **open-skydive-ra-soak-final-ac9f20f.scope**, active/running, actual process confirmed live, first observation passed10s. Unit launch metadata .work/validation/soak-launch.json. No managed exec session owns this detached job. Do not wait on old session76670 or create another test while the scope/PID is live.
+
+-Harness unchanged from frozenac9f20f, app.asar hash stillbc40c1cb706c23b2ce2b823a1001dedc8a0baf53e541be7392c47b7a0345e9ac.12h intended,5min cadence, reload every12 observations; systemd scope maximum13h. Sleep-only inhibitor releases with the process. No startup persistence or global power setting change.
+-Report .work/validation/soak.json and .log. Check `systemctl --user show open-skydive-ra-soak-final-ac9f20f.scope -p ActiveState -p SubState -p TasksCurrent -p ControlGroup` plus the actual report PID/command. A report saying running alone is insufficient; verify live process/unit. A transient observation error is not termination. Stop only deliberately via .work/STOP_SOAK or systemctl --user stop of this exact scope.
+-Linux package/native E2E remains valid **within the development session's existing AppArmor context**. Uninstalled unpacked ordinary-service launch was not portable to that context. Debian package postinst and resources/apparmor-profile statically verified: installs application-scoped userns profile for /opt/open-skydive-RA/open-skydive-RA, standard SUID fallback only where user namespaces unavailable. Actual .deb installation has NOT been performed. Handoff recommends normal .deb installation; never advise global AppArmor disable/arbitrary setuid copies.
+-The old3924d7b intentional15.85min/four-observation stopped baseline also remains retained as documented; neither interrupted run counts as overnight success.
 
 ## Remaining / delivery
 
-1. Wait on the specific live session76670, or revalidate its PID and command; never restart because a poll times out. If passed, copy actual report to release/soak-result.json and attach duration/samples/status to validation-results.json. If failed, investigate the actual error and perform only affected repair/check/build steps. Do not infer12h from config.
-2. Verify `sha256sum -c SHA256SUMS` in release after completion, with original frozen source revision matching package metadata. Any later docs-only commit is not the build revision. Keep final source/archive/package consistency explicit.
+1. Wait by polling the exact live scope and Node PID above; old session76670 is terminal. Never restart because an observation times out. If passed, copy actual report to release/soak-result.json and attach duration/samples/status to validation-results.json. If failed, investigate the actual error and perform only affected repair/check/build steps. Do not infer12h from config.
+2. Verify `sha256sum -c SHA256SUMS` in release after completion, and verify actual elapsed time,144 observations/cadence and12 renderer reloads; preserve the original frozen source revision matching package metadata. Any later docs-only commit is not the build revision. Keep final source/archive/package consistency explicit.
 3. Deliver tomorrow in Chinese with absolute project/build/source/reference links, actual final screenshot, brief startup and honest Linux/Windows/macOS evidence. Windows native behavior, macOS TCC/build/signing, physical microphone/speaker, external service/private desktop and commercial engineering adapters remain unverified. Native desktop shares OS cursor; built-in browser is independent. No native Wayland input/OCR/direct instruments/full-duplex model streaming.
 4. After actual final delivery, disable one-shot follow-up and mark persistent goal complete. Do not mark complete for a checkpoint or waiting. Do not publish to GitHub; none authorized/performed.
 
