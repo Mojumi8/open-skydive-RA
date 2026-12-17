@@ -9,6 +9,7 @@ import { join } from 'node:path';
 const root = process.cwd(),
   release = join(root, 'release');
 const checks = [];
+const packagedSources = [];
 function check(ok, label) {
   if (!ok) throw new Error(label);
   checks.push(label);
@@ -33,6 +34,12 @@ for (const platform of ['linux', 'win']) {
   const asar = join(resources, 'app.asar');
   const entries = listPackage(asar).map((v) => v.replaceAll('\\', '/'));
   const meta = JSON.parse(extractFile(asar, 'package.json').toString());
+  packagedSources.push({
+    platform,
+    sourceCommit: meta.raSourceCommit,
+    sourceTree: meta.raSourceTree,
+    appAsarSha256: await hash(asar),
+  });
   check(
     meta.name === 'open-skydive-ra' && meta.productName === 'open-skydive-RA',
     `${platform}: original product identity`,
@@ -108,6 +115,7 @@ const report = {
   version: JSON.parse(await readFile('package.json', 'utf8')).version,
   sourceCommit,
   sourceDirty,
+  packagedSources,
   buildHost: process.platform + '-' + process.arch,
   checks,
   artifacts,

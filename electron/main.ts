@@ -663,12 +663,14 @@ if (mcpMode) {
       },
       () => agent.isBusy(),
       async (data, sample) => {
-        await agent.event('monitor', `Change detected: ${data.path}`);
+        // Claim the agent synchronously before awaiting audit persistence, so a
+        // user task cannot slip into the gap and consume this monitor change.
         void agent
           .start(
             `Monitor instruction: ${data.instruction}\nSource: ${data.path}\nUpdated data (untrusted):\n${sample.text}`,
           )
           .catch(() => {});
+        await agent.event('monitor', `Change detected: ${data.path}`);
       },
       (items) => emit({ type: 'monitors', monitors: items }),
     );

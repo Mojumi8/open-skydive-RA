@@ -1,6 +1,6 @@
 # Active development checkpoint
 
-Updated 2026-12-17 21:49 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
+Updated 2026-12-17 21:57 Asia/Singapore. User authorized up to 24h and requested delivery tomorrow, with engineering/circuits/computing emphasis. This remains an active development preview.
 
 ## Environment
 
@@ -30,9 +30,13 @@ Provider/API/local/CLI adapters, model discovery, bounded one-action loop, revie
 
 1. Session history implemented and tested: local archives/index, New session preservation, matching-folder restore without action replay, folder-context isolation, serialization lock blocking concurrent tasks. Two store checks, one agent race check and one complete UI/IPC scenario added. Settings changes clear cached observations and refresh artifacts when the folder changes.
 2. VALIDATION/PLATFORMS/README/getting-started/architecture rewritten for current evidence, glibc2.39, Windows NSIS cross-build, actual Codex vs Claude fixture, vocabulary, privacy and history. Add final refreshed-package results to release manifest after running them. Source fixture env RA_LIVE_CODEX expects an executable path, not1.
-3. Native helper rebuilt. All60 unit/integration checks passed21:44;19 source E2E passed21:42. Production npm audit0. New12-page/size visual walkthrough is running (1440×960 and1100×720); inspect images/overflow before release. Scripts/capture-preview.mjs and verify-release.mjs are original added tools.
-4. Commit source checkpoint (only initial2e2349d currently exists). Then refresh Linux AppImage/deb and Windows NSIS/zip, run Linux packaged regression, inspect platform runtimes/examples/docs/notices, generate source archive/checksums/release manifest. Final package script checks are static for Windows, not execution. Never ship .work, account fixtures, models, venv, caches, development dependencies.
+3. Native helper rebuilt. All60 unit/integration checks passed21:44;19 source E2E passed21:42. Production npm audit0. 12-page/size visual walkthrough passed (1440×960 and1100×720); inspected Workspace, compact Settings and Research lab screenshots, no horizontal overflow. Scripts/capture-preview.mjs and verify-release.mjs are original added tools.
+4. Source checkpoint83fb26a committed. Refreshed Linux and Windows packages built and static33 checks passed; Linux packaged19 E2E passed48s. A later monitor startup race was found and fixed; rebuild once more from the final clean source commit. Then refresh Linux AppImage/deb and Windows NSIS/zip, run Linux packaged regression, inspect platform runtimes/examples/docs/notices, generate source archive/checksums/release manifest. Final package script checks are static for Windows, not execution. Never ship .work, account fixtures, models, venv, caches, development dependencies.
 5. Actual Windows/macOS microphone/DPI/TCC remain unverified; CI matrix configured but not run remotely. Manual independent-browser login window is not implemented. Reference CSV516 is curated research, not all GitHub repositories. Do not broaden scope merely to fill24h; finish concrete release and review evidence carefully.
+
+## Cadenced soak plan
+
+New scripts/validate-soak.mjs does a true wall-clock file-monitor -> actual read -> versioned write -> verify loop against a local protocol fixture, sandboxed/hidden app, periodic renderer reload and memory/event samples. No cloud account or physical control. First72-second smoke passed3 observations. Revised event-listener sampling and renderer-reload smoke is running. After final packaging, launch12h with5min cadence against the exact final Linux executable, output .work/validation/soak.json and log. Record PID/session here. Do not label an in-progress run as passed. .work/STOP_SOAK is an explicit stop marker. Tomorrow attach actual result and source/archive/checksum evidence.
 
 ## Tomorrow delivery
 

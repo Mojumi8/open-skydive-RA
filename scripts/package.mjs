@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +35,25 @@ const args = [
   '--publish',
   'never',
 ];
+try {
+  const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
+    cwd: root,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim();
+  const dirty = !!execFileSync('git', ['status', '--porcelain'], {
+    cwd: root,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim();
+  args.push(
+    `--config.extraMetadata.raSourceCommit=${sourceCommit}`,
+    `--config.extraMetadata.raSourceTree=${dirty ? 'dirty' : 'clean'}`,
+  );
+} catch {
+  // Source archives can be built without Git; never invent a source revision.
+  args.push('--config.extraMetadata.raSourceTree=unversioned');
+}
 // No public project website has been assigned. Debian requires URL metadata;
 // point only its Linux metadata at the documentation actually bundled there.
 if (platform === 'linux')
