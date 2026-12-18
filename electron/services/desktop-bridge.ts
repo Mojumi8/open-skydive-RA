@@ -4,16 +4,26 @@ import { createConnection, createServer, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 type Descriptor = { socket: string; token: string };
+// Darwin sockaddr_un is limited to 104 bytes; its default temporary directory
+// can consume most of that. Keep the authenticated socket address below 100.
+export function desktopBridgeAddress(
+  id: string,
+  platform: NodeJS.Platform = process.platform,
+  temporaryDirectory = tmpdir(),
+) {
+  if (platform === 'win32') return `\\\\.\\pipe\\open-skydive-ra-${id}`;
+  const name = `open-skydive-ra-${id}.sock`;
+  const candidate = join(temporaryDirectory, name);
+  return Buffer.byteLength(candidate) < 100 ? candidate : join('/tmp', name);
+}
+
 export async function startDesktopBridge(
   dir: string,
   handler: (method: string, args: unknown, signal: AbortSignal) => Promise<unknown>,
 ) {
   const token = randomBytes(32).toString('hex');
   const id = crypto.randomUUID();
-  const path =
-    process.platform === 'win32'
-      ? `\\\\.\\pipe\\open-skydive-ra-${id}`
-      : join(tmpdir(), `open-skydive-ra-${id}.sock`);
+  const path = desktopBridgeAddress(id);
   const descriptor = join(dir, 'mcp-bridge.json');
   const clients = new Set<Socket>();
   const server = createServer((socket) => {

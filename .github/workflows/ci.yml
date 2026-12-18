@@ -45,5 +45,5 @@ jobs:
             release/*deb
             release/*exe
             release/*zip
-            test-results/*.png
+            test-results/
           if-no-files-found: warn

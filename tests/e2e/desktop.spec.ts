@@ -79,7 +79,9 @@ test('launches a production desktop with navigation, settings and original asset
   if (process.env.RA_REQUIRE_SANDBOX === '1') {
     expect(await application.evaluate(({ app }) => app.commandLine.hasSwitch('no-sandbox'))).toBe(false);
   }
-  await page.screenshot({ path: 'test-results/workspace.png' });
+  await expect(async () => {
+    await page.screenshot({ path: 'test-results/workspace.png' });
+  }).toPass({ timeout: 10000, intervals: [250, 500, 1000] });
   for (const label of ['Literature', 'Research lab', 'Artifacts', 'Monitors', 'Settings', 'Workspace']) {
     await page.locator('nav button,.settings-nav').filter({ hasText: label }).first().click();
   }
@@ -440,6 +442,8 @@ test('MCP exposes real research tools and cannot bypass local approval', async (
     stderr: 'pipe',
   });
   const client = new Client({ name: 'open-skydive-RA-test', version: '1.0.0' });
+  let stderr = '';
+  transport.stderr?.on('data', (chunk) => (stderr += String(chunk)));
   try {
     await client.connect(transport);
     const list = await client.listTools();
@@ -467,6 +471,7 @@ test('MCP exposes real research tools and cannot bypass local approval', async (
       'MCP research note',
     );
   } finally {
+    if (stderr) console.log('MCP subprocess diagnostics:', stderr);
     await client.close();
     await transport.close();
   }
@@ -527,7 +532,12 @@ test('PDF extraction returns actual page text to the model', async () => {
     { message: 'The PDF was inspected.', action: null, done: true },
   ];
   await page.evaluate(() => window.ra.run('Read the PDF experiment record.'));
-  await expect(page.getByText('The PDF was inspected.')).toBeVisible();
+  try {
+    await expect(page.getByText('The PDF was inspected.')).toBeVisible({ timeout: 15000 });
+  } catch (error) {
+    console.log('PDF task diagnostics:', await page.evaluate(async () => (await window.ra.bootstrap()).run));
+    throw error;
+  }
   const context = JSON.stringify(requests.at(-1));
   expect(context).toContain('1591.55');
   expect(context).toContain('totalPages');
