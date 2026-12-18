@@ -11,6 +11,8 @@
 
 ## Release and validation
 
+[Download 0.1.0 preview](https://github.com/Mojumi8/open-skydive-RA/releases/tag/v0.1.0) · [Source and issues](https://github.com/Mojumi8/open-skydive-RA)
+
 The first release includes Linux x64 Debian/AppImage packages, Windows x64 installer/portable packages, matching source and SHA-256 checksums. On Ubuntu 24.04 or a compatible system, prefer the Debian package; the bundled Linux helper requires glibc 2.39 and native input uses X11. Read the [delivery guide](docs/DELIVERY.md) and [platform limits](docs/PLATFORMS.md) before setup.
 
 The frozen application build passed **67 unit/integration checks**, **21 packaged Linux desktop scenarios**, and a **12-hour isolated fixture soak with 144 monitor tasks and 12 renderer reloads**. This exercises actual file tools against a local model-protocol fixture, not continuous remote inference or physical equipment. See the [validation record](docs/VALIDATION.md) and [soak audit](docs/validation/soak-audit.json). Physical microphone/speaker, native Windows/macOS behavior and real official-service sessions still need separate checks.

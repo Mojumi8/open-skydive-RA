@@ -4,7 +4,7 @@
 
 ## 文件与启动
 
-项目根目录的 `release/` 包含 Linux x64 的 `.deb`、AppImage，Windows x64 的 NSIS 安装器、便携 ZIP，以及对应 source ZIP。先读 `release/START_HERE.md`；`SHA256SUMS` 和 `release-manifest.json` 可核对文件完整性与源版本。安装包没有发布到外部仓库。
+项目根目录的 `release/` 包含 Linux x64 的 `.deb`、AppImage，Windows x64 的 NSIS 安装器、便携 ZIP，以及对应 source ZIP。先读 `release/START_HERE.md`；`SHA256SUMS` 和 `release-manifest.json` 可核对文件完整性与源版本。公共仓库：[Mojumi8/open-skydive-RA](https://github.com/Mojumi8/open-skydive-RA)；安装包见 [v0.1.0 Release](https://github.com/Mojumi8/open-skydive-RA/releases/tag/v0.1.0)。GitHub 下载版 Windows 安装器名为 `open-skydive-RA-Setup-0.1.0.exe`，与本机含空格文件名的安装器字节相同。
 
 本机 Ubuntu 优先正常安装 `.deb`；helper 的最低基线是 glibc 2.39。原生桌面控制使用 X11；Wayland 可先使用内置研究浏览器。自动化检查在现有开发会话的 AppArmor 上下文中开启 Chromium 沙箱；普通后台服务中直接运行未安装的解包程序触发过沙箱辅助程序配置错误。Debian 包所附应用范围配置已通过解析器干运行，但未实际安装。不要全局关闭 AppArmor 或给任意复制文件设置特权。
 

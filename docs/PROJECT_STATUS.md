@@ -1,6 +1,6 @@
 # Final development checkpoint — ready for delivery
 
-Updated 2026-12-18, Asia/Singapore. The authorized development and validation are complete for open-skydive-RA 0.1.0. Final handoff is [DELIVERY.md](DELIVERY.md); installers/source and START_HERE are in `release/`. No external publication or Git remote was created.
+Updated 2026-12-18, Asia/Singapore. The authorized development and validation are complete for open-skydive-RA 0.1.0. Final handoff is [DELIVERY.md](DELIVERY.md); installers/source and START_HERE are in `release/`. The user subsequently authorized publication as a public repository under Mojumi8: https://github.com/Mojumi8/open-skydive-RA . The v0.1.0 release identifies the frozen application build; default-branch documentation may be newer.
 
 ## Source and artifacts
 
