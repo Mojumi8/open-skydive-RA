@@ -440,7 +440,7 @@ test('MCP exposes real research tools and cannot bypass local approval', async (
   const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
   const { StdioClientTransport } = await import('@modelcontextprotocol/sdk/client/stdio.js');
   const executable = await application.evaluate(() => process.execPath);
-  const env = { ...(process.env as Record<string, string>), RA_USER_DATA: join(dir, 'state') };
+  const env: Record<string, string> = { ...(process.env as Record<string, string>), RA_USER_DATA: join(dir, 'state') };
   for (const key of Object.keys(env)) {
     if (key.toUpperCase() === 'ELECTRON_RUN_AS_NODE') delete env[key];
   }
