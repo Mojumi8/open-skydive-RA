@@ -58,6 +58,19 @@ test.beforeAll(async () => {
     ],
     env: { ...process.env, RA_USER_DATA: join(dir, 'state'), ELECTRON_RUN_AS_NODE: '' },
   });
+  // Playwright replaces the worker after a failure. Every fresh app needs its
+  // own local fixture settings so later checks do not depend on earlier tests.
+  const page = await application.firstWindow();
+  await page.waitForSelector('.hero');
+  await page.evaluate(async ({ workspace, api }) => {
+    const b = await window.ra.bootstrap();
+    await window.ra.saveSettings({
+      ...b.settings,
+      workspace,
+      providers: [{ id: 'initial-fixture', name: 'Local test fixture', kind: 'openai', baseUrl: api + '/v1', model: 'test', vision: false }],
+      activeProviderId: 'initial-fixture',
+    });
+  }, { workspace: join(dir, 'workspace'), api });
 });
 test.afterAll(async () => {
   if (application) {
@@ -427,6 +440,11 @@ test('MCP exposes real research tools and cannot bypass local approval', async (
   const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
   const { StdioClientTransport } = await import('@modelcontextprotocol/sdk/client/stdio.js');
   const executable = await application.evaluate(() => process.execPath);
+  const env = { ...(process.env as Record<string, string>), RA_USER_DATA: join(dir, 'state') };
+  for (const key of Object.keys(env)) {
+    if (key.toUpperCase() === 'ELECTRON_RUN_AS_NODE') delete env[key];
+  }
+  console.log('MCP executable:', executable);
   const transport = new StdioClientTransport({
     command: executable,
     args: [
@@ -434,11 +452,7 @@ test('MCP exposes real research tools and cannot bypass local approval', async (
       '--mcp',
       ...(process.env.RA_REQUIRE_SANDBOX === '1' ? [] : ['--no-sandbox']),
     ],
-    env: {
-      ...(process.env as Record<string, string>),
-      RA_USER_DATA: join(dir, 'state'),
-      ELECTRON_RUN_AS_NODE: '',
-    },
+    env,
     stderr: 'pipe',
   });
   const client = new Client({ name: 'open-skydive-RA-test', version: '1.0.0' });
