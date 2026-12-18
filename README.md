@@ -5,7 +5,15 @@
 <p>Engineering · circuits · computing · literature · experiments · scientific communication</p>
 </div>
 
-**Development preview, 0.1.0.** The Linux implementation is being validated on the development machine. Windows and macOS share the application code and have build/CI configurations; see the validation record for what was actually run. This is an independent project, with original application code and branding.
+**Development preview, 0.1.0.** A private research-assistant desktop app focused on circuits, computing and reproducible engineering work. Linux x64 has been tested; Windows x64 installers are cross-built and await native testing. macOS source and build configuration are provided, without a native release yet. This is an independent project with original application code and branding; it does not include proprietary Skydive source.
+
+![open-skydive-RA workspace](docs/media/workspace.png)
+
+## Release and validation
+
+The first release includes Linux x64 Debian/AppImage packages, Windows x64 installer/portable packages, matching source and SHA-256 checksums. On Ubuntu 24.04 or a compatible system, prefer the Debian package; the bundled Linux helper requires glibc 2.39 and native input uses X11. Read the [delivery guide](docs/DELIVERY.md) and [platform limits](docs/PLATFORMS.md) before setup.
+
+The frozen application build passed **67 unit/integration checks**, **21 packaged Linux desktop scenarios**, and a **12-hour isolated fixture soak with 144 monitor tasks and 12 renderer reloads**. This exercises actual file tools against a local model-protocol fixture, not continuous remote inference or physical equipment. See the [validation record](docs/VALIDATION.md) and [soak audit](docs/validation/soak-audit.json). Physical microphone/speaker, native Windows/macOS behavior and real official-service sessions still need separate checks.
 
 ## What it does
 
