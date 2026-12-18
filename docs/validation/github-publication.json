@@ -1,0 +1,85 @@
+{
+  "verifiedAt": "2026-12-18T05:05:10.617091+00:00",
+  "repository": "https://github.com/Mojumi8/open-skydive-RA",
+  "visibility": "public",
+  "release": "https://github.com/Mojumi8/open-skydive-RA/releases/tag/v0.1.0",
+  "prerelease": true,
+  "draft": false,
+  "tag": "v0.1.0",
+  "buildCommit": "ac9f20fca7a44d8816437d239bfe203a06e30005",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 488,
+      "sha256": "ada393f6558cd02b6ed5e107feede04e430ca8b9a9ff8ec701c09a39b717ed8d",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/SHA256SUMS"
+    },
+    {
+      "name": "START_HERE.md",
+      "bytes": 3781,
+      "sha256": "b2640d1b4be35690824b7da0755a9736288a8fec49ca4d061ab04a7f5570fb98",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/START_HERE.md"
+    },
+    {
+      "name": "open-skydive-RA-0.1.0-source.zip",
+      "bytes": 4221365,
+      "sha256": "6927e47dbc1e498094eade7c725c4a4e52c533600a1c817a882ae188d243be6e",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/open-skydive-RA-0.1.0-source.zip"
+    },
+    {
+      "name": "open-skydive-RA-0.1.0-win.zip",
+      "bytes": 184405808,
+      "sha256": "3c8c09e5cd568c649bd9920b95f9723d5a092591f975ecc94fc033a6a028d984",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/open-skydive-RA-0.1.0-win.zip"
+    },
+    {
+      "name": "open-skydive-RA-0.1.0.AppImage",
+      "bytes": 174815339,
+      "sha256": "4bf8d034816a2482cd97f74096c32dc78380262f0871777895d91ce88892ec63",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/open-skydive-RA-0.1.0.AppImage"
+    },
+    {
+      "name": "open-skydive-RA-Setup-0.1.0.exe",
+      "bytes": 145567357,
+      "sha256": "0674424f0d99cbc26497be9e56c3113975ed93bafddfb5dafce8ea394e59da03",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/open-skydive-RA-Setup-0.1.0.exe"
+    },
+    {
+      "name": "open-skydive-ra_0.1.0_amd64.deb",
+      "bytes": 146998796,
+      "sha256": "af2dcf7d52e1b9f8096617aadb9d666e85611132eaa5ea1db711024c8e59d743",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/open-skydive-ra_0.1.0_amd64.deb"
+    },
+    {
+      "name": "release-manifest.json",
+      "bytes": 3147,
+      "sha256": "bc5ede27e76c063cf4b41e0ba549d934f8e881f90e1414c5f641a0196ab2ae15",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/release-manifest.json"
+    },
+    {
+      "name": "soak-audit.json",
+      "bytes": 1512,
+      "sha256": "d874b4d9a528dd9473a06079688ffccb7b2d0730e966653e476812f45c0bcd2b",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/soak-audit.json"
+    },
+    {
+      "name": "soak-result.json",
+      "bytes": 20884,
+      "sha256": "82ab0ca0ab20656eaf08653721f8444bc9d897f3b259eb52190a1b98a6ad84b0",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/soak-result.json"
+    },
+    {
+      "name": "validation-results.json",
+      "bytes": 3204,
+      "sha256": "483bd8a926c0e58fcd7cc7fe4fa5dcc394689241e3b6fbef4ea0a8c546575a61",
+      "url": "https://github.com/Mojumi8/open-skydive-RA/releases/download/v0.1.0/validation-results.json"
+    }
+  ],
+  "sourceBranchVerification": {
+    "testedCommit": "e963f4d748d595328aea8a7289d6bc35d90f7bfb",
+    "workflow": "https://github.com/Mojumi8/open-skydive-RA/actions/runs/50229319637",
+    "linux": "passed",
+    "macOS": "passed hosted unsigned build; physical permissions/audio unverified",
+    "windows": "failed one MCP stdio connection check; 11 desktop checks passed, 9 skipped"
+  }
+}

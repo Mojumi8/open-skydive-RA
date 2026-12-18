@@ -4,7 +4,7 @@ Updated 2026-12-18, Asia/Singapore. The authorized development and validation ar
 
 ## Source and artifacts
 
-Application build/source archive: **ac9f20fca7a44d8816437d239bfe203a06e30005**, clean at packaging. Linux and Windows app.asar metadata both identify that revision. Later commits only record operational documentation and post-build validation. Do not regenerate the source ZIP/manifest from a later docs-only HEAD and mislabel it as the original build.
+Application build/source archive: **ac9f20fca7a44d8816437d239bfe203a06e30005**, clean at packaging. Linux and Windows app.asar metadata both identify that revision. Later commits record publication documentation, CI/test portability corrections and an unreleased Unix socket-path fallback discovered during macOS CI. The original installer/source hashes remain frozen; current main can contain newer fixes. Do not regenerate the source ZIP/manifest from a later docs-only HEAD and mislabel it as the original build.
 
 - Linux AppImage: 174815339 bytes; Debian package: 146998796 bytes.
 - Windows NSIS installer: 145567357 bytes; portable ZIP: 184405808 bytes.
@@ -46,3 +46,5 @@ Reference catalog:516 curated repository records, including191 unclassified and1
 One-shot delivery follow-up `open-skydive-ra` is **PAUSED** after the final audit, to avoid a duplicate18:00SGT delivery. Goal should be marked complete only with the actual final handoff. No user-requested work remains beyond delivering the prepared result; additional native Windows/macOS checks were explicitly left for the user's later systems.
 
 Development environment: project `/media/liu/936FF2B101332F9E/tools/open-skydive-RA`; Node24 runtime prefix `/home/liu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin`, npm10+. Optional voice venv native/.venv (Python3.12, --copies on NTFS). No AGENTS.md, no agents spawned. Never stage release/.work/models/venvs/node_modules. Use per-command Git identity rather than global changes.
+
+Post-publication status / 发布后检查：[Public repository and hosted CI](PUBLISHING.md)。Linux/macOS hosted builds passed; Windows has one remaining MCP stdio test failure. These later results do not change the frozen installer hashes.

@@ -1,6 +1,6 @@
 # open-skydive-RA 0.1.0 交付说明
 
-2026-12-18。项目已完成本轮开发和验证；应用构建源版本为 `ac9f20fca7a44d8816437d239bfe203a06e30005`。此后的提交只补充文档和实测记录，源码 ZIP、Linux 和 Windows 包保持同一构建版本。
+2026-12-18。项目已完成本轮开发和验证；应用构建源版本为 `ac9f20fca7a44d8816437d239bfe203a06e30005`。源码 ZIP、Linux 和 Windows 包保持同一构建版本；后续主分支另含发布文档、CI/测试适配，以及 macOS CI 发现的本地 socket 路径长度修复。macOS 从源码运行请使用当前主分支。
 
 ## 文件与启动
 
@@ -34,3 +34,5 @@ Linux 已实际执行验证；Windows 是交叉构建及静态检查，尚未实
 [参考项目分类](REFERENCES.md)及 [516 条仓库目录](research/reference-catalog.csv)区分候选、工具、框架与未核实项目；不代表 GitHub 全量，也不代表全部已确认开源许可。项目未包含专有 Skydive 核心，采用原创实现的同类工作循环。依赖需要的许可证与第三方声明保留于 docs/licenses 和 THIRD_PARTY_NOTICES.md。
 
 构建与开发请读根目录 README.md 和 [平台说明](PLATFORMS.md)。使用 Node 24/npm 10+；可选本地语音使用 Python 3.11–3.13。source ZIP 精确对应发布构建，后补的最终验证文档位于当前项目与 release 目录。
+
+Post-publication status / 发布后检查：[Public repository and hosted CI](PUBLISHING.md)。Linux/macOS hosted builds passed; Windows has one remaining MCP stdio test failure. These later results do not change the frozen installer hashes.

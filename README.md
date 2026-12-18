@@ -33,6 +33,8 @@ The frozen application build passed **67 unit/integration checks**, **21 package
 
 English is the default interface. Chinese, Japanese, German, Spanish and French navigation, primary actions and research workflows are available; some technical configuration text remains English in this preview.
 
+Publishing CI passed Linux and macOS source checks/builds. **Windows CI still fails one MCP stdio connection check**; it is recorded in the [publication and CI report](docs/PUBLISHING.md). Hosted builds do not establish physical audio or OS permission behavior.
+
 ## Start from source
 
 Use **Node.js 24 LTS** and npm 10+ (npm 11 recommended). Python 3.12 is recommended for optional native/local-speech development; the packaged Linux helper does not require a Python installation.
