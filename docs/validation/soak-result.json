@@ -1,0 +1,1028 @@
+{
+  "startedAt": "2026-12-17T16:13:49.298Z",
+  "requestedDurationMs": 43200000,
+  "intervalMs": 300000,
+  "reloadEvery": 12,
+  "pid": 215014,
+  "status": "passed",
+  "platform": "linux",
+  "workspace": "/media/liu/936FF2B101332F9E/tools/open-skydive-RA/.work/soak-WxU5n8/workspace",
+  "model": "isolated local protocol fixture",
+  "paidInference": false,
+  "scope": "File/log monitor, hidden sandboxed desktop, actual workspace tools and periodic renderer reload. No physical microphone, external model or hardware.",
+  "samples": [
+    {
+      "tick": 1,
+      "elapsedMs": 10068,
+      "latencyMs": 10068,
+      "workingSetKiB": 616740,
+      "eventCount": 12
+    },
+    {
+      "tick": 2,
+      "elapsedMs": 300515,
+      "latencyMs": 513,
+      "workingSetKiB": 608656,
+      "eventCount": 24
+    },
+    {
+      "tick": 3,
+      "elapsedMs": 601020,
+      "latencyMs": 1017,
+      "workingSetKiB": 601232,
+      "eventCount": 36
+    },
+    {
+      "tick": 4,
+      "elapsedMs": 901017,
+      "latencyMs": 1016,
+      "workingSetKiB": 603860,
+      "eventCount": 48
+    },
+    {
+      "tick": 5,
+      "elapsedMs": 1201524,
+      "latencyMs": 1522,
+      "workingSetKiB": 606700,
+      "eventCount": 60
+    },
+    {
+      "tick": 6,
+      "elapsedMs": 1501527,
+      "latencyMs": 1526,
+      "workingSetKiB": 609568,
+      "eventCount": 72
+    },
+    {
+      "tick": 7,
+      "elapsedMs": 1802032,
+      "latencyMs": 2030,
+      "workingSetKiB": 610216,
+      "eventCount": 84
+    },
+    {
+      "tick": 8,
+      "elapsedMs": 2102031,
+      "latencyMs": 2029,
+      "workingSetKiB": 605304,
+      "eventCount": 96
+    },
+    {
+      "tick": 9,
+      "elapsedMs": 2402544,
+      "latencyMs": 2542,
+      "workingSetKiB": 616532,
+      "eventCount": 108
+    },
+    {
+      "tick": 10,
+      "elapsedMs": 2702544,
+      "latencyMs": 2543,
+      "workingSetKiB": 620256,
+      "eventCount": 120
+    },
+    {
+      "tick": 11,
+      "elapsedMs": 3003056,
+      "latencyMs": 3055,
+      "workingSetKiB": 616036,
+      "eventCount": 132
+    },
+    {
+      "tick": 12,
+      "elapsedMs": 3303058,
+      "latencyMs": 3055,
+      "workingSetKiB": 620900,
+      "eventCount": 144
+    },
+    {
+      "tick": 13,
+      "elapsedMs": 3603569,
+      "latencyMs": 3567,
+      "workingSetKiB": 625408,
+      "eventCount": 156
+    },
+    {
+      "tick": 14,
+      "elapsedMs": 3903566,
+      "latencyMs": 3565,
+      "workingSetKiB": 615952,
+      "eventCount": 168
+    },
+    {
+      "tick": 15,
+      "elapsedMs": 4204078,
+      "latencyMs": 4077,
+      "workingSetKiB": 618896,
+      "eventCount": 180
+    },
+    {
+      "tick": 16,
+      "elapsedMs": 4504081,
+      "latencyMs": 4080,
+      "workingSetKiB": 622692,
+      "eventCount": 192
+    },
+    {
+      "tick": 17,
+      "elapsedMs": 4804595,
+      "latencyMs": 4594,
+      "workingSetKiB": 619008,
+      "eventCount": 204
+    },
+    {
+      "tick": 18,
+      "elapsedMs": 5104601,
+      "latencyMs": 4599,
+      "workingSetKiB": 625044,
+      "eventCount": 216
+    },
+    {
+      "tick": 19,
+      "elapsedMs": 5405109,
+      "latencyMs": 5108,
+      "workingSetKiB": 624368,
+      "eventCount": 228
+    },
+    {
+      "tick": 20,
+      "elapsedMs": 5705636,
+      "latencyMs": 5634,
+      "workingSetKiB": 626100,
+      "eventCount": 240
+    },
+    {
+      "tick": 21,
+      "elapsedMs": 6005634,
+      "latencyMs": 5633,
+      "workingSetKiB": 628644,
+      "eventCount": 252
+    },
+    {
+      "tick": 22,
+      "elapsedMs": 6305636,
+      "latencyMs": 5635,
+      "workingSetKiB": 626492,
+      "eventCount": 264
+    },
+    {
+      "tick": 23,
+      "elapsedMs": 6606151,
+      "latencyMs": 6149,
+      "workingSetKiB": 627392,
+      "eventCount": 276
+    },
+    {
+      "tick": 24,
+      "elapsedMs": 6906160,
+      "latencyMs": 6159,
+      "workingSetKiB": 630188,
+      "eventCount": 288
+    },
+    {
+      "tick": 25,
+      "elapsedMs": 7206680,
+      "latencyMs": 6679,
+      "workingSetKiB": 639648,
+      "eventCount": 300
+    },
+    {
+      "tick": 26,
+      "elapsedMs": 7507192,
+      "latencyMs": 7191,
+      "workingSetKiB": 633148,
+      "eventCount": 312
+    },
+    {
+      "tick": 27,
+      "elapsedMs": 7807184,
+      "latencyMs": 7183,
+      "workingSetKiB": 633480,
+      "eventCount": 324
+    },
+    {
+      "tick": 28,
+      "elapsedMs": 8107689,
+      "latencyMs": 7688,
+      "workingSetKiB": 635492,
+      "eventCount": 336
+    },
+    {
+      "tick": 29,
+      "elapsedMs": 8407706,
+      "latencyMs": 7705,
+      "workingSetKiB": 634736,
+      "eventCount": 348
+    },
+    {
+      "tick": 30,
+      "elapsedMs": 8708233,
+      "latencyMs": 8232,
+      "workingSetKiB": 635496,
+      "eventCount": 360
+    },
+    {
+      "tick": 31,
+      "elapsedMs": 9008219,
+      "latencyMs": 8219,
+      "workingSetKiB": 637644,
+      "eventCount": 372
+    },
+    {
+      "tick": 32,
+      "elapsedMs": 9308754,
+      "latencyMs": 8753,
+      "workingSetKiB": 638232,
+      "eventCount": 384
+    },
+    {
+      "tick": 33,
+      "elapsedMs": 9608749,
+      "latencyMs": 8748,
+      "workingSetKiB": 640004,
+      "eventCount": 396
+    },
+    {
+      "tick": 34,
+      "elapsedMs": 9909273,
+      "latencyMs": 9272,
+      "workingSetKiB": 639296,
+      "eventCount": 408
+    },
+    {
+      "tick": 35,
+      "elapsedMs": 10209286,
+      "latencyMs": 9285,
+      "workingSetKiB": 639856,
+      "eventCount": 420
+    },
+    {
+      "tick": 36,
+      "elapsedMs": 10509812,
+      "latencyMs": 9811,
+      "workingSetKiB": 640392,
+      "eventCount": 432
+    },
+    {
+      "tick": 37,
+      "elapsedMs": 10809806,
+      "latencyMs": 9805,
+      "workingSetKiB": 652512,
+      "eventCount": 444
+    },
+    {
+      "tick": 38,
+      "elapsedMs": 11110298,
+      "latencyMs": 10298,
+      "workingSetKiB": 640804,
+      "eventCount": 456
+    },
+    {
+      "tick": 39,
+      "elapsedMs": 11400533,
+      "latencyMs": 533,
+      "workingSetKiB": 639720,
+      "eventCount": 468
+    },
+    {
+      "tick": 40,
+      "elapsedMs": 11700534,
+      "latencyMs": 534,
+      "workingSetKiB": 647968,
+      "eventCount": 480
+    },
+    {
+      "tick": 41,
+      "elapsedMs": 12001049,
+      "latencyMs": 1049,
+      "workingSetKiB": 649800,
+      "eventCount": 492
+    },
+    {
+      "tick": 42,
+      "elapsedMs": 12301048,
+      "latencyMs": 1048,
+      "workingSetKiB": 657176,
+      "eventCount": 504
+    },
+    {
+      "tick": 43,
+      "elapsedMs": 12601572,
+      "latencyMs": 1564,
+      "workingSetKiB": 651592,
+      "eventCount": 516
+    },
+    {
+      "tick": 44,
+      "elapsedMs": 12901594,
+      "latencyMs": 1586,
+      "workingSetKiB": 652452,
+      "eventCount": 528
+    },
+    {
+      "tick": 45,
+      "elapsedMs": 13202106,
+      "latencyMs": 2097,
+      "workingSetKiB": 649592,
+      "eventCount": 540
+    },
+    {
+      "tick": 46,
+      "elapsedMs": 13502107,
+      "latencyMs": 2100,
+      "workingSetKiB": 649428,
+      "eventCount": 552
+    },
+    {
+      "tick": 47,
+      "elapsedMs": 13802626,
+      "latencyMs": 2619,
+      "workingSetKiB": 650180,
+      "eventCount": 564
+    },
+    {
+      "tick": 48,
+      "elapsedMs": 14102629,
+      "latencyMs": 2621,
+      "workingSetKiB": 643080,
+      "eventCount": 576
+    },
+    {
+      "tick": 49,
+      "elapsedMs": 14403154,
+      "latencyMs": 3148,
+      "workingSetKiB": 662348,
+      "eventCount": 588
+    },
+    {
+      "tick": 50,
+      "elapsedMs": 14703154,
+      "latencyMs": 3147,
+      "workingSetKiB": 650160,
+      "eventCount": 600
+    },
+    {
+      "tick": 51,
+      "elapsedMs": 15003683,
+      "latencyMs": 3676,
+      "workingSetKiB": 653412,
+      "eventCount": 600
+    },
+    {
+      "tick": 52,
+      "elapsedMs": 15303680,
+      "latencyMs": 3674,
+      "workingSetKiB": 652640,
+      "eventCount": 600
+    },
+    {
+      "tick": 53,
+      "elapsedMs": 15604193,
+      "latencyMs": 4186,
+      "workingSetKiB": 652772,
+      "eventCount": 600
+    },
+    {
+      "tick": 54,
+      "elapsedMs": 15904202,
+      "latencyMs": 4197,
+      "workingSetKiB": 652396,
+      "eventCount": 600
+    },
+    {
+      "tick": 55,
+      "elapsedMs": 16204726,
+      "latencyMs": 4721,
+      "workingSetKiB": 654176,
+      "eventCount": 600
+    },
+    {
+      "tick": 56,
+      "elapsedMs": 16504730,
+      "latencyMs": 4725,
+      "workingSetKiB": 655620,
+      "eventCount": 600
+    },
+    {
+      "tick": 57,
+      "elapsedMs": 16805240,
+      "latencyMs": 5235,
+      "workingSetKiB": 653396,
+      "eventCount": 600
+    },
+    {
+      "tick": 58,
+      "elapsedMs": 17105258,
+      "latencyMs": 5254,
+      "workingSetKiB": 650996,
+      "eventCount": 600
+    },
+    {
+      "tick": 59,
+      "elapsedMs": 17405744,
+      "latencyMs": 5740,
+      "workingSetKiB": 653780,
+      "eventCount": 600
+    },
+    {
+      "tick": 60,
+      "elapsedMs": 17705761,
+      "latencyMs": 5757,
+      "workingSetKiB": 649384,
+      "eventCount": 600
+    },
+    {
+      "tick": 61,
+      "elapsedMs": 18006281,
+      "latencyMs": 6278,
+      "workingSetKiB": 668960,
+      "eventCount": 600
+    },
+    {
+      "tick": 62,
+      "elapsedMs": 18306292,
+      "latencyMs": 6288,
+      "workingSetKiB": 664288,
+      "eventCount": 600
+    },
+    {
+      "tick": 63,
+      "elapsedMs": 18606781,
+      "latencyMs": 6778,
+      "workingSetKiB": 655736,
+      "eventCount": 600
+    },
+    {
+      "tick": 64,
+      "elapsedMs": 18907279,
+      "latencyMs": 7276,
+      "workingSetKiB": 664220,
+      "eventCount": 600
+    },
+    {
+      "tick": 65,
+      "elapsedMs": 19207275,
+      "latencyMs": 7272,
+      "workingSetKiB": 654940,
+      "eventCount": 600
+    },
+    {
+      "tick": 66,
+      "elapsedMs": 19507841,
+      "latencyMs": 7838,
+      "workingSetKiB": 653128,
+      "eventCount": 600
+    },
+    {
+      "tick": 67,
+      "elapsedMs": 19807776,
+      "latencyMs": 7773,
+      "workingSetKiB": 654972,
+      "eventCount": 600
+    },
+    {
+      "tick": 68,
+      "elapsedMs": 20108303,
+      "latencyMs": 8301,
+      "workingSetKiB": 654416,
+      "eventCount": 600
+    },
+    {
+      "tick": 69,
+      "elapsedMs": 20408341,
+      "latencyMs": 8340,
+      "workingSetKiB": 658516,
+      "eventCount": 600
+    },
+    {
+      "tick": 70,
+      "elapsedMs": 20708819,
+      "latencyMs": 8818,
+      "workingSetKiB": 666080,
+      "eventCount": 600
+    },
+    {
+      "tick": 71,
+      "elapsedMs": 21008833,
+      "latencyMs": 8832,
+      "workingSetKiB": 666700,
+      "eventCount": 600
+    },
+    {
+      "tick": 72,
+      "elapsedMs": 21309360,
+      "latencyMs": 9359,
+      "workingSetKiB": 657724,
+      "eventCount": 600
+    },
+    {
+      "tick": 73,
+      "elapsedMs": 21609392,
+      "latencyMs": 9383,
+      "workingSetKiB": 666232,
+      "eventCount": 600
+    },
+    {
+      "tick": 74,
+      "elapsedMs": 21909876,
+      "latencyMs": 9876,
+      "workingSetKiB": 656620,
+      "eventCount": 600
+    },
+    {
+      "tick": 75,
+      "elapsedMs": 22209885,
+      "latencyMs": 9875,
+      "workingSetKiB": 659192,
+      "eventCount": 600
+    },
+    {
+      "tick": 76,
+      "elapsedMs": 22510426,
+      "latencyMs": 10416,
+      "workingSetKiB": 658872,
+      "eventCount": 600
+    },
+    {
+      "tick": 77,
+      "elapsedMs": 22800555,
+      "latencyMs": 545,
+      "workingSetKiB": 664876,
+      "eventCount": 600
+    },
+    {
+      "tick": 78,
+      "elapsedMs": 23101084,
+      "latencyMs": 1075,
+      "workingSetKiB": 667972,
+      "eventCount": 600
+    },
+    {
+      "tick": 79,
+      "elapsedMs": 23401067,
+      "latencyMs": 1060,
+      "workingSetKiB": 665836,
+      "eventCount": 600
+    },
+    {
+      "tick": 80,
+      "elapsedMs": 23701604,
+      "latencyMs": 1596,
+      "workingSetKiB": 670028,
+      "eventCount": 600
+    },
+    {
+      "tick": 81,
+      "elapsedMs": 24001598,
+      "latencyMs": 1590,
+      "workingSetKiB": 657720,
+      "eventCount": 600
+    },
+    {
+      "tick": 82,
+      "elapsedMs": 24302113,
+      "latencyMs": 2104,
+      "workingSetKiB": 666408,
+      "eventCount": 600
+    },
+    {
+      "tick": 83,
+      "elapsedMs": 24602100,
+      "latencyMs": 2092,
+      "workingSetKiB": 654556,
+      "eventCount": 600
+    },
+    {
+      "tick": 84,
+      "elapsedMs": 24902626,
+      "latencyMs": 2619,
+      "workingSetKiB": 656336,
+      "eventCount": 600
+    },
+    {
+      "tick": 85,
+      "elapsedMs": 25202640,
+      "latencyMs": 2634,
+      "workingSetKiB": 682420,
+      "eventCount": 600
+    },
+    {
+      "tick": 86,
+      "elapsedMs": 25503155,
+      "latencyMs": 3148,
+      "workingSetKiB": 654484,
+      "eventCount": 600
+    },
+    {
+      "tick": 87,
+      "elapsedMs": 25803159,
+      "latencyMs": 3152,
+      "workingSetKiB": 655168,
+      "eventCount": 600
+    },
+    {
+      "tick": 88,
+      "elapsedMs": 26103679,
+      "latencyMs": 3672,
+      "workingSetKiB": 654672,
+      "eventCount": 600
+    },
+    {
+      "tick": 89,
+      "elapsedMs": 26403674,
+      "latencyMs": 3669,
+      "workingSetKiB": 654212,
+      "eventCount": 600
+    },
+    {
+      "tick": 90,
+      "elapsedMs": 26704185,
+      "latencyMs": 4179,
+      "workingSetKiB": 656660,
+      "eventCount": 600
+    },
+    {
+      "tick": 91,
+      "elapsedMs": 27004190,
+      "latencyMs": 4184,
+      "workingSetKiB": 655400,
+      "eventCount": 600
+    },
+    {
+      "tick": 92,
+      "elapsedMs": 27304723,
+      "latencyMs": 4718,
+      "workingSetKiB": 655264,
+      "eventCount": 600
+    },
+    {
+      "tick": 93,
+      "elapsedMs": 27604729,
+      "latencyMs": 4724,
+      "workingSetKiB": 656108,
+      "eventCount": 600
+    },
+    {
+      "tick": 94,
+      "elapsedMs": 27905239,
+      "latencyMs": 5234,
+      "workingSetKiB": 654552,
+      "eventCount": 600
+    },
+    {
+      "tick": 95,
+      "elapsedMs": 28205238,
+      "latencyMs": 5233,
+      "workingSetKiB": 655716,
+      "eventCount": 600
+    },
+    {
+      "tick": 96,
+      "elapsedMs": 28505758,
+      "latencyMs": 5753,
+      "workingSetKiB": 653512,
+      "eventCount": 600
+    },
+    {
+      "tick": 97,
+      "elapsedMs": 28805775,
+      "latencyMs": 5772,
+      "workingSetKiB": 667168,
+      "eventCount": 600
+    },
+    {
+      "tick": 98,
+      "elapsedMs": 29106264,
+      "latencyMs": 6260,
+      "workingSetKiB": 665640,
+      "eventCount": 600
+    },
+    {
+      "tick": 99,
+      "elapsedMs": 29406295,
+      "latencyMs": 6291,
+      "workingSetKiB": 650604,
+      "eventCount": 600
+    },
+    {
+      "tick": 100,
+      "elapsedMs": 29706798,
+      "latencyMs": 6795,
+      "workingSetKiB": 657800,
+      "eventCount": 600
+    },
+    {
+      "tick": 101,
+      "elapsedMs": 30006822,
+      "latencyMs": 6818,
+      "workingSetKiB": 667352,
+      "eventCount": 600
+    },
+    {
+      "tick": 102,
+      "elapsedMs": 30307303,
+      "latencyMs": 7300,
+      "workingSetKiB": 664716,
+      "eventCount": 600
+    },
+    {
+      "tick": 103,
+      "elapsedMs": 30607314,
+      "latencyMs": 7313,
+      "workingSetKiB": 667356,
+      "eventCount": 600
+    },
+    {
+      "tick": 104,
+      "elapsedMs": 30907791,
+      "latencyMs": 7788,
+      "workingSetKiB": 658348,
+      "eventCount": 600
+    },
+    {
+      "tick": 105,
+      "elapsedMs": 31208335,
+      "latencyMs": 8333,
+      "workingSetKiB": 656124,
+      "eventCount": 600
+    },
+    {
+      "tick": 106,
+      "elapsedMs": 31508342,
+      "latencyMs": 8341,
+      "workingSetKiB": 655248,
+      "eventCount": 600
+    },
+    {
+      "tick": 107,
+      "elapsedMs": 31808875,
+      "latencyMs": 8874,
+      "workingSetKiB": 663852,
+      "eventCount": 600
+    },
+    {
+      "tick": 108,
+      "elapsedMs": 32108855,
+      "latencyMs": 8854,
+      "workingSetKiB": 666404,
+      "eventCount": 600
+    },
+    {
+      "tick": 109,
+      "elapsedMs": 32409423,
+      "latencyMs": 9413,
+      "workingSetKiB": 667308,
+      "eventCount": 600
+    },
+    {
+      "tick": 110,
+      "elapsedMs": 32709362,
+      "latencyMs": 9361,
+      "workingSetKiB": 662748,
+      "eventCount": 600
+    },
+    {
+      "tick": 111,
+      "elapsedMs": 33009873,
+      "latencyMs": 9873,
+      "workingSetKiB": 657552,
+      "eventCount": 600
+    },
+    {
+      "tick": 112,
+      "elapsedMs": 33309908,
+      "latencyMs": 9898,
+      "workingSetKiB": 656296,
+      "eventCount": 600
+    },
+    {
+      "tick": 113,
+      "elapsedMs": 33610405,
+      "latencyMs": 10395,
+      "workingSetKiB": 656456,
+      "eventCount": 600
+    },
+    {
+      "tick": 114,
+      "elapsedMs": 33900557,
+      "latencyMs": 547,
+      "workingSetKiB": 649696,
+      "eventCount": 600
+    },
+    {
+      "tick": 115,
+      "elapsedMs": 34200555,
+      "latencyMs": 546,
+      "workingSetKiB": 649152,
+      "eventCount": 600
+    },
+    {
+      "tick": 116,
+      "elapsedMs": 34501079,
+      "latencyMs": 1070,
+      "workingSetKiB": 653392,
+      "eventCount": 600
+    },
+    {
+      "tick": 117,
+      "elapsedMs": 34801099,
+      "latencyMs": 1090,
+      "workingSetKiB": 654896,
+      "eventCount": 600
+    },
+    {
+      "tick": 118,
+      "elapsedMs": 35101601,
+      "latencyMs": 1592,
+      "workingSetKiB": 653232,
+      "eventCount": 600
+    },
+    {
+      "tick": 119,
+      "elapsedMs": 35402126,
+      "latencyMs": 2118,
+      "workingSetKiB": 661940,
+      "eventCount": 600
+    },
+    {
+      "tick": 120,
+      "elapsedMs": 35702099,
+      "latencyMs": 2098,
+      "workingSetKiB": 657432,
+      "eventCount": 600
+    },
+    {
+      "tick": 121,
+      "elapsedMs": 36002674,
+      "latencyMs": 2671,
+      "workingSetKiB": 668348,
+      "eventCount": 600
+    },
+    {
+      "tick": 122,
+      "elapsedMs": 36302639,
+      "latencyMs": 2634,
+      "workingSetKiB": 663072,
+      "eventCount": 600
+    },
+    {
+      "tick": 123,
+      "elapsedMs": 36603161,
+      "latencyMs": 3154,
+      "workingSetKiB": 655308,
+      "eventCount": 600
+    },
+    {
+      "tick": 124,
+      "elapsedMs": 36903168,
+      "latencyMs": 3162,
+      "workingSetKiB": 656264,
+      "eventCount": 600
+    },
+    {
+      "tick": 125,
+      "elapsedMs": 37203687,
+      "latencyMs": 3681,
+      "workingSetKiB": 656680,
+      "eventCount": 600
+    },
+    {
+      "tick": 126,
+      "elapsedMs": 37503679,
+      "latencyMs": 3673,
+      "workingSetKiB": 654868,
+      "eventCount": 600
+    },
+    {
+      "tick": 127,
+      "elapsedMs": 37804191,
+      "latencyMs": 4185,
+      "workingSetKiB": 673000,
+      "eventCount": 600
+    },
+    {
+      "tick": 128,
+      "elapsedMs": 38104202,
+      "latencyMs": 4197,
+      "workingSetKiB": 656368,
+      "eventCount": 600
+    },
+    {
+      "tick": 129,
+      "elapsedMs": 38404715,
+      "latencyMs": 4709,
+      "workingSetKiB": 672956,
+      "eventCount": 600
+    },
+    {
+      "tick": 130,
+      "elapsedMs": 38704714,
+      "latencyMs": 4709,
+      "workingSetKiB": 656508,
+      "eventCount": 600
+    },
+    {
+      "tick": 131,
+      "elapsedMs": 39005230,
+      "latencyMs": 5225,
+      "workingSetKiB": 672296,
+      "eventCount": 600
+    },
+    {
+      "tick": 132,
+      "elapsedMs": 39305239,
+      "latencyMs": 5235,
+      "workingSetKiB": 656728,
+      "eventCount": 600
+    },
+    {
+      "tick": 133,
+      "elapsedMs": 39605751,
+      "latencyMs": 5748,
+      "workingSetKiB": 666360,
+      "eventCount": 600
+    },
+    {
+      "tick": 134,
+      "elapsedMs": 39905764,
+      "latencyMs": 5760,
+      "workingSetKiB": 670664,
+      "eventCount": 600
+    },
+    {
+      "tick": 135,
+      "elapsedMs": 40206263,
+      "latencyMs": 6259,
+      "workingSetKiB": 655992,
+      "eventCount": 600
+    },
+    {
+      "tick": 136,
+      "elapsedMs": 40506277,
+      "latencyMs": 6274,
+      "workingSetKiB": 648980,
+      "eventCount": 600
+    },
+    {
+      "tick": 137,
+      "elapsedMs": 40806785,
+      "latencyMs": 6782,
+      "workingSetKiB": 658024,
+      "eventCount": 600
+    },
+    {
+      "tick": 138,
+      "elapsedMs": 41107315,
+      "latencyMs": 7312,
+      "workingSetKiB": 665108,
+      "eventCount": 600
+    },
+    {
+      "tick": 139,
+      "elapsedMs": 41407297,
+      "latencyMs": 7294,
+      "workingSetKiB": 665424,
+      "eventCount": 600
+    },
+    {
+      "tick": 140,
+      "elapsedMs": 41707324,
+      "latencyMs": 7321,
+      "workingSetKiB": 663532,
+      "eventCount": 600
+    },
+    {
+      "tick": 141,
+      "elapsedMs": 42007846,
+      "latencyMs": 7843,
+      "workingSetKiB": 663944,
+      "eventCount": 600
+    },
+    {
+      "tick": 142,
+      "elapsedMs": 42307841,
+      "latencyMs": 7839,
+      "workingSetKiB": 664820,
+      "eventCount": 600
+    },
+    {
+      "tick": 143,
+      "elapsedMs": 42608343,
+      "latencyMs": 8341,
+      "workingSetKiB": 656380,
+      "eventCount": 600
+    },
+    {
+      "tick": 144,
+      "elapsedMs": 42908350,
+      "latencyMs": 8349,
+      "workingSetKiB": 666360,
+      "eventCount": 600
+    }
+  ],
+  "appAsarSha256": "bc40c1cb706c23b2ce2b823a1001dedc8a0baf53e541be7392c47b7a0345e9ac",
+  "rendererReloads": 12,
+  "elapsedMs": 43200000,
+  "finishedAt": "2026-12-18T04:13:51.265Z",
+  "requests": 432
+}

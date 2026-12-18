@@ -1,0 +1,34 @@
+{
+  "auditedAt": "2026-12-18T04:15:51.174610+00:00",
+  "sourceCommit": "ac9f20fca7a44d8816437d239bfe203a06e30005",
+  "status": "passed",
+  "elapsedMs": 43200000,
+  "wallElapsedSeconds": 43201.967,
+  "observations": 144,
+  "rendererReloads": 12,
+  "fixtureModelRequests": 432,
+  "minObservationGapMs": 290129,
+  "maxObservationGapMs": 300575,
+  "medianLatencyMs": 5233.5,
+  "maxLatencyMs": 10416,
+  "verifiedOutputFiles": 144,
+  "verifiedContentHashes": 144,
+  "maxRetainedEvents": 600,
+  "workingSetKiB": {
+    "min": 601232,
+    "max": 682420,
+    "note": "Sum of Electron process working sets; shared pages may be counted more than once. This is not a formal memory benchmark."
+  },
+  "supervisor": "open-skydive-ra-soak-final-ac9f20f.scope",
+  "supervisorFinished": true,
+  "launcherAndHarnessProcessesGone": true,
+  "appAsarSha256": "bc40c1cb706c23b2ce2b823a1001dedc8a0baf53e541be7392c47b7a0345e9ac",
+  "debianAppArmorParserDryRun": {
+    "status": "passed",
+    "kernelPolicyLoaded": false,
+    "packageInstalled": false
+  },
+  "scope": "File/log monitor, hidden sandboxed desktop, actual workspace tools and periodic renderer reload. No physical microphone, external model or hardware.",
+  "linuxSandboxContext": "Existing chatgpt AppArmor development-session profile, with Chromium sandbox enabled. Ordinary unpacked user-service launch was not portable to that context. Debian installation not performed.",
+  "artifactChecksums": "All five frozen SHA256SUMS entries rechecked successfully after soak."
+}
