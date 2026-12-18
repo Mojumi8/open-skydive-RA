@@ -26,7 +26,7 @@ it('accepts a standard base64 image, detects its real format and records provena
       { prompt: 'Concept only', model: 'gpt-image-test', path: 'figures/concept.jpg' },
       new AbortController().signal,
     );
-    expect(result.path).toBe('figures/concept.png');
+    expect(result.path).toBe(join('figures', 'concept.png'));
     expect(await readFile(join(dir, result.path))).toEqual(bytes);
     expect(
       JSON.parse(await readFile(join(dir, result.path + '.provenance.json'), 'utf8')).kind,
